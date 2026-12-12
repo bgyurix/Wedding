@@ -581,6 +581,75 @@ main,
   border-color: var(--line);
 }
 
+/* Mouse magic on the arch (driven by static/js/sparkle.js) */
+.arch {
+  translate: calc(var(--px, 0) * -5px) calc(var(--py, 0) * -4px);
+  transition: translate 1.2s var(--ease-out);
+}
+
+.hero__names {
+  translate: calc(var(--px, 0) * 9px) calc(var(--py, 0) * 6px);
+  transition: translate 1.4s var(--ease-out);
+}
+
+/* A golden copy of the outline, only lit around the point nearest the mouse */
+.arch__glow {
+  position: absolute;
+  inset: -0.5px;
+  border: 1.5px solid #c39a5c;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+  opacity: var(--glow, 0);
+  filter: drop-shadow(0 0 4px rgba(217, 183, 122, 0.9));
+  -webkit-mask-image: radial-gradient(circle 110px at var(--gx, 50%) var(--gy, 0), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+  mask-image: radial-gradient(circle 110px at var(--gx, 50%) var(--gy, 0), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+  transition: opacity 0.5s var(--ease-out);
+}
+
+/* A soft warm light inside the arch that follows the cursor */
+.arch__light {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+  background: radial-gradient(circle 240px at var(--lx, 50%) var(--ly, 30%), rgba(217, 183, 122, 0.16), transparent 70%);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 100%);
+  mask-image: linear-gradient(#000 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out);
+}
+
+.hero:hover .arch__light {
+  opacity: 1;
+}
+
+.hero__sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .arch__glow,
+  .arch__light {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch,
+  .hero__names {
+    translate: none;
+  }
+  .arch__glow,
+  .arch__light,
+  .hero__sparkles {
+    display: none;
+  }
+}
+
 .hero__names {
   display: flex;
   flex-direction: column;
@@ -717,6 +786,18 @@ html[lang="zh-Hans"] .hero__date {
     opacity 1.3s var(--ease-out),
     transform 1.5s var(--ease-out);
   transition-delay: calc(var(--i, 0) * 120ms + 300ms);
+}
+
+/* Keep the names' mouse drift smooth (and without the entrance delay) */
+.js .hero.is-in .hero__names {
+  transition:
+    opacity 1.3s var(--ease-out),
+    transform 1.5s var(--ease-out),
+    translate 1.4s var(--ease-out);
+  transition-delay:
+    calc(var(--i, 0) * 120ms + 300ms),
+    calc(var(--i, 0) * 120ms + 300ms),
+    0s;
 }
 
 /* ---------- Welcome ---------- */
