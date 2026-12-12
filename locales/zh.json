@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "title": "芭芭拉 & 亚当 · 2027年5月15日",
+    "description": "诚挚邀请您参加我们的婚礼。"
+  },
+  "common": {
+    "skip": "跳到主要内容",
+    "copy": "复制",
+    "copied": "已复制",
+    "close": "关闭",
+    "language": "语言"
+  },
+  "couple": {
+    "a": "芭芭拉",
+    "b": "亚当",
+    "both": "芭芭拉 & 亚当"
+  },
+  "nav": {
+    "program": "日程",
+    "location": "地点",
+    "faq": "常见问题",
+    "rsvp": "回复"
+  },
+  "cover": {
+    "eyebrow": "婚礼邀请",
+    "greeting": "亲爱的宾客：",
+    "text": "诚挚邀请您与我们共度人生中最美好的一天。",
+    "open": "打开邀请函"
+  },
+  "hero": {
+    "eyebrow": "我们要结婚了",
+    "place": "白刺槐庄园 · 匈牙利 Etyek",
+    "cta_rsvp": "回复出席",
+    "cta_calendar": "加入日历"
+  },
+  "countdown": {
+    "label": "婚礼倒计时",
+    "days": "天",
+    "hours": "小时",
+    "minutes": "分钟",
+    "today": "就是今天！"
+  },
+  "welcome": {
+    "text": "相识七年，搬了两次家，还养了一只狗，我们决定携手步入婚姻。我们非常希望能与您一起庆祝这一天。",
+    "sign": "芭芭拉 & 亚当"
+  },
+  "schedule": {
+    "eyebrow": "婚礼当天",
+    "title": "日程安排",
+    "items": [
+      { "time": "15:00", "title": "民事婚礼仪式", "text": "在庄园花园的老核桃树下举行。请于14:30前到达。" },
+      { "time": "16:00", "title": "香槟酒会与合影", "text": "香槟、柠檬水，还有许多拥抱。" },
+      { "time": "18:30", "title": "晚宴", "text": "在谷仓里享用四道菜晚宴。" },
+      { "time": "20:30", "title": "开场舞", "text": "随后派对正式开始。" },
+      { "time": "00:00", "title": "新娘舞", "text": "匈牙利传统：请准备一些零钱！" }
+    ]
+  },
+  "location": {
+    "eyebrow": "婚礼地点",
+    "name": "白刺槐庄园",
+    "region": "匈牙利 Etyek",
+    "coords": "北纬 {lat}° · 东经 {lng}°",
+    "address_note": "请向出租车司机出示以下匈牙利语地址：",
+    "notes": [
+      "从布达佩斯市中心驾车约35分钟。",
+      "庄园内可免费停车。",
+      "23:00和02:00有返回布达佩斯的接驳巴士。"
+    ],
+    "google": "谷歌地图",
+    "apple": "苹果地图",
+    "copy": "复制地址",
+    "copied": "地址已复制"
+  },
+  "dresscode": {
+    "eyebrow": "着装要求",
+    "title": "春日优雅",
+    "text": "请穿浅色春装和舒适的鞋子——仪式在草地上举行，五月的夜晚可能偏凉，建议带一件外套。白色请留给新娘。",
+    "palette": ["鼠尾草绿", "沙色", "藕粉", "橄榄绿", "奶油白"]
+  },
+  "gifts": {
+    "eyebrow": "礼物",
+    "title": "您的到来就是最好的礼物",
+    "text": "如果您仍想表达心意，我们非常感谢您对我们蜜月旅行的支持。",
+    "show": "显示银行账户",
+    "hide": "隐藏",
+    "account_label": "账号",
+    "holder_label": "收款人",
+    "note_label": "附言",
+    "note": "Nászút（蜜月）"
+  },
+  "faq": {
+    "eyebrow": "常见问题",
+    "title": "温馨提示",
+    "items": [
+      { "q": "我可以带同伴吗？", "a": "我们只能按照邀请函上的人数做准备。如有疑问，欢迎联系我们。" },
+      { "q": "可以带孩子吗？", "a": "非常欢迎！请在回复中填写孩子的信息，以便我们安排座位和餐食。" },
+      { "q": "附近有住宿吗？", "a": "庄园和Etyek镇上有多家民宿，我们会尽快发送清单。" },
+      { "q": "仪式期间可以拍照吗？", "a": "我们希望仪式期间大家放下手机——我们请了专业摄影师。仪式结束后欢迎尽情拍照！" },
+      { "q": "派对持续到几点？", "a": "持续到凌晨3点。最后一班返回布达佩斯的接驳巴士02:00出发。" }
+    ]
+  },
+  "rsvp": {
+    "eyebrow": "回复",
+    "title": "您会来吗？",
+    "deadline": "请于2027年4月10日前回复。",
+    "seats_left": "此邀请还可回复 {n} 人。",
+    "attending_q": "您会出席婚礼吗？",
+    "yes": "会，我们一定到！",
+    "no": "很遗憾，无法出席",
+    "count_label": "共有几位出席？",
+    "count_hint": "此邀请最多 {n} 人。",
+    "decrease": "减少一位",
+    "increase": "增加一位",
+    "guest_label": "第 {n} 位宾客姓名",
+    "name_label": "姓名",
+    "name_ph": "姓名",
+    "child_label": "12岁以下儿童",
+    "diet_label": "饮食需求",
+    "diet": {
+      "vegetarian": "素食",
+      "vegan": "纯素",
+      "gluten_free": "无麸质",
+      "lactose_free": "无乳糖"
+    },
+    "diet_notes_label": "过敏或其他要求",
+    "diet_notes_ph": "例如：李娜 – 不吃坚果",
+    "message_label": "给我们的留言",
+    "optional": "选填",
+    "message_ph": "祝福的话，或想听的歌……",
+    "privacy_note": "您的信息仅用于婚礼筹备，婚礼结束后将被删除。",
+    "privacy_link": "详情",
+    "submit": "提交回复",
+    "save": "保存修改",
+    "cancel_edit": "取消",
+    "sending": "提交中……",
+    "err_attending": "请选择一项。",
+    "err_name": "请填写姓名。",
+    "err_full": "此邀请的名额刚刚已满，请联系我们。",
+    "err_generic": "出现错误，请重试或联系我们。",
+    "success_title_yes": "谢谢，期待与您相见！",
+    "success_title_no": "感谢您告知我们",
+    "success_text_yes": "我们已收到您的回复，婚礼临近时会发送更多信息。",
+    "success_text_no": "我们会想念您的！如有变化，可以用下面的代码修改回复。",
+    "summary_count": "人数",
+    "summary_names": "姓名",
+    "summary_diet": "饮食",
+    "summary_message": "留言",
+    "summary_answer": "回复",
+    "people": "{n} 人",
+    "children": "其中 {n} 名儿童",
+    "code_label": "修改代码",
+    "code_hint": "请保存此代码，截止日期前可用它修改回复。",
+    "edit": "修改回复",
+    "editing_note": "您正在修改之前的回复。",
+    "full_title": "此邀请的名额已满",
+    "full_text": "如果您认为有误，请联系我们。",
+    "closed_title": "回复截止日期已过",
+    "closed_text": "如有变化，请直接联系我们。",
+    "have_code": "有修改代码？",
+    "code_ph": "XXXX-XXXX",
+    "open_code": "打开",
+    "err_code": "找不到此代码，请检查后重试。"
+  },
+  "calendar": {
+    "title": "芭芭拉 & 亚当的婚礼",
+    "description": "日程与详情请见邀请链接。"
+  },
+  "contact": {
+    "eyebrow": "联系我们",
+    "title": "有问题吗？",
+    "text": "欢迎随时发消息或打电话给我们。",
+    "bride": "新娘",
+    "groom": "新郎",
+    "whatsapp": "WhatsApp",
+    "call": "打电话"
+  },
+  "footer": {
+    "with_love": "期待您的光临",
+    "privacy": "隐私说明"
+  },
+  "privacy": {
+    "title": "隐私说明",
+    "p1": "您在回复中填写的姓名、饮食需求和留言仅用于婚礼筹备（人数、座位和菜单）。",
+    "p2": "这些信息只有我们和协助筹备的家人可以看到，仅在必要时与餐饮方共享。",
+    "p3": "婚礼结束后三个月内，我们将删除所有数据。如希望提前删除，请联系我们。"
+  },
+  "sticky": "回复出席"
+}

@@ -1,0 +1,17 @@
+# Database — never commit real guest data
+*.db
+*.db-wal
+*.db-shm
+backups/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json

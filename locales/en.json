@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "title": "Barbara & Ádám · 15 May 2027",
+    "description": "You're invited to our wedding."
+  },
+  "common": {
+    "skip": "Skip to content",
+    "copy": "Copy",
+    "copied": "Copied",
+    "close": "Close",
+    "language": "Language"
+  },
+  "couple": {
+    "a": "Barbara",
+    "b": "Ádám",
+    "both": "Barbara & Ádám"
+  },
+  "nav": {
+    "program": "Schedule",
+    "location": "Venue",
+    "faq": "FAQ",
+    "rsvp": "RSVP"
+  },
+  "cover": {
+    "eyebrow": "Invitation",
+    "greeting": "Dear guests,",
+    "text": "We would love for you to join us on one of the happiest days of our lives.",
+    "open": "Open invitation"
+  },
+  "hero": {
+    "eyebrow": "We're getting married",
+    "place": "Fehérakác Estate · Etyek, Hungary",
+    "cta_rsvp": "RSVP",
+    "cta_calendar": "Add to calendar"
+  },
+  "countdown": {
+    "label": "Countdown to the wedding",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "today": "Today is the day!"
+  },
+  "welcome": {
+    "text": "Seven years, two moves and one dog later, we've decided to make it official. Nothing would make us happier than celebrating this day with you.",
+    "sign": "Barbara & Ádám"
+  },
+  "schedule": {
+    "eyebrow": "The big day",
+    "title": "Schedule",
+    "items": [
+      { "time": "15:00", "title": "Civil ceremony", "text": "In the estate garden, under the old walnut tree. Please arrive by 14:30." },
+      { "time": "16:00", "title": "Drinks & photos", "text": "Sparkling wine, lemonade and plenty of hugs." },
+      { "time": "18:30", "title": "Dinner", "text": "A four-course dinner in the barn." },
+      { "time": "20:30", "title": "First dance", "text": "And then the party begins." },
+      { "time": "00:00", "title": "Bride's dance", "text": "A Hungarian tradition – bring some small change!" }
+    ]
+  },
+  "location": {
+    "eyebrow": "Venue",
+    "name": "Fehérakác Estate",
+    "region": "Etyek, Hungary",
+    "coords": "{lat}° N · {lng}° E",
+    "address_note": "",
+    "notes": [
+      "About 35 minutes by car from central Budapest.",
+      "Free parking at the estate.",
+      "Shuttle bus back to Budapest at 23:00 and 02:00."
+    ],
+    "google": "Google Maps",
+    "apple": "Apple Maps",
+    "copy": "Copy address",
+    "copied": "Address copied"
+  },
+  "dresscode": {
+    "eyebrow": "Dress code",
+    "title": "Spring elegant",
+    "text": "Light spring colours and comfortable shoes – the ceremony is on grass, and May evenings can be cool, so bring a layer. Please leave white to the bride.",
+    "palette": ["Sage", "Sand", "Blush", "Olive", "Cream"]
+  },
+  "gifts": {
+    "eyebrow": "Gifts",
+    "title": "Your presence is the best gift",
+    "text": "If you'd still like to give something, a contribution to our honeymoon would mean a lot.",
+    "show": "Show bank details",
+    "hide": "Hide",
+    "account_label": "Account number",
+    "holder_label": "Account holder",
+    "note_label": "Reference",
+    "note": "Nászút (honeymoon)"
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "Good to know",
+    "items": [
+      { "q": "Can I bring a plus-one?", "a": "We can only plan for the number of guests on your invitation. If you're unsure, just ask us." },
+      { "q": "Are children welcome?", "a": "Yes! Please include them in your RSVP so we can plan seats and meals." },
+      { "q": "Where can we stay?", "a": "There are several guesthouses at the estate and in Etyek – we'll send a list soon." },
+      { "q": "Can we take photos during the ceremony?", "a": "We'd love an unplugged ceremony – our photographer has it covered. After that, snap away!" },
+      { "q": "How long will the party last?", "a": "Until 3 am. The last shuttle to Budapest leaves at 02:00." }
+    ]
+  },
+  "rsvp": {
+    "eyebrow": "RSVP",
+    "title": "Will you join us?",
+    "deadline": "Please reply by 10 April 2027.",
+    "seats_left": {
+      "one": "1 more guest can reply with this invitation.",
+      "other": "{n} more guests can reply with this invitation."
+    },
+    "attending_q": "Will you be there?",
+    "yes": "Yes, we'll be there!",
+    "no": "Sadly, we can't make it",
+    "count_label": "How many of you are coming?",
+    "count_hint": {
+      "one": "Up to 1 guest with this invitation.",
+      "other": "Up to {n} guests with this invitation."
+    },
+    "decrease": "One fewer",
+    "increase": "One more",
+    "guest_label": "Guest {n} – full name",
+    "name_label": "Your name",
+    "name_ph": "First and last name",
+    "child_label": "Child under 12",
+    "diet_label": "Dietary needs",
+    "diet": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "gluten_free": "Gluten-free",
+      "lactose_free": "Lactose-free"
+    },
+    "diet_notes_label": "Allergies or other requests",
+    "diet_notes_ph": "E.g. Eszter – no nuts",
+    "message_label": "A message for us",
+    "optional": "optional",
+    "message_ph": "Best wishes, or a song for the DJ…",
+    "privacy_note": "We only use your details to plan the wedding and delete them afterwards.",
+    "privacy_link": "Details",
+    "submit": "Send RSVP",
+    "save": "Save changes",
+    "cancel_edit": "Cancel",
+    "sending": "Sending…",
+    "err_attending": "Please choose an option.",
+    "err_name": "Please enter a name.",
+    "err_full": "This invitation has just filled up. Please get in touch with us.",
+    "err_generic": "Something went wrong. Please try again, or contact us.",
+    "success_title_yes": "Thank you – see you there!",
+    "success_title_no": "Thank you for letting us know",
+    "success_text_yes": "We've got your reply. We'll send more details closer to the day.",
+    "success_text_no": "We'll miss you! If anything changes, you can update your reply with the code below.",
+    "summary_count": "Guests",
+    "summary_names": "Names",
+    "summary_diet": "Dietary",
+    "summary_message": "Message",
+    "summary_answer": "Reply",
+    "people": {
+      "one": "1 guest",
+      "other": "{n} guests"
+    },
+    "children": {
+      "one": "incl. 1 child",
+      "other": "incl. {n} children"
+    },
+    "code_label": "Edit code",
+    "code_hint": "Keep this code – you can use it to change your reply until the deadline.",
+    "edit": "Change my reply",
+    "editing_note": "You're editing your earlier reply.",
+    "full_title": "All places on this invitation have been taken",
+    "full_text": "If you think this is a mistake, please get in touch.",
+    "closed_title": "The RSVP deadline has passed",
+    "closed_text": "If something has changed, please contact us directly.",
+    "have_code": "Have an edit code?",
+    "code_ph": "XXXX-XXXX",
+    "open_code": "Open",
+    "err_code": "We couldn't find that code. Please check it and try again."
+  },
+  "calendar": {
+    "title": "Barbara & Ádám's wedding",
+    "description": "Schedule and details on your invitation link."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Any questions?",
+    "text": "Message or call us any time.",
+    "bride": "Bride",
+    "groom": "Groom",
+    "whatsapp": "WhatsApp",
+    "call": "Call"
+  },
+  "footer": {
+    "with_love": "We can't wait to see you",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "p1": "The names, dietary needs and messages you send us are used only to plan the wedding (guest numbers, seating, menu).",
+    "p2": "Only we and the family members helping us can see them. We share them with the caterer only as far as needed.",
+    "p3": "We delete all data at the latest three months after the wedding. If you'd like it deleted sooner, just tell us."
+  },
+  "sticky": "RSVP"
+}

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="hu" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Barbara & Ádám · 2027. május 15.</title>
+  <meta name="description" content="Szeretettel meghívunk benneteket az esküvőnkre.">
+  <meta name="theme-color" content="#f5efe4">
+
+  <!-- Link preview (WhatsApp, Messenger). og:image is added once it's designed in Figma. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Barbara & Ádám · 2027. május 15.">
+  <meta property="og:description" content="Szeretettel meghívunk benneteket az esküvőnkre.">
+  <meta property="og:locale" content="hu_HU">
+
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../static/css/tokens.css">
+  <link rel="stylesheet" href="../static/css/site.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Ugrás a tartalomhoz</a>
+
+  <!-- Reusable monogram -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="monogram" viewBox="0 0 160 160" font-family="'Cormorant Garamond', Georgia, serif" font-weight="300">
+      <circle cx="80" cy="80" r="77" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="80" cy="80" r="71" fill="none" stroke="currentColor" stroke-width="0.5"/>
+      <text x="55" y="99" text-anchor="middle" font-size="56">B</text>
+      <text x="80" y="92" text-anchor="middle" font-size="30" class="monogram__amp">&amp;</text>
+      <text x="106" y="99" text-anchor="middle" font-size="56">A</text>
+    </symbol>
+  </svg>
+
+  <!-- ============ Cover ============ -->
+  <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <div class="cover__lang">
+      <div class="lang" role="group" aria-label="Nyelv · Language · 语言">
+        <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+      </div>
+    </div>
+    <div class="cover__inner">
+      <svg class="monogram" aria-hidden="true"><use href="#monogram"/></svg>
+      <p class="eyebrow" data-i18n="cover.eyebrow">Meghívó</p>
+      <p class="cover__title" id="cover-title" data-i18n="cover.greeting">Kedves Vendégeink!</p>
+      <p class="cover__text" data-i18n="cover.text">Szeretettel meghívunk benneteket életünk egyik legszebb napjára.</p>
+      <button type="button" class="btn btn--primary" id="cover-open" data-i18n="cover.open">Meghívó megnyitása</button>
+    </div>
+  </div>
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar" id="topbar">
+    <a class="topbar__mark" href="#top" aria-label="Barbara & Ádám">B<span>&amp;</span>A</a>
+    <nav class="topbar__nav" aria-label="Fő menü">
+      <a href="#schedule" data-i18n="nav.program">Program</a>
+      <a href="#location" data-i18n="nav.location">Helyszín</a>
+      <a href="#faq" data-i18n="nav.faq">Kérdések</a>
+      <a href="#rsvp" data-i18n="nav.rsvp">Visszajelzés</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Nyelv · Language · 语言">
+      <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-names">
+      <div class="arch">
+        <p class="eyebrow hero-in" style="--i:0" data-i18n="hero.eyebrow">Összeházasodunk</p>
+        <h1 class="hero__names hero-in" style="--i:1" id="hero-names">
+          <span data-i18n="couple.a">Barbara</span>
+          <span class="amp" aria-label="és">&amp;</span>
+          <span data-i18n="couple.b">Ádám</span>
+        </h1>
+        <p class="hero__date hero-in" style="--i:2" id="hero-date">2027. május 15., szombat</p>
+        <p class="hero__place hero-in" style="--i:3" data-i18n="hero.place">Fehérakác Birtok · Etyek</p>
+      </div>
+
+      <div class="hero-in" style="--i:4">
+        <div class="countdown" id="countdown" role="timer" aria-label="Visszaszámlálás az esküvőig" data-i18n-attr="aria-label:countdown.label">
+          <div class="countdown__cell"><span class="countdown__n" data-unit="days">–</span><span class="countdown__l" data-i18n="countdown.days">nap</span></div>
+          <div class="countdown__cell"><span class="countdown__n" data-unit="hours">–</span><span class="countdown__l" data-i18n="countdown.hours">óra</span></div>
+          <div class="countdown__cell"><span class="countdown__n" data-unit="minutes">–</span><span class="countdown__l" data-i18n="countdown.minutes">perc</span></div>
+        </div>
+        <p class="countdown__today" id="countdown-today" data-i18n="countdown.today" hidden>Ma van a nagy nap!</p>
+      </div>
+
+      <div class="hero__actions hero-in" style="--i:5">
+        <a class="btn btn--primary" href="#rsvp" data-i18n="hero.cta_rsvp">Visszajelzés</a>
+        <button type="button" class="btn" id="add-calendar" data-i18n="hero.cta_calendar">Naptárba</button>
+      </div>
+      <p class="hero__note hero-in" style="--i:6" data-i18n="rsvp.deadline">Kérjük, 2027. április 10-ig jelezzetek vissza.</p>
+
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </section>
+
+    <!-- ============ Welcome ============ -->
+    <section class="section" id="welcome">
+      <div class="wrap wrap--narrow center reveal">
+        <div class="ornament" aria-hidden="true"><span></span></div>
+        <p class="welcome__text" data-i18n="welcome.text">Hét év, két költözés és egy kutya után úgy döntöttünk, hogy hivatalossá tesszük. Nagyon szeretnénk, ha ezt a napot veletek ünnepelhetnénk.</p>
+        <p class="welcome__sign" data-i18n="welcome.sign">Barbara & Ádám</p>
+      </div>
+    </section>
+
+    <!-- ============ Schedule ============ -->
+    <section class="section section--tint" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow" data-i18n="schedule.eyebrow">A nagy nap</p>
+          <h2 class="title" id="schedule-title" data-i18n="schedule.title">Program</h2>
+          <p class="section-head__sub" id="schedule-date"></p>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ============ Location ============ -->
+    <section class="section" id="location" aria-labelledby="location-title">
+      <div class="wrap location">
+        <div class="location__visual reveal" aria-hidden="true">
+          <span class="location__pin"></span>
+          <p class="location__region" data-i18n="location.region">Etyek</p>
+          <p class="location__coords" id="coords"></p>
+        </div>
+        <div class="location__info reveal">
+          <p class="eyebrow" data-i18n="location.eyebrow">Helyszín</p>
+          <h2 class="title location__name" id="location-title" data-i18n="location.name">Fehérakác Birtok</h2>
+          <p class="location__address-note" id="address-note" hidden></p>
+          <address class="location__address" id="address" lang="hu"></address>
+          <ul class="location__notes" id="location-notes"></ul>
+          <div class="location__actions">
+            <a class="btn btn--primary btn--small" id="map-google" target="_blank" rel="noopener" data-i18n="location.google">Google Térkép</a>
+            <a class="btn btn--small" id="map-apple" target="_blank" rel="noopener" data-i18n="location.apple">Apple Térkép</a>
+            <button type="button" class="btn btn--small" id="copy-address" data-i18n="location.copy">Cím másolása</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Dress code + gifts ============ -->
+    <section class="section section--tint" id="details">
+      <div class="wrap duo">
+        <article class="panel reveal" aria-labelledby="dress-title">
+          <p class="eyebrow" data-i18n="dresscode.eyebrow">Öltözet</p>
+          <h2 class="panel__title" id="dress-title" data-i18n="dresscode.title">Tavaszi elegáns</h2>
+          <p class="panel__text" data-i18n="dresscode.text">Világos, tavaszi színek és kényelmes cipő – a szertartás füvön lesz, és a májusi este hűvös lehet, úgyhogy hozzatok egy kardigánt. A fehéret hagyjátok meg a menyasszonynak.</p>
+          <ul class="palette" id="palette"></ul>
+        </article>
+
+        <article class="panel reveal" aria-labelledby="gifts-title">
+          <p class="eyebrow" data-i18n="gifts.eyebrow">Ajándék</p>
+          <h2 class="panel__title" id="gifts-title" data-i18n="gifts.title">A legszebb ajándék, hogy ott lesztek</h2>
+          <p class="panel__text" data-i18n="gifts.text">Ha mégis szeretnétek valamivel kedveskedni, a nászutunkhoz szívesen fogadunk hozzájárulást.</p>
+          <button type="button" class="btn btn--small" id="gifts-toggle" aria-expanded="false" aria-controls="bank">
+            <span data-i18n="gifts.show">Számlaszám mutatása</span>
+          </button>
+          <dl class="bank" id="bank" hidden>
+            <div>
+              <dt data-i18n="gifts.account_label">Számlaszám</dt>
+              <dd class="bank__row"><span id="bank-account"></span><button type="button" class="link" id="copy-account" data-i18n="common.copy">Másolás</button></dd>
+            </div>
+            <div><dt data-i18n="gifts.holder_label">Kedvezményezett</dt><dd id="bank-holder"></dd></div>
+            <div><dt data-i18n="gifts.note_label">Közlemény</dt><dd data-i18n="gifts.note">Nászút</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow" data-i18n="faq.eyebrow">Kérdések</p>
+          <h2 class="title" id="faq-title" data-i18n="faq.title">Amit érdemes tudni</h2>
+        </div>
+        <div class="faq reveal" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ RSVP ============ -->
+    <section class="section section--tint" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="wrap wrap--narrow">
+        <div class="section-head center reveal">
+          <p class="eyebrow" data-i18n="rsvp.eyebrow">Visszajelzés</p>
+          <h2 class="title" id="rsvp-title" data-i18n="rsvp.title">Számíthatunk rátok?</h2>
+          <p class="section-head__sub" data-i18n="rsvp.deadline">Kérjük, 2027. április 10-ig jelezzetek vissza.</p>
+        </div>
+
+        <div class="rsvp-card reveal">
+          <!-- View: form -->
+          <form id="rsvp-form" data-view="form" novalidate>
+            <p class="seats" id="seats-left"></p>
+            <p class="editing-note" id="editing-note" data-i18n="rsvp.editing_note" hidden>A korábbi visszajelzéseteket módosítjátok.</p>
+
+            <fieldset class="field">
+              <legend data-i18n="rsvp.attending_q">Ott lesztek az esküvőn?</legend>
+              <div class="choice-grid" id="attending-group">
+                <label class="choice">
+                  <input type="radio" name="attending" value="yes" aria-describedby="err-attending">
+                  <span class="choice__box">
+                    <span class="choice__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+                    <span class="choice__text" data-i18n="rsvp.yes">Igen, ott leszünk!</span>
+                  </span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="attending" value="no" aria-describedby="err-attending">
+                  <span class="choice__box">
+                    <span class="choice__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+                    <span class="choice__text" data-i18n="rsvp.no">Sajnos nem tudunk menni</span>
+                  </span>
+                </label>
+              </div>
+              <p class="field__error" id="err-attending" hidden></p>
+            </fieldset>
+
+            <div class="field" id="count-field" hidden>
+              <span class="field__label" id="count-label" data-i18n="rsvp.count_label">Hány fővel érkeztek?</span>
+              <div class="stepper" role="group" aria-labelledby="count-label">
+                <button type="button" data-step="-1" aria-label="Eggyel kevesebb" data-i18n-attr="aria-label:rsvp.decrease">−</button>
+                <output id="count" aria-live="polite">1</output>
+                <button type="button" data-step="1" aria-label="Eggyel több" data-i18n-attr="aria-label:rsvp.increase">+</button>
+              </div>
+              <p class="field__hint" id="count-hint"></p>
+            </div>
+
+            <div class="guests" id="guests" hidden></div>
+
+            <fieldset class="field" id="diet-field" hidden>
+              <legend data-i18n="rsvp.diet_label">Étkezés</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="diet" value="vegetarian"><span data-i18n="rsvp.diet.vegetarian">Vegetáriánus</span></label>
+                <label class="chip"><input type="checkbox" name="diet" value="vegan"><span data-i18n="rsvp.diet.vegan">Vegán</span></label>
+                <label class="chip"><input type="checkbox" name="diet" value="gluten_free"><span data-i18n="rsvp.diet.gluten_free">Gluténmentes</span></label>
+                <label class="chip"><input type="checkbox" name="diet" value="lactose_free"><span data-i18n="rsvp.diet.lactose_free">Laktózmentes</span></label>
+              </div>
+              <label class="sub-label" for="diet-notes" data-i18n="rsvp.diet_notes_label">Allergia, egyéb kérés</label>
+              <input class="input" type="text" id="diet-notes" name="dietary_notes" maxlength="300" placeholder="Pl. Tóth Eszter – diómentes" data-i18n-attr="placeholder:rsvp.diet_notes_ph">
+            </fieldset>
+
+            <div class="field" id="message-field" hidden>
+              <label class="field__label" for="message"><span data-i18n="rsvp.message_label">Üzenet nekünk</span> <span class="field__opt">(<span data-i18n="rsvp.optional">nem kötelező</span>)</span></label>
+              <textarea class="textarea" id="message" name="message" maxlength="1000" placeholder="Egy jókívánság, egy dal a DJ-nek…" data-i18n-attr="placeholder:rsvp.message_ph"></textarea>
+            </div>
+
+            <p class="privacy-note"><span data-i18n="rsvp.privacy_note">Az adatokat csak az esküvő szervezéséhez használjuk, utána töröljük.</span> <button type="button" class="link" data-open-dialog="privacy" data-i18n="rsvp.privacy_link">Részletek</button></p>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary btn--block" id="rsvp-submit">
+                <span class="btn__spinner" aria-hidden="true"></span>
+                <span class="btn__label" data-i18n="rsvp.submit">Visszajelzés küldése</span>
+              </button>
+              <button type="button" class="btn btn--block" id="cancel-edit" data-i18n="rsvp.cancel_edit" hidden>Mégse</button>
+            </div>
+          </form>
+
+          <!-- View: success -->
+          <div class="rsvp-view" data-view="success" tabindex="-1" hidden>
+            <svg class="result-mark" id="success-mark" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="38" cy="38" r="34"/>
+              <path d="M25 39l9 9 18-19"/>
+            </svg>
+            <h3 class="rsvp-view__title" id="success-title"></h3>
+            <p class="rsvp-view__text" id="success-text"></p>
+            <dl class="summary" id="summary"></dl>
+            <div class="code-box">
+              <span class="code-box__label" data-i18n="rsvp.code_label">Módosító kód</span>
+              <div class="code-box__row">
+                <code id="edit-code"></code>
+                <button type="button" class="btn btn--small" id="copy-code" data-i18n="common.copy">Másolás</button>
+              </div>
+              <p class="code-box__hint" data-i18n="rsvp.code_hint">Őrizd meg ezt a kódot – ezzel a határidőig módosíthatod a visszajelzést.</p>
+            </div>
+            <button type="button" class="btn" id="edit-rsvp" data-i18n="rsvp.edit">Visszajelzés módosítása</button>
+          </div>
+
+          <!-- View: invite full -->
+          <div class="rsvp-view" data-view="full" tabindex="-1" hidden>
+            <svg class="result-mark result-mark--muted" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="38" cy="38" r="34"/>
+              <path d="M26 38h24"/>
+            </svg>
+            <h3 class="rsvp-view__title" data-i18n="rsvp.full_title">Ezen a meghívón minden hely betelt</h3>
+            <p class="rsvp-view__text" data-i18n="rsvp.full_text">Ha szerinted ez tévedés, írj nekünk bátran.</p>
+            <a class="btn" href="#contact" data-i18n="contact.title">Kérdésetek van?</a>
+            <form class="code-open" data-code-form novalidate>
+              <label class="field__label" for="code-full" data-i18n="rsvp.have_code">Van módosító kódod?</label>
+              <div class="code-open__row">
+                <input class="input" id="code-full" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" data-i18n-attr="placeholder:rsvp.code_ph">
+                <button type="submit" class="btn btn--primary" data-i18n="rsvp.open_code">Megnyitás</button>
+              </div>
+              <p class="field__error" hidden></p>
+            </form>
+          </div>
+
+          <!-- View: deadline passed -->
+          <div class="rsvp-view" data-view="closed" tabindex="-1" hidden>
+            <svg class="result-mark result-mark--muted" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="38" cy="38" r="34"/>
+              <path d="M38 22v17l10 7"/>
+            </svg>
+            <h3 class="rsvp-view__title" data-i18n="rsvp.closed_title">A visszajelzési határidő lejárt</h3>
+            <p class="rsvp-view__text" data-i18n="rsvp.closed_text">Ha változott valami, kérjük, keressetek minket közvetlenül.</p>
+            <a class="btn" href="#contact" data-i18n="contact.title">Kérdésetek van?</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Kapcsolat</p>
+          <h2 class="title" id="contact-title" data-i18n="contact.title">Kérdésetek van?</h2>
+          <p class="section-head__sub" data-i18n="contact.text">Írjatok vagy hívjatok bátran.</p>
+        </div>
+        <div class="contacts reveal" id="contacts"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="monogram" aria-hidden="true"><use href="#monogram"/></svg>
+    <p class="footer__love" data-i18n="footer.with_love">Szeretettel várunk benneteket</p>
+    <p class="footer__date" id="footer-date">2027 · 05 · 15</p>
+    <div class="footer__row">
+      <div class="lang" role="group" aria-label="Nyelv · Language · 语言">
+        <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+      </div>
+      <button type="button" class="link" data-open-dialog="privacy" data-i18n="footer.privacy">Adatkezelés</button>
+    </div>
+  </footer>
+
+  <a class="btn btn--primary sticky-cta" id="sticky-cta" href="#rsvp" data-i18n="sticky">Visszajelzés</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="privacy" aria-labelledby="privacy-title">
+    <div class="dialog__body">
+      <h2 class="dialog__title" id="privacy-title" data-i18n="privacy.title">Adatkezelés</h2>
+      <p data-i18n="privacy.p1"></p>
+      <p data-i18n="privacy.p2"></p>
+      <p data-i18n="privacy.p3"></p>
+      <form method="dialog" class="dialog__actions">
+        <button class="btn btn--small" data-i18n="common.close">Bezárás</button>
+      </form>
+    </div>
+  </dialog>
+
+  <template id="tpl-guest">
+    <div class="guest">
+      <label class="field__label"></label>
+      <input class="input" type="text" maxlength="80" autocapitalize="words" spellcheck="false">
+      <label class="check"><input type="checkbox"><span></span></label>
+      <p class="field__error" hidden></p>
+    </div>
+  </template>
+
+  <!-- Prototype only: switch between states for review -->
+  <div class="demo" id="demo">
+    <button type="button" class="demo__toggle" aria-expanded="false" aria-controls="demo-menu">Demo</button>
+    <div class="demo__menu" id="demo-menu" hidden>
+      <p>Prototype states</p>
+      <button type="button" data-demo="form" aria-current="true">RSVP: normal invite</button>
+      <button type="button" data-demo="full">RSVP: invite is full</button>
+      <button type="button" data-demo="closed">RSVP: deadline passed</button>
+      <hr>
+      <button type="button" data-demo="cover">Show the cover again</button>
+      <a href="admin.html">Open the admin dashboard →</a>
+    </div>
+  </div>
+
+  <script src="mock.js"></script>
+  <script src="../static/js/site.js"></script>
+</body>
+</html>

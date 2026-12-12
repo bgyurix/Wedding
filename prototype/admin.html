@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="hu" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Barbara & Ádám</title>
+  <meta name="theme-color" content="#f5efe4">
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../static/css/tokens.css">
+  <link rel="stylesheet" href="../static/css/admin.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <header class="a-header">
+    <div class="a-header__brand">
+      <span class="a-mark">B<span>&amp;</span>A</span>
+      <span class="a-badge">Admin</span>
+    </div>
+    <nav class="a-tabs" aria-label="Admin menü">
+      <a href="#overview" aria-current="true">Áttekintés</a>
+      <a href="#invites">Meghívók</a>
+      <a href="#responses">Visszajelzések</a>
+      <a href="#diet">Étkezés</a>
+    </nav>
+    <div class="a-header__actions">
+      <a class="a-btn a-btn--ghost" href="index.html">Vendégoldal</a>
+      <button type="button" class="a-btn a-btn--ghost" disabled title="A prototípusban nincs bejelentkezés">Kijelentkezés</button>
+    </div>
+  </header>
+
+  <main class="a-main">
+    <!-- Overview -->
+    <section id="overview" class="a-section" aria-labelledby="overview-title">
+      <div class="a-section__head">
+        <div>
+          <h1 class="a-title" id="overview-title">Áttekintés</h1>
+          <p class="a-sub" id="deadline-info"></p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <article class="stat stat--accent">
+          <p class="stat__label">Jönnek</p>
+          <p class="stat__value"><span id="stat-coming">0</span><small>fő</small></p>
+          <p class="stat__meta" id="stat-coming-meta"></p>
+        </article>
+        <article class="stat">
+          <p class="stat__label">Nem jönnek</p>
+          <p class="stat__value"><span id="stat-declined">0</span><small>fő</small></p>
+          <p class="stat__meta">ők nem foglalnak helyet</p>
+        </article>
+        <article class="stat">
+          <p class="stat__label">Még nem jeleztek</p>
+          <p class="stat__value"><span id="stat-open">0</span><small>hely</small></p>
+          <p class="stat__meta" id="stat-open-meta"></p>
+        </article>
+        <article class="stat">
+          <p class="stat__label">Visszajelzések</p>
+          <p class="stat__value"><span id="stat-replies">0</span><small>db</small></p>
+          <p class="stat__meta" id="stat-replies-meta"></p>
+        </article>
+      </div>
+
+      <div class="capacity">
+        <div class="capacity__row">
+          <span>Betöltött helyek</span>
+          <strong id="capacity-text">0 / 0</strong>
+        </div>
+        <div class="bar bar--lg" role="progressbar" aria-label="Betöltött helyek" id="capacity-bar" aria-valuemin="0">
+          <span class="bar__fill"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Invites -->
+    <section id="invites" class="a-section" aria-labelledby="invites-title">
+      <div class="a-section__head">
+        <div>
+          <h2 class="a-h2" id="invites-title">Meghívók</h2>
+          <p class="a-sub">Minden meghívó egy privát link, saját helylimittel.</p>
+        </div>
+        <button type="button" class="a-btn a-btn--primary" id="new-invite-btn">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+          Új meghívó
+        </button>
+      </div>
+      <div class="a-card">
+        <table class="a-table" id="invites-table">
+          <thead>
+            <tr>
+              <th scope="col">Megnevezés</th>
+              <th scope="col">Link</th>
+              <th scope="col">Helyek</th>
+              <th scope="col" class="num">Válaszok</th>
+              <th scope="col"><span class="visually-hidden">Műveletek</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Responses -->
+    <section id="responses" class="a-section" aria-labelledby="responses-title">
+      <div class="a-section__head">
+        <div>
+          <h2 class="a-h2" id="responses-title">Visszajelzések</h2>
+          <p class="a-sub" id="responses-count"></p>
+        </div>
+        <button type="button" class="a-btn" id="export-csv">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 12.5h10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Exportálás (CSV)
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span class="visually-hidden">Keresés</span>
+          <input type="search" id="search" placeholder="Keresés név vagy meghívó szerint" autocomplete="off">
+        </label>
+        <div class="segmented" role="radiogroup" aria-label="Szűrés válasz szerint">
+          <button type="button" role="radio" aria-checked="true" data-filter="all">Mind</button>
+          <button type="button" role="radio" aria-checked="false" data-filter="yes">Jön</button>
+          <button type="button" role="radio" aria-checked="false" data-filter="no">Nem jön</button>
+        </div>
+      </div>
+
+      <div class="a-card">
+        <table class="a-table" id="responses-table">
+          <thead>
+            <tr>
+              <th scope="col">Nevek</th>
+              <th scope="col">Meghívó</th>
+              <th scope="col">Válasz</th>
+              <th scope="col" class="num">Fő</th>
+              <th scope="col">Étkezés</th>
+              <th scope="col">Nyelv</th>
+              <th scope="col">Dátum</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" id="responses-empty" hidden>Nincs a keresésnek megfelelő visszajelzés.</p>
+      </div>
+    </section>
+
+    <!-- Diet -->
+    <section id="diet" class="a-section" aria-labelledby="diet-title">
+      <div class="a-section__head">
+        <div>
+          <h2 class="a-h2" id="diet-title">Étkezés és allergia</h2>
+          <p class="a-sub">A vendéglátónak: csak a résztvevők adatai.</p>
+        </div>
+        <button type="button" class="a-btn" id="copy-diet">Lista másolása</button>
+      </div>
+      <div class="diet-grid">
+        <div class="a-card a-card--pad">
+          <h3 class="a-h3">Összesítés</h3>
+          <ul class="diet-counts" id="diet-counts"></ul>
+        </div>
+        <div class="a-card a-card--pad">
+          <h3 class="a-h3">Egyéni megjegyzések</h3>
+          <ul class="diet-notes" id="diet-notes"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- New invite -->
+  <dialog class="a-dialog" id="invite-dialog" aria-labelledby="invite-dialog-title">
+    <form method="dialog" id="invite-form" novalidate>
+      <div class="a-dialog__body">
+        <h2 class="a-h2" id="invite-dialog-title">Új meghívó</h2>
+        <p class="a-sub">A link azonnal használható. Később is módosíthatod.</p>
+
+        <label class="a-field">
+          <span class="a-field__label">Megnevezés <em>(csak ti látjátok)</em></span>
+          <input class="a-input" name="label" required maxlength="80" placeholder="Pl. Ádám kollégái" autocomplete="off">
+          <span class="a-field__error" hidden>Adj meg egy megnevezést.</span>
+        </label>
+
+        <label class="a-field">
+          <span class="a-field__label">Helyek száma</span>
+          <input class="a-input a-input--short" name="max_guests" type="number" inputmode="numeric" min="1" max="30" value="2" required>
+          <span class="a-field__hint">Ennyi fő jelezhet vissza ezzel a linkkel.</span>
+          <span class="a-field__error" hidden>1 és 30 közötti szám legyen.</span>
+        </label>
+
+        <label class="a-field">
+          <span class="a-field__label">Egyedi megszólítás <em>(nem kötelező)</em></span>
+          <input class="a-input" name="greeting" maxlength="80" placeholder="Pl. Kedves Kollégák!" autocomplete="off">
+          <span class="a-field__hint">Üresen hagyva az általános „Kedves Vendégeink!” jelenik meg.</span>
+        </label>
+      </div>
+      <div class="a-dialog__actions">
+        <button type="button" class="a-btn a-btn--ghost" value="cancel" data-close>Mégse</button>
+        <button type="submit" class="a-btn a-btn--primary" value="create">Létrehozás és link másolása</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- QR -->
+  <dialog class="a-dialog" id="qr-dialog" aria-labelledby="qr-title">
+    <div class="a-dialog__body">
+      <h2 class="a-h2" id="qr-title">QR-kód</h2>
+      <p class="a-sub" id="qr-label"></p>
+      <div class="qr-placeholder" aria-hidden="true">
+        <span>QR</span>
+      </div>
+      <p class="qr-link" id="qr-link"></p>
+      <p class="a-note">A QR-kódot a szerver generálja (Python <code>qrcode</code> könyvtár), nyomtatható PNG/SVG letöltéssel. A prototípusban ez még helykitöltő.</p>
+    </div>
+    <div class="a-dialog__actions">
+      <button type="button" class="a-btn a-btn--ghost" data-close>Bezárás</button>
+      <button type="button" class="a-btn a-btn--primary" id="qr-copy">Link másolása</button>
+    </div>
+  </dialog>
+
+  <div class="a-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="mock.js"></script>
+  <script src="../static/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* Design tokens — the single source for colours, type and spacing.
+   Mirror these as Figma variables so design and code stay in sync. */
+
+:root {
+  /* Colour */
+  --paper: #f5efe4;
+  --paper-deep: #ede4d4;
+  --card: #fbf8f3;
+  --white: #ffffff;
+  --ink: #1f2a1e;
+  --ink-hover: #2e3b2c;
+  --ink-2: #4a5446;
+  --ink-3: #7b8275;
+  --line: rgba(31, 42, 30, 0.14);
+  --line-strong: rgba(31, 42, 30, 0.28);
+  --accent: #8a5a2c;
+  --accent-deep: #6b4320;
+  --accent-soft: #efe2cf;
+  --sage: #7f8f70;
+  --sage-soft: #dfe3d3;
+  --danger: #9a2f2a;
+  --danger-soft: #f6e1dd;
+  --success: #3f6b45;
+  --success-soft: #e1ebdd;
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-body: "Jost", "Noto Sans SC", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(31, 42, 30, 0.06);
+  --shadow: 0 1px 2px rgba(31, 42, 30, 0.05), 0 12px 32px -16px rgba(31, 42, 30, 0.22);
+  --shadow-lg: 0 24px 60px -24px rgba(31, 42, 30, 0.38);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* soft, long settle */
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* tiny overshoot for small pops */
+}
+
+/* Chinese: switch to fonts that contain CJK glyphs */
+html[lang="zh-Hans"] {
+  --font-display: "Noto Serif SC", "Songti SC", "Cormorant Garamond", serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Jost", system-ui, sans-serif;
+}

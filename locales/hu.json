@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "title": "Barbara & Ádám · 2027. május 15.",
+    "description": "Szeretettel meghívunk benneteket az esküvőnkre."
+  },
+  "common": {
+    "skip": "Ugrás a tartalomhoz",
+    "copy": "Másolás",
+    "copied": "Kimásolva",
+    "close": "Bezárás",
+    "language": "Nyelv"
+  },
+  "couple": {
+    "a": "Barbara",
+    "b": "Ádám",
+    "both": "Barbara & Ádám"
+  },
+  "nav": {
+    "program": "Program",
+    "location": "Helyszín",
+    "faq": "Kérdések",
+    "rsvp": "Visszajelzés"
+  },
+  "cover": {
+    "eyebrow": "Meghívó",
+    "greeting": "Kedves Vendégeink!",
+    "text": "Szeretettel meghívunk benneteket életünk egyik legszebb napjára.",
+    "open": "Meghívó megnyitása"
+  },
+  "hero": {
+    "eyebrow": "Összeházasodunk",
+    "place": "Fehérakác Birtok · Etyek",
+    "cta_rsvp": "Visszajelzés",
+    "cta_calendar": "Naptárba"
+  },
+  "countdown": {
+    "label": "Visszaszámlálás az esküvőig",
+    "days": "nap",
+    "hours": "óra",
+    "minutes": "perc",
+    "today": "Ma van a nagy nap!"
+  },
+  "welcome": {
+    "text": "Hét év, két költözés és egy kutya után úgy döntöttünk, hogy hivatalossá tesszük. Nagyon szeretnénk, ha ezt a napot veletek ünnepelhetnénk.",
+    "sign": "Barbara & Ádám"
+  },
+  "schedule": {
+    "eyebrow": "A nagy nap",
+    "title": "Program",
+    "items": [
+      { "time": "15:00", "title": "Polgári szertartás", "text": "A birtok kertjében, a nagy diófa alatt. Kérjük, 14:30-ra érkezzetek." },
+      { "time": "16:00", "title": "Koccintás és fotózás", "text": "Pezsgő, limonádé és sok-sok ölelés." },
+      { "time": "18:30", "title": "Vacsora", "text": "Négyfogásos vacsora a csűrben." },
+      { "time": "20:30", "title": "Nyitótánc", "text": "Utána indul a buli." },
+      { "time": "00:00", "title": "Menyasszonytánc", "text": "Készítsétek az aprót!" }
+    ]
+  },
+  "location": {
+    "eyebrow": "Helyszín",
+    "name": "Fehérakác Birtok",
+    "region": "Etyek",
+    "coords": "{lat}° É · {lng}° K",
+    "address_note": "",
+    "notes": [
+      "Budapest belvárosából kb. 35 perc autóval.",
+      "Ingyenes parkolás a birtok területén.",
+      "Transzferbusz Budapestre 23:00-kor és 02:00-kor."
+    ],
+    "google": "Google Térkép",
+    "apple": "Apple Térkép",
+    "copy": "Cím másolása",
+    "copied": "Cím kimásolva"
+  },
+  "dresscode": {
+    "eyebrow": "Öltözet",
+    "title": "Tavaszi elegáns",
+    "text": "Világos, tavaszi színek és kényelmes cipő – a szertartás füvön lesz, és a májusi este hűvös lehet, úgyhogy hozzatok egy kardigánt. A fehéret hagyjátok meg a menyasszonynak.",
+    "palette": ["Zsálya", "Homok", "Púder", "Olíva", "Krém"]
+  },
+  "gifts": {
+    "eyebrow": "Ajándék",
+    "title": "A legszebb ajándék, hogy ott lesztek",
+    "text": "Ha mégis szeretnétek valamivel kedveskedni, a nászutunkhoz szívesen fogadunk hozzájárulást.",
+    "show": "Számlaszám mutatása",
+    "hide": "Elrejtés",
+    "account_label": "Számlaszám",
+    "holder_label": "Kedvezményezett",
+    "note_label": "Közlemény",
+    "note": "Nászút"
+  },
+  "faq": {
+    "eyebrow": "Kérdések",
+    "title": "Amit érdemes tudni",
+    "items": [
+      { "q": "Hozhatok kísérőt?", "a": "A meghívón szereplő létszámmal tudunk számolni. Ha bizonytalan vagy, írj nekünk bátran." },
+      { "q": "Jöhetnek gyerekek?", "a": "Igen, a gyerekeket is szeretettel várjuk! Kérjük, őket is írjátok bele a visszajelzésbe, hogy tudjunk velük számolni." },
+      { "q": "Hol lehet megszállni?", "a": "A birtokon és Etyeken is van több panzió – a listát hamarosan elküldjük." },
+      { "q": "Fotózhatunk a szertartáson?", "a": "A szertartás alatt kérjük, tegyétek el a telefont – lesz fotósunk. Utána fotózzatok bátran!" },
+      { "q": "Meddig tart a buli?", "a": "Hajnali 3-ig. Az utolsó transzfer 02:00-kor indul Budapestre." }
+    ]
+  },
+  "rsvp": {
+    "eyebrow": "Visszajelzés",
+    "title": "Számíthatunk rátok?",
+    "deadline": "Kérjük, 2027. április 10-ig jelezzetek vissza.",
+    "seats_left": "Ezzel a meghívóval még {n} fő jelezhet vissza.",
+    "attending_q": "Ott lesztek az esküvőn?",
+    "yes": "Igen, ott leszünk!",
+    "no": "Sajnos nem tudunk menni",
+    "count_label": "Hány fővel érkeztek?",
+    "count_hint": "Legfeljebb {n} fő ezzel a meghívóval.",
+    "decrease": "Eggyel kevesebb",
+    "increase": "Eggyel több",
+    "guest_label": "{n}. vendég neve",
+    "name_label": "Név",
+    "name_ph": "Vezetéknév Keresztnév",
+    "child_label": "12 év alatti gyerek",
+    "diet_label": "Étkezés",
+    "diet": {
+      "vegetarian": "Vegetáriánus",
+      "vegan": "Vegán",
+      "gluten_free": "Gluténmentes",
+      "lactose_free": "Laktózmentes"
+    },
+    "diet_notes_label": "Allergia, egyéb kérés",
+    "diet_notes_ph": "Pl. Tóth Eszter – diómentes",
+    "message_label": "Üzenet nekünk",
+    "optional": "nem kötelező",
+    "message_ph": "Egy jókívánság, egy dal a DJ-nek…",
+    "privacy_note": "Az adatokat csak az esküvő szervezéséhez használjuk, utána töröljük.",
+    "privacy_link": "Részletek",
+    "submit": "Visszajelzés küldése",
+    "save": "Módosítás mentése",
+    "cancel_edit": "Mégse",
+    "sending": "Küldés…",
+    "err_attending": "Kérjük, válassz egy lehetőséget.",
+    "err_name": "Kérjük, add meg a nevet.",
+    "err_full": "Időközben betelt a meghívó. Kérjük, írj nekünk.",
+    "err_generic": "Valami hiba történt. Próbáld újra, vagy írj nekünk.",
+    "success_title_yes": "Köszönjük, várunk titeket!",
+    "success_title_no": "Köszönjük, hogy jeleztétek",
+    "success_text_yes": "Megkaptuk a visszajelzéseteket. Az esküvő előtt küldünk még részleteket.",
+    "success_text_no": "Nagyon fogtok hiányozni. Ha mégis változna valami, az alábbi kóddal módosíthatjátok a választ.",
+    "summary_count": "Létszám",
+    "summary_names": "Nevek",
+    "summary_diet": "Étkezés",
+    "summary_message": "Üzenet",
+    "summary_answer": "Válasz",
+    "people": "{n} fő",
+    "children": "ebből {n} gyerek",
+    "code_label": "Módosító kód",
+    "code_hint": "Őrizd meg ezt a kódot – ezzel a határidőig módosíthatod a visszajelzést.",
+    "edit": "Visszajelzés módosítása",
+    "editing_note": "A korábbi visszajelzéseteket módosítjátok.",
+    "full_title": "Ezen a meghívón minden hely betelt",
+    "full_text": "Ha szerinted ez tévedés, írj nekünk bátran.",
+    "closed_title": "A visszajelzési határidő lejárt",
+    "closed_text": "Ha változott valami, kérjük, keressetek minket közvetlenül.",
+    "have_code": "Van módosító kódod?",
+    "code_ph": "XXXX-XXXX",
+    "open_code": "Megnyitás",
+    "err_code": "Ezt a kódot nem találjuk. Ellenőrizd, és próbáld újra."
+  },
+  "calendar": {
+    "title": "Barbara & Ádám esküvője",
+    "description": "Program és részletek a meghívó linkjén."
+  },
+  "contact": {
+    "eyebrow": "Kapcsolat",
+    "title": "Kérdésetek van?",
+    "text": "Írjatok vagy hívjatok bátran.",
+    "bride": "Menyasszony",
+    "groom": "Vőlegény",
+    "whatsapp": "WhatsApp",
+    "call": "Hívás"
+  },
+  "footer": {
+    "with_love": "Szeretettel várunk benneteket",
+    "privacy": "Adatkezelés"
+  },
+  "privacy": {
+    "title": "Adatkezelés",
+    "p1": "A visszajelzésben megadott neveket, étkezési igényeket és üzeneteket kizárólag az esküvő szervezéséhez használjuk (létszám, ültetés, menü).",
+    "p2": "Az adatokat csak mi és a szervezésben segítő családtagok látják. A vendéglátóval csak a szükséges mértékben osztjuk meg őket.",
+    "p3": "Az esküvő után legkésőbb három hónappal minden adatot törlünk. Ha ezt korábban szeretnéd, írj nekünk."
+  },
+  "sticky": "Visszajelzés"
+}
