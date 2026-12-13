@@ -1,7 +1,7 @@
 /* Falling cherry blossom petals on the invitation page: a few small petals
    drift down the screen, flutter and turn, and swirl gently away from the
    mouse. Coming from the opening page, a shower of petals continues the
-   transition and then thins out to the calm few.
+   transition and fades out within ~9 seconds, leaving the calm few.
 
    Plain 2D canvas (no 3D library), so it stays light on phones. Petals never
    block clicks. Nothing runs for people who turned off animations, and it
@@ -76,11 +76,12 @@
   function makePetal(fromTop, extra) {
     return {
       x: Math.random() * width,
-      y: fromTop ? -20 - Math.random() * height * (extra ? 0.9 : 0.2) : Math.random() * height,
+      // Shower petals start spread over the top of the screen; steady ones anywhere.
+      y: extra ? -20 - height * 0.35 + Math.random() * height * 0.75 : fromTop ? -20 - Math.random() * height * 0.2 : Math.random() * height,
       vx: 0,
       vy: 0,
       size: (small ? 15 : 19) + Math.random() * (small ? 8 : 12), // px tall
-      fall: 28 + Math.random() * 30, // px per second
+      fall: extra ? 85 + Math.random() * 55 : 28 + Math.random() * 30, // px per second (the shower falls faster)
       sway: 18 + Math.random() * 26,
       swaySpeed: 0.6 + Math.random() * 0.9,
       phase: Math.random() * Math.PI * 2,
@@ -104,7 +105,10 @@
   window.addEventListener('resize', resize);
   resize();
 
-  // Arriving from the opening page: a shower of petals continues the transition.
+  // Arriving from the opening page: a shower of petals continues the transition,
+  // then fades out between SHOWER_FADE and SHOWER_END seconds.
+  const SHOWER_FADE = 6;
+  const SHOWER_END = 9;
   let fromOpening = false;
   try {
     fromOpening = sessionStorage.getItem('petal-shower') === '1';
@@ -180,6 +184,15 @@
         Object.assign(p, makePetal(true, false), { y: -20 });
       }
 
+      let fade = 1;
+      if (p.extra) {
+        if (time > SHOWER_END) {
+          petals.splice(i, 1);
+          continue;
+        }
+        fade = Math.min(1, (SHOWER_END - time) / (SHOWER_END - SHOWER_FADE));
+      }
+
       const sx = 0.35 + 0.65 * Math.abs(Math.cos(p.flip)); // turning over
       const h = p.size;
       const w = (h * SPRITE_W) / SPRITE_H;
@@ -187,7 +200,7 @@
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.scale(sx, 1);
-      ctx.globalAlpha = p.alpha * (0.75 + 0.25 * sx); // a bit darker edge-on
+      ctx.globalAlpha = p.alpha * fade * (0.75 + 0.25 * sx); // a bit darker edge-on
       ctx.drawImage(p.sprite, -w / 2, -h / 2, w, h);
     }
     ctx.globalAlpha = 1;
