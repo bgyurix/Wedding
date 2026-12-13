@@ -197,7 +197,10 @@
     const yOf = (b) => b.y0 + b.dy;
     let side = rand() < 0.5 ? -1 : 1;
     let y = H * 0.75; // the first one shows after a little scrolling, not on top of the names
-    while (y < pageH - H * 0.2) {
+    // Stop a screen before the end: a branch lower down can't be scrolled far
+    // enough to finish growing, so it would look stuck half-drawn.
+    const lastY = pageH - H * 1.05;
+    while (y < lastY) {
       // an existing branch in this stretch: keep it and continue after it
       const near = placed.find((b) => yOf(b) >= y - H * 0.2 && yOf(b) < y + H * 1.1);
       if (near) {
@@ -211,7 +214,7 @@
         made = buildBranch(s, y + rnd(0, H * 0.6), rects);
         if (made) side = s;
       }
-      if (made && made.top < pageH - H * 0.15) {
+      if (made && made.bottom < lastY + H * 0.35) {
         made.anchor = anchorFor(made.y0, secs);
         made.dy = 0;
         placed.push(made);
@@ -234,7 +237,8 @@
     const rects = obstacles();
     const keep = [];
     for (const b of branches) {
-      if (stillClear(b, rects)) keep.push(b);
+      const pageEnd = document.documentElement.scrollHeight - H * 0.7;
+      if (stillClear(b, rects) && b.bottom + b.dy < pageEnd) keep.push(b);
       else { b.fade = 1; dying.push(b); }
     }
     const sy = window.scrollY;
