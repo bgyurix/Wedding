@@ -281,10 +281,11 @@ export function startGarden({ canvas, opening, veil, hint, small, reduceMotion, 
   const veins = makeVeinTexture();
   // r = collision radius at scale 1. Counts: desktop / phone.
   const KINDS = [
-    { open: 1, r: 0.92, count: small ? 14 : 26, seed: 7 },
-    { open: 0.55, r: 0.7, count: small ? 7 : 12, seed: 19 },
-    { open: 0, r: 0.42, count: small ? 6 : 10, seed: 31 },
+    { open: 1, r: 0.92, count: small ? 17 : 32, seed: 7 },
+    { open: 0.55, r: 0.7, count: small ? 9 : 15, seed: 19 },
+    { open: 0, r: 0.42, count: small ? 6 : 11, seed: 31 },
   ];
+  const MIDDLE = small ? 5 : 10; // extra flowers placed behind the names
   // Petal tints (multiplied with each petal's own gradient): pink, blush, white.
   const TINTS = [0xf4b6c6, 0xfbe3ea, 0xffffff, 0xfbe3ea, 0xffffff, 0xf7c9d5, 0xfbe3ea, 0xffffff].map((c) => new THREE.Color(c));
 
@@ -328,28 +329,30 @@ export function startGarden({ canvas, opening, veil, hint, small, reduceMotion, 
   });
 
   // Resting spots spread over the whole screen, evenly but not on a grid
-  // ("best candidate" sampling). Behind the names they sit a little further back.
+  // ("best candidate" sampling), plus a few extra right behind the names,
+  // where they sit a little further back.
   function layoutHomes() {
     const aspect = window.innerWidth / window.innerHeight;
     const placed = [];
     const order = bodies.slice().sort(() => Math.random() - 0.5);
-    for (const b of order) {
+    order.forEach((b, n) => {
+      // The last MIDDLE flowers fill in the area behind the names.
+      const middle = n >= order.length - MIDDLE;
       let best = null;
       let bestD = -1;
       for (let c = 0; c < 40; c++) {
-        const hx = (Math.random() * 2 - 1) * 0.94;
-        const hy = (Math.random() * 2 - 1) * 0.92;
+        const hx = (Math.random() * 2 - 1) * (middle ? 0.45 : 0.94);
+        const hy = (Math.random() * 2 - 1) * (middle ? 0.55 : 0.92);
         const inText = Math.abs(hx) < 0.42 && Math.abs(hy) < 0.5;
         let d = Infinity;
         for (const o of placed) d = Math.min(d, Math.hypot((hx - o.hx) * aspect, hy - o.hy));
-        if (inText) d *= 0.9; // only a slight preference for spots away from the names
         if (d > bestD) { bestD = d; best = { hx, hy, inText }; }
       }
       b.hx = best.hx;
       b.hy = best.hy;
       b.hz = -2.5 + Math.random() * 4 - (best.inText ? 1 : 0); // a little further back behind the names
       placed.push(best);
-    }
+    });
   }
   layoutHomes();
 
@@ -381,6 +384,7 @@ export function startGarden({ canvas, opening, veil, hint, small, reduceMotion, 
 
   const SPRING = 6;           // pull back to the resting spot (per second²)
   const DAMP_BASE = 0.2;      // velocity × 0.2 per second: halves every ~0.43 s
+  const TOUCH = 0.8;          // flowers may touch and overlap a little before they bump
   const BOUNCE = 0.8;         // restitution of flower hits...
   const SOFTEN = 2.5;         // ...then divided by this: soft, absorbing contacts
   const ROD_GAP = 0.55;       // cursor reach beyond the flower's edge
@@ -440,7 +444,7 @@ export function startGarden({ canvas, opening, veil, hint, small, reduceMotion, 
       for (let j = i + 1; j < bodies.length; j++) {
         const b = bodies[j];
         n3.subVectors(b.p, a.p);
-        const touch = a.r + b.r;
+        const touch = (a.r + b.r) * TOUCH;
         const d2 = n3.lengthSq();
         if (d2 >= touch * touch || d2 < 1e-10) continue;
         const dist = Math.sqrt(d2);
@@ -701,7 +705,7 @@ export function startGarden({ canvas, opening, veil, hint, small, reduceMotion, 
     camera.updateProjectionMatrix();
     // Pull the camera back far enough that the flowers fill the screen with
     // some room between them (about 3.9 units² of screen per flower).
-    camZ = THREE.MathUtils.clamp(Math.sqrt((bodies.length * 3.9) / (4 * camera.aspect)) / TAN, 20, 42);
+    camZ = THREE.MathUtils.clamp(Math.sqrt(((bodies.length - MIDDLE) * 3.9) / (4 * camera.aspect)) / TAN, 20, 42);
     halfH = TAN * camZ;
     halfW = halfH * camera.aspect;
     if (reduceMotion) renderStill();
