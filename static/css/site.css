@@ -393,6 +393,17 @@ main,
   font-style: italic;
 }
 
+/* ---------- Falling petals (static/js/petals.js) ---------- */
+
+.petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 55; /* above the page, below the cover */
+  pointer-events: none; /* never blocks clicks */
+}
+
 /* ---------- Cover (envelope screen) ---------- */
 
 .cover {

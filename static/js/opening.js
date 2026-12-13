@@ -61,7 +61,10 @@
   let leaving = false;
 
   function goToInvitation() {
-    try { sessionStorage.setItem('cover-opened', '1'); } catch { /* ignore */ }
+    try {
+      sessionStorage.setItem('cover-opened', '1');
+      sessionStorage.setItem('petal-shower', '1'); // the invitation continues with a petal shower
+    } catch { /* ignore */ }
     location.href = 'index.html';
   }
 
