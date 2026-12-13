@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
 PAGES = {
     "Invitation": "/prototype/index.html",
+    "Opening": "/prototype/opening.html",
     "Admin": "/prototype/admin.html",
 }
 

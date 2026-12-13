@@ -22,6 +22,17 @@ Pages (port 8000, or the next free one, as printed in the console):
 
 - Invitation: http://localhost:8000/prototype/index.html
 - Admin: http://localhost:8000/prototype/admin.html
+- Opening page (3D cherry blossom garden): http://localhost:8000/prototype/opening.html
+
+### The 3D opening page
+
+`prototype/opening.html` is a separate, swappable welcome page: 3D cherry blossoms (open flowers, half-open flowers and buds) float across the whole screen and react to the cursor like the shapes on lusion.co. Moving the mouse shoves and tumbles the flowers it touches, a click blasts the nearby ones away, and they all float back to their spots. **Enter** blasts them away and opens `index.html`, skipping that page's own cover.
+
+- To use it as the first page, send guests the opening page link instead of `index.html`. To go back, just link `index.html` again; nothing else needs changing.
+- Files: `static/js/opening.js` (names, languages, Enter; always works), `static/js/blossoms.js` (the 3D scene, three.js from a CDN), `static/css/opening.css`.
+- Feel settings are in the "Physics" block of `blossoms.js` (`SPRING`, `ROD_SHOVE`, `ROD_DRAG`, `MAX_SPEED`, `ROLL`). Flower counts are in `KINDS`.
+- The earlier floating tree island is kept as a backup: add `?scene=garden` to the address (`static/js/garden.js`).
+- If 3D can't run (old phone, blocked network), guests get the names and the Enter button on a plain background. Add `?debug` to the address to inspect the state in the console.
 
 `run.py` turns off browser caching, so a normal refresh always shows your latest changes. Needs Python 3.8+, nothing to install.
 

@@ -1,0 +1,344 @@
+/* Opening page: 3D cherry blossom garden (prototype/opening.html) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 20%, #fbf6ef 0%, #f6eee4 55%, #f1e2da 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* ---------- 3D canvas ---------- */
+
+.garden {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-out);
+}
+
+.garden.is-ready {
+  opacity: 1;
+}
+
+.garden.is-dragging {
+  cursor: grabbing;
+}
+
+.no-webgl .garden {
+  display: none;
+}
+
+/* Cream veil used for the exit transition */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #f6eee4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s var(--ease-inout);
+}
+
+.veil.is-on {
+  opacity: 1;
+}
+
+/* ---------- Text overlay ---------- */
+
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(10vh, 72px) 20px max(7vh, 40px);
+  text-align: center;
+  pointer-events: none; /* drags go through to the garden */
+}
+
+.opening > * {
+  pointer-events: none;
+}
+
+.opening__text {
+  position: relative;
+  padding: 18px 40px 26px;
+}
+
+/* Soft cream glow so the names stay readable over the blossoms */
+.opening__text::before {
+  content: "";
+  position: absolute;
+  inset: -30% -25%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(250, 245, 238, 0.82), rgba(250, 245, 238, 0.45) 55%, transparent);
+  filter: blur(6px);
+}
+
+.opening__eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.opening__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 14vw, 118px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.opening__amp {
+  margin: 0.04em 0;
+  background: linear-gradient(135deg, #b8912c, #e2bc4f 45%, #a87a22 70%, #d4af37);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.48em;
+  font-style: italic;
+}
+
+html[lang="zh-Hans"] .opening__names {
+  font-size: clamp(48px, 12vw, 96px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.opening__date {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4.4vw, 26px);
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* ---------- Enter button + hint ---------- */
+
+.opening__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.opening__enter {
+  position: relative;
+  min-width: 190px;
+  padding: 17px 38px;
+  border: 1px solid rgba(184, 145, 44, 0.65);
+  border-radius: 999px;
+  background: rgba(31, 42, 30, 0.92);
+  color: #fbf6ef;
+  font: 500 13px/1 var(--font-body);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 10px 30px -12px rgba(31, 42, 30, 0.55), inset 0 0 0 3px rgba(31, 42, 30, 0.92), inset 0 0 0 4px rgba(212, 175, 55, 0.35);
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out),
+    background-color 0.5s var(--ease-out);
+}
+
+.opening__enter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -12px rgba(31, 42, 30, 0.6), inset 0 0 0 3px rgba(31, 42, 30, 0.92), inset 0 0 0 4px rgba(212, 175, 55, 0.6);
+}
+
+.opening__enter:active {
+  transform: scale(0.98);
+}
+
+.opening__enter:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 4px;
+}
+
+.opening__hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(250, 245, 238, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: rgba(31, 42, 30, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  transition: opacity 0.8s var(--ease-out);
+}
+
+.opening__hint.is-gone {
+  opacity: 0;
+}
+
+/* A little dot sliding left-right: "drag me" */
+.opening__hint-icon {
+  position: relative;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(31, 42, 30, 0.18);
+}
+
+.opening__hint-icon::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9a227;
+  animation: hint-drag 2.4s var(--ease-inout) infinite;
+}
+
+@keyframes hint-drag {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(26px); }
+}
+
+.no-webgl .opening__hint {
+  display: none;
+}
+
+/* ---------- Language switch ---------- */
+
+.lang {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(31, 42, 30, 0.12);
+  border-radius: 999px;
+  background: rgba(250, 245, 238, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: auto !important;
+}
+
+.lang button {
+  min-width: 42px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 12px/1 var(--font-body);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+
+.lang button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fbf6ef;
+}
+
+.lang button:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}
+
+/* ---------- Entrance + exit ---------- */
+
+.js .opening__eyebrow,
+.js .opening__names > *,
+.js .opening__date,
+.js .opening__actions {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 1.2s var(--ease-out),
+    transform 1.4s var(--ease-out);
+}
+
+.is-in .opening__eyebrow { transition-delay: 0.5s; }
+.is-in .opening__names > :nth-child(1) { transition-delay: 0.65s; }
+.is-in .opening__names > :nth-child(2) { transition-delay: 0.8s; }
+.is-in .opening__names > :nth-child(3) { transition-delay: 0.95s; }
+.is-in .opening__date { transition-delay: 1.1s; }
+.is-in .opening__actions { transition-delay: 1.35s; }
+
+.is-in .opening__eyebrow,
+.is-in .opening__names > *,
+.is-in .opening__date,
+.is-in .opening__actions {
+  opacity: 1;
+  transform: none;
+}
+
+.opening.is-leaving .opening__text,
+.opening.is-leaving .opening__actions {
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 1.2s var(--ease-out);
+}
+
+@media (max-width: 520px) {
+  .opening__text {
+    padding: 14px 16px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .opening__eyebrow,
+  .js .opening__names > *,
+  .js .opening__date,
+  .js .opening__actions,
+  .opening__hint-icon::after {
+    transition: opacity 0.4s linear;
+    transform: none;
+    animation: none;
+  }
+
+  .opening.is-leaving .opening__text,
+  .opening.is-leaving .opening__actions {
+    transform: none;
+  }
+}

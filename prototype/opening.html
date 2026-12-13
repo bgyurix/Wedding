@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hu" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Barbara & Ádám · 2027. május 15.</title>
+  <meta name="description" content="Szeretettel meghívunk benneteket az esküvőnkre.">
+  <meta name="theme-color" content="#f6eee4">
+
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../static/css/tokens.css">
+  <link rel="stylesheet" href="../static/css/opening.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <!-- three.js from a CDN, pinned to one version -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!--
+    Opening page (swappable): a 3D cherry blossom garden you can drag and fling.
+    It keeps spinning with momentum, the trees lean with the motion, and petals
+    swirl and dodge the cursor. "Enter" flies into the garden and opens the
+    invitation (index.html), skipping that page's own cover.
+    To use it as the first page, link guests here instead of index.html.
+  -->
+  <canvas class="garden" id="garden" aria-hidden="true"></canvas>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+
+  <main class="opening" id="opening">
+    <div class="lang" role="group" aria-label="Nyelv · Language · 语言">
+      <button type="button" data-lang="hu" lang="hu" aria-pressed="true">HU</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+    </div>
+
+    <div class="opening__text">
+      <p class="opening__eyebrow" data-t="eyebrow">Összeházasodunk</p>
+      <h1 class="opening__names">
+        <span data-t="a">Barbara</span>
+        <span class="opening__amp" aria-hidden="true">&amp;</span>
+        <span class="sr-only" data-t="and">és</span>
+        <span data-t="b">Ádám</span>
+      </h1>
+      <p class="opening__date" data-t="date">2027. május 15.</p>
+    </div>
+
+    <div class="opening__actions">
+      <button type="button" class="opening__enter" id="enter" data-t="enter">Belépés</button>
+      <p class="opening__hint" id="hint" aria-hidden="true">
+        <span class="opening__hint-icon"></span><span data-t="hint">Érintsd meg a virágokat</span>
+      </p>
+    </div>
+  </main>
+
+  <script src="../static/js/opening.js"></script>
+</body>
+</html>
