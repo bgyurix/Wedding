@@ -2,26 +2,30 @@
    Mirror these as Figma variables so design and code stay in sync. */
 
 :root {
-  /* Colour */
-  --paper: #f5efe4;
-  --paper-deep: #ede4d4;
-  --card: #fbf8f3;
-  --white: #ffffff;
-  --ink: #1f2a1e;
-  --ink-hover: #2e3b2c;
-  --ink-2: #4a5446;
-  --ink-3: #7b8275;
-  --line: rgba(31, 42, 30, 0.14);
-  --line-strong: rgba(31, 42, 30, 0.28);
-  --accent: #8a5a2c;
-  --accent-deep: #6b4320;
-  --accent-soft: #efe2cf;
-  --sage: #7f8f70;
-  --sage-soft: #dfe3d3;
+  /* Colour: taken from the watercolor paintings (design/paintings) */
+  --paper: #fcf4ea;          /* cream watercolor paper */
+  --paper-deep: #f7ead9;     /* warmer wash for tinted sections */
+  --card: #fffaf3;
+  --white: #fffdf9;
+  --ink: #24413b;            /* deep green-teal ink instead of near-black */
+  --ink-hover: #1a332e;
+  --ink-2: #44605a;          /* body-soft, 6:1 on paper */
+  --ink-3: #62766f;          /* captions, 4.5:1 on paper */
+  --line: rgba(36, 65, 59, 0.13);
+  --line-strong: rgba(36, 65, 59, 0.26);
+  --accent: #b2433d;         /* deep coral, readable as text (5:1) */
+  --accent-deep: #8c302d;
+  --accent-soft: #fbe2d8;
+  --coral: #e8715f;          /* quince blossom: decorative only */
+  --rose: #d9587a;
+  --violet: #8a6bb8;
+  --gold: #d6a24a;
+  --sage: #8c9f6a;
+  --sage-soft: #e5ead4;
   --danger: #9a2f2a;
-  --danger-soft: #f6e1dd;
+  --danger-soft: #f8e0dc;
   --success: #3f6b45;
-  --success-soft: #e1ebdd;
+  --success-soft: #e4ecdc;
 
   /* Type */
   --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
@@ -30,14 +34,14 @@
 
   /* Shape */
   --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 18px;
+  --radius: 12px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(31, 42, 30, 0.06);
-  --shadow: 0 1px 2px rgba(31, 42, 30, 0.05), 0 12px 32px -16px rgba(31, 42, 30, 0.22);
-  --shadow-lg: 0 24px 60px -24px rgba(31, 42, 30, 0.38);
+  /* Elevation: airy, tinted with the ink, never heavy */
+  --shadow-sm: 0 1px 2px rgba(36, 65, 59, 0.05);
+  --shadow: 0 1px 1px rgba(36, 65, 59, 0.03), 0 14px 36px -22px rgba(36, 65, 59, 0.2);
+  --shadow-lg: 0 24px 56px -28px rgba(36, 65, 59, 0.3);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* soft, long settle */

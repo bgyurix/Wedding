@@ -61,6 +61,61 @@ body {
   opacity: 1;
 }
 
+/* ---------- The two painted birds, a little to the side ---------- */
+
+.opening__birds {
+  position: fixed;
+  z-index: 1;
+  right: clamp(8px, 7vw, 140px);
+  top: 50%;
+  width: clamp(170px, 22vw, 340px);
+  translate: 0 -50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: birds-in 1.8s 0.6s var(--ease-out) forwards;
+}
+
+/* a soft paper halo so the birds read over the flowers */
+.opening__birds::before {
+  content: "";
+  position: absolute;
+  inset: -12% -18%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(252, 244, 234, 0.92), rgba(252, 244, 234, 0.6) 55%, rgba(252, 244, 234, 0) 100%);
+}
+
+.opening__birds img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 40% 30%;
+  animation: birds-breathe 7s 2.4s ease-in-out infinite;
+}
+
+@keyframes birds-in {
+  from { opacity: 0; filter: blur(8px); transform: translateY(18px); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+@keyframes birds-breathe {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50%      { transform: rotate(-1.2deg) translateY(-4px); }
+}
+
+@media (max-width: 699px) {
+  .opening__birds {
+    top: auto;
+    bottom: 13vh;
+    right: 2vw;
+    width: 36vw;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening__birds { animation: none; opacity: 1; }
+  .opening__birds img { animation: none; }
+}
+
 /* ---------- Text overlay ---------- */
 
 .opening {

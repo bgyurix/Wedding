@@ -1,0 +1,67 @@
+/* Watercolor sprays (static/js/watercolor.js): painted branches that grow in
+   from the page edges, one flower per section. Decorative only. */
+
+.has-wc {
+  position: relative;
+  isolation: isolate;             /* z-index -1 below = above the section's own wash, under its text */
+  overflow-x: clip;               /* sprays bleed off the edge without a sideways scrollbar */
+}
+
+.wc {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: var(--ratio);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  user-select: none;
+}
+.wc--left  { left: 0;  transform: translateX(-14%); }
+.wc--right { right: 0; transform: translateX(14%); }
+.wc--left.wc--flip  { transform: translateX(-14%) scaleX(-1); }
+.wc--right.wc--flip { transform: translateX(14%) scaleX(-1); }
+
+.wc__stem,
+.wc__bloom {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+.wc__stem { inset: 0; width: 100%; height: 100%; }
+.wc__bloom {
+  opacity: 0;
+  transform-origin: 50% 62%;
+  will-change: transform, opacity;
+}
+
+/* Phones: the sprays tuck further off the edge and sit lighter behind text. */
+@media (max-width: 699px) {
+  .wc--left  { transform: translateX(-26%); }
+  .wc--right { transform: translateX(26%); }
+  .wc--left.wc--flip  { transform: translateX(-26%) scaleX(-1); }
+  .wc--right.wc--flip { transform: translateX(26%) scaleX(-1); }
+  .has-wc .wc { filter: opacity(0.85); }
+}
+
+/* Two birds on the cover (the page's own opening card) */
+.cover__birds {
+  position: absolute;
+  right: max(2vw, 12px);
+  top: 50%;
+  width: clamp(150px, 24vw, 330px);
+  transform: translateY(-52%);
+  pointer-events: none;
+  opacity: 0;
+  animation: wc-birds-in 1.6s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@media (max-width: 699px) {
+  .cover__birds { width: 38vw; top: auto; bottom: 2vh; right: 0; transform: none; }
+}
+@keyframes wc-birds-in {
+  from { opacity: 0; filter: blur(6px); translate: 0 14px; }
+  to   { opacity: 1; filter: none; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wc, .wc__bloom { transition: none; }
+  .cover__birds { animation: none; opacity: 1; }
+}
