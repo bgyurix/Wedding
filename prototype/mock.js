@@ -11,9 +11,9 @@ window.WEDDING_CONFIG = {
   weddingEnd: '2027-05-16T03:00:00+02:00',
   rsvpDeadline: '2027-04-10T23:59:59+02:00',
   venue: {
-    address: '2091 Etyek, Akácfa utca 12.', // placeholder address
-    lat: 47.4466,
-    lng: 18.7517,
+    address: '2182 Domonyvölgy, Fenyő utca 47.',
+    lat: 47.6203,
+    lng: 19.4312,
   },
   palette: ['#a7b39a', '#d9c7a7', '#e3c4bb', '#7d8459', '#f3ead8'],
   bank: {
