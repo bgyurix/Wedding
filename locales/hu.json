@@ -29,7 +29,7 @@
   },
   "hero": {
     "eyebrow": "Összeházasodunk",
-    "place": "Lázár Lovaspark · Gödöllő",
+    "place": "Mythos Resort · Domonyvölgy",
     "cta_rsvp": "Visszajelzés",
     "cta_calendar": "Naptárba"
   },
@@ -57,13 +57,13 @@
   },
   "location": {
     "eyebrow": "Helyszín",
-    "name": "Lázár Lovaspark",
-    "region": "Gödöllő",
+    "name": "Mythos Resort",
+    "region": "Domonyvölgy",
     "coords": "{lat}° É · {lng}° K",
     "address_note": "",
     "notes": [
       "Budapest belvárosából kb. 40 perc autóval, az M3-ason.",
-      "Ingyenes parkolás a lovaspark területén.",
+      "Ingyenes parkolás a resort területén.",
       "Transzferbusz Budapestre 23:00-kor és 02:00-kor."
     ],
     "google": "Google Térkép",
@@ -94,7 +94,7 @@
     "items": [
       { "q": "Hozhatok kísérőt?", "a": "A meghívón szereplő létszámmal tudunk számolni. Ha bizonytalan vagy, írj nekünk bátran." },
       { "q": "Jöhetnek gyerekek?", "a": "Igen, a gyerekeket is szeretettel várjuk! Kérjük, őket is írjátok bele a visszajelzésbe, hogy tudjunk velük számolni." },
-      { "q": "Hol lehet megszállni?", "a": "A lovasparkban és Gödöllőn is van több szállás – a listát hamarosan elküldjük." },
+      { "q": "Hol lehet megszállni?", "a": "A Mythos Resortban is lehet szobát foglalni, és a környéken, Gödöllőn is van több szállás – a listát hamarosan elküldjük." },
       { "q": "Fotózhatunk a szertartáson?", "a": "A szertartás alatt kérjük, tegyétek el a telefont – lesz fotósunk. Utána fotózzatok bátran!" },
       { "q": "Meddig tart a buli?", "a": "Hajnali 3-ig. Az utolsó transzfer 02:00-kor indul Budapestre." }
     ]

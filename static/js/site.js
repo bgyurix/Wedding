@@ -322,15 +322,17 @@
 
   function renderLocation() {
     const { lat, lng, address } = CFG.venue;
-    const name = t('location.name');
+    const name = CFG.venue.name || t('location.name');
+    const query = encodeURIComponent(`${name}, ${address}`);
     $('#address').textContent = address;
     if (has('#coords')) $('#coords').textContent = t('location.coords', { lat: lat.toFixed(2), lng: lng.toFixed(2) });
     const note = t('location.address_note');
     $('#address-note').textContent = note;
     $('#address-note').hidden = !note;
     $('#location-notes').replaceChildren(...t('location.notes').map((text) => h('li', { text })));
-    $('#map-google').href = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-    $('#map-apple').href = `https://maps.apple.com/?ll=${lat},${lng}&q=${encodeURIComponent(name)}`;
+    // search by name and address, so the maps open the resort's own listing
+    $('#map-google').href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+    $('#map-apple').href = `https://maps.apple.com/?q=${encodeURIComponent(name)}&address=${encodeURIComponent(address)}&ll=${lat},${lng}`;
   }
 
   function renderPalette() {

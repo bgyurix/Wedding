@@ -29,7 +29,7 @@
   },
   "hero": {
     "eyebrow": "We're getting married",
-    "place": "Lázár Equestrian Park · Gödöllő, Hungary",
+    "place": "Mythos Resort · Domonyvölgy, Hungary",
     "cta_rsvp": "RSVP",
     "cta_calendar": "Add to calendar"
   },
@@ -57,13 +57,13 @@
   },
   "location": {
     "eyebrow": "Venue",
-    "name": "Lázár Equestrian Park",
-    "region": "Gödöllő, Hungary",
+    "name": "Mythos Resort",
+    "region": "Domonyvölgy, Hungary",
     "coords": "{lat}° N · {lng}° E",
     "address_note": "",
     "notes": [
       "About 40 minutes by car from central Budapest, via the M3.",
-      "Free parking at the park.",
+      "Free parking at the resort.",
       "Shuttle bus back to Budapest at 23:00 and 02:00."
     ],
     "google": "Google Maps",
@@ -94,7 +94,7 @@
     "items": [
       { "q": "Can I bring a plus-one?", "a": "We can only plan for the number of guests on your invitation. If you're unsure, just ask us." },
       { "q": "Are children welcome?", "a": "Yes! Please include them in your RSVP so we can plan seats and meals." },
-      { "q": "Where can we stay?", "a": "There are several guesthouses at the park and in Gödöllő – we'll send a list soon." },
+      { "q": "Where can we stay?", "a": "You can book a room at Mythos Resort itself, and there are more places to stay nearby in Gödöllő – we'll send a list soon." },
       { "q": "Can we take photos during the ceremony?", "a": "We'd love an unplugged ceremony – our photographer has it covered. After that, snap away!" },
       { "q": "How long will the party last?", "a": "Until 3 am. The last shuttle to Budapest leaves at 02:00." }
     ]
