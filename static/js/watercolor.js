@@ -32,18 +32,21 @@
   // One flower per section. side = screen edge it hangs from; flip mirrors the
   // painting so a branch painted on the left can come from the right.
   // width: [desktop, phone] in vw (desktop is capped by max px); top: CSS value
-  // (phoneTop overrides it on phones).
+  // (phoneTop overrides it on phones). On phones the sprays of ordinary sections
+  // sit in a band at the top of the section and the text starts below the
+  // flower, so it never runs over the painting (band: false turns that off).
+  // The hero and the footer keep their own layout.
   const PLAN = [
     { sel: '.hero',     spray: 'quince',      side: 'left',  flip: false, width: [32, 36], max: 560, top: '46%', phoneTop: '80%' },
     { sel: '.hero',     spray: 'quince-top',  side: 'right', flip: false, width: [26, 44], max: 460, top: '64px' },
-    { sel: '#welcome',  spray: 'sweetpea',    side: 'left',  flip: false, width: [38, 70], max: 680, top: '6%' },
+    { sel: '#welcome',  spray: 'sweetpea',    side: 'left',  flip: false, width: [38, 64], max: 680, top: '6%' },
     { sel: '#schedule', spray: 'honeysuckle', side: 'right', flip: false, width: [38, 46], max: 640, top: '3%', phoneTop: '-3%' },
-    { sel: '#location', spray: 'passion',     side: 'left',  flip: false, width: [34, 62], max: 580, top: '22%', phoneTop: '0%' },
+    { sel: '#location', spray: 'passion',     side: 'right', flip: true,  width: [34, 50], max: 580, top: '22%', phoneTop: '0%' },
     { sel: '#details',  spray: 'iris',        side: 'right', flip: true,  width: [30, 34], max: 500, top: '6%', phoneTop: '-2%' },
     { sel: '#faq',      spray: 'pompom',      side: 'left',  flip: true,  width: [24, 32], max: 380, top: '8%', phoneTop: '-2%' },
     { sel: '#rsvp',     spray: 'tulip',       side: 'right', flip: true,  width: [32, 38], max: 480, top: '30%', phoneTop: '4%' },
     { sel: '#contact',  spray: 'sweetpea2',   side: 'left',  flip: false, width: [30, 34], max: 500, top: '6%', phoneTop: '-6%' },
-    { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, top: '-8%' },
+    { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, top: '-8%', band: false },
   ];
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -95,7 +98,8 @@
     });
 
     host.appendChild(el);
-    items.push({ plan, s, el, stem, blooms, grow: 0, target: 0, done: false });
+    const band = plan.band !== false && host.classList.contains('section');
+    items.push({ plan, s, el, host, band, stem, blooms, grow: 0, target: 0, done: false });
   }
 
   function size() {
@@ -105,14 +109,25 @@
       const w = Math.min(it.plan.width[phone ? 1 : 0] * window.innerWidth / 100, phone ? 9999 : it.plan.max);
       it.el.style.width = Math.round(w) + 'px';
       it.el.style.top = (phone && it.plan.phoneTop) || it.plan.top;
+      if (it.band) {
+        it.host.style.paddingTop = '';
+        if (phone) {
+          // the flower's body takes the top ~75% of the spray; text starts below it
+          it.el.style.top = '0px';
+          const base = parseFloat(getComputedStyle(it.host).paddingTop) || 0;
+          const need = Math.round(w * it.s.h / it.s.w * 0.75 + 12);
+          if (need > base) it.host.style.paddingTop = need + 'px';
+        }
+      }
     }
   }
 
   // Paint one spray at growth g (0..1) and time t (seconds, for the sway).
   function paint(it, g, t) {
-    // Mask edge sweeps a little past both ends so the far tip fades in softly.
-    const p = -20 + g * 140;
-    const m = `linear-gradient(${it.s.dir}deg, #000 ${p - 22}%, rgba(0,0,0,.35) ${p - 8}%, transparent ${p}%)`;
+    // The branch is painted in along its growing direction: a short soft edge,
+    // so the half-grown part never looks washed out.
+    const p = -6 + g * 118;
+    const m = `linear-gradient(${it.s.dir}deg, #000 ${p - 9}%, transparent ${p}%)`;
     it.stem.style.webkitMaskImage = m;
     it.stem.style.maskImage = m;
     it.el.style.opacity = g > 0 ? 1 : 0;
@@ -131,8 +146,10 @@
       const rot = (1 - open) * -30 + sway;
       b.img.style.opacity = budIn.toFixed(3);
       b.img.style.transform = `rotate(${rot.toFixed(2)}deg) scale(${(scale * sx).toFixed(3)}, ${scale.toFixed(3)})`;
-      const blur = (1 - open) * 2.5;
-      b.img.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px) saturate(${(1.35 - 0.35 * open).toFixed(2)}) brightness(${(0.9 + 0.1 * open).toFixed(2)})` : '';
+      // a bud is a touch deeper in colour, then softens as it opens (no blur:
+      // a blurred bud looked as if the picture had not loaded)
+      const sat = 1.25 - 0.25 * open;
+      b.img.style.filter = sat > 1.005 ? `saturate(${sat.toFixed(3)})` : '';
     }
   }
 
@@ -192,6 +209,7 @@
       window.__wc = {
         list: () => items.map((it) => ({ spray: it.plan.spray, sel: it.plan.sel, grow: +it.grow.toFixed(3), top: Math.round(it.el.getBoundingClientRect().top + window.scrollY) })),
         growAll: () => { for (const it of items) it.target = 1; kick(); },
+        setAll: (g) => { for (const it of items) { it.grow = it.target = g; paint(it, g, 0); } },
       };
     }
   }

@@ -41,6 +41,10 @@
   .wc--left.wc--flip  { transform: translateX(-26%) scaleX(-1); }
   .wc--right.wc--flip { transform: translateX(26%) scaleX(-1); }
   .has-wc .wc { filter: opacity(0.85); }
+  /* a soft paper glow behind the words, in case a leaf or tendril reaches them */
+  .has-wc :is(h2, h3, p, li, address) {
+    text-shadow: 0 0 2px var(--paper), 0 0 8px var(--paper), 0 0 16px var(--paper);
+  }
 }
 
 /* Two birds on the cover (the page's own opening card) */

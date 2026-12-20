@@ -59,7 +59,8 @@ It must be served (not opened as a file), because translations load from
   `admin.js`.
 - `static/img/wc/` flower cut-outs: `<name>.webp` (branch and leaves) plus
   `<name>-bloom<N>.webp` (petals, animated from bud to bloom).
-  `design/cut.py` makes them from `design/paintings/`.
+  `design/cut.py` makes them from `design/paintings/`, then
+  `design/split_blooms.py` keeps the leaves on the branch so there are no seams.
 - `locales/{hu,en,zh}.json` all visible text. Add every new key to all three
   files; Hungarian is the source.
 - `app/` FastAPI backend (not built yet; files describe what goes in them),
