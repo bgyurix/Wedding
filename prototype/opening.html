@@ -36,7 +36,13 @@
   -->
   <canvas class="garden" id="garden" aria-hidden="true"></canvas>
   <div class="veil" id="veil" aria-hidden="true"></div>
-  <div class="opening__birds" aria-hidden="true"><img src="../static/img/wc/birds.webp" alt="" decoding="async"></div>
+  <!-- Blossoming wild cherry branches at eye level, a slice of the trunk at the
+       left edge, with the two quetzals on a branch (design/compose_tree.py). It grows in from the
+       bottom on load. Wide screens get a landscape painting, phones a tall one. -->
+  <picture class="opening__tree" aria-hidden="true">
+    <source media="(min-width: 900px) and (min-aspect-ratio: 13/10)" srcset="../static/img/wc/tree-wide.webp">
+    <img src="../static/img/wc/tree-tall.webp" alt="" decoding="async" fetchpriority="high">
+  </picture>
 
   <main class="opening" id="opening">
     <div class="lang" role="group" aria-label="Nyelv · Language · 语言">
@@ -46,6 +52,7 @@
     </div>
 
     <div class="opening__text">
+      <span class="opening__arch" aria-hidden="true"></span>
       <p class="opening__eyebrow" data-t="eyebrow">Összeházasodunk</p>
       <h1 class="opening__names">
         <span data-t="a">Barbara</span>
@@ -53,6 +60,7 @@
         <span class="sr-only" data-t="and">és</span>
         <span data-t="b">Ádám</span>
       </h1>
+      <div class="opening__ornament" aria-hidden="true"><span></span></div>
       <p class="opening__date" data-t="date">2027. május 15.</p>
     </div>
 

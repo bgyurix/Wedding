@@ -33,7 +33,9 @@
   // painting so a branch painted on the left can come from the right.
   // width: [desktop, phone] in vw (desktop is capped by max px); top: CSS value
   // (phoneTop overrides it on phones).
-  const PLAN = [
+  // A page can bring its own plan (the opening page does) by setting
+  // window.WC_PLAN before this script. delay = seconds before it starts growing.
+  const PLAN = window.WC_PLAN || [
     { sel: '.hero',     spray: 'quince',      side: 'left',  flip: false, width: [32, 36], max: 560, top: '46%', phoneTop: '80%' },
     { sel: '.hero',     spray: 'quince-top',  side: 'right', flip: false, width: [26, 44], max: 460, top: '64px' },
     { sel: '#welcome',  spray: 'sweetpea',    side: 'left',  flip: false, width: [38, 70], max: 680, top: '6%' },
@@ -157,6 +159,7 @@
     last = t;
     let moving = false;
     for (const it of items) {
+      if (it.plan.delay && now < it.plan.delay * 1000) { moving = true; continue; }
       if (it.grow < it.target) {
         // ease towards the target, at most a full grow in ~1.6 s
         it.grow = Math.min(it.target, it.grow + Math.max((it.target - it.grow) * (1 - Math.pow(0.04, dt)), dt * 0.08));

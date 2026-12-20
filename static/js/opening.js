@@ -113,7 +113,11 @@
     if (garden) garden.reset();
   });
 
-  if (!hasWebGL()) {
+  // The 3D blossoms are switched off: the page shows the names, the birds and
+  // Enter on the cream background. Set to true to bring them back.
+  const SHOW_BLOSSOMS = false;
+
+  if (!SHOW_BLOSSOMS || !hasWebGL()) {
     useFallback();
   } else {
     // Default scene: the blossom cluster. ?scene=garden shows the tree island instead.
