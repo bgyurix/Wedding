@@ -17,6 +17,8 @@
   const ZH_FONT_URL = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap';
 
   const $ = (sel, root = document) => root.querySelector(sel);
+  // The save-the-date page leaves some sections out; skip their code there.
+  const has = (sel) => !!document.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -279,14 +281,14 @@
   function render() {
     applyStaticText();
     renderDates();
-    renderSchedule();
-    renderLocation();
-    renderPalette();
-    renderBank();
-    renderFaq();
+    if (has('#timeline')) renderSchedule();
+    if (has('#address')) renderLocation();
+    if (has('#palette')) renderPalette();
+    if (has('#gifts-toggle')) renderBank();
+    if (has('#faq-list')) renderFaq();
     renderContacts();
     tickCountdown();
-    rsvp.renderLanguage();
+    if (rsvp.form) rsvp.renderLanguage();
     observeReveal();
     state.firstRender = false;
   }
@@ -294,7 +296,7 @@
   function renderDates() {
     const longDate = formatDate(CFG.weddingStart, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
     $('#hero-date').textContent = longDate;
-    $('#schedule-date').textContent = longDate;
+    if (has('#schedule-date')) $('#schedule-date').textContent = longDate;
     $('#footer-date').textContent = formatDate(CFG.weddingStart, { year: 'numeric', month: '2-digit', day: '2-digit' });
   }
 
@@ -321,7 +323,7 @@
     const { lat, lng, address } = CFG.venue;
     const name = t('location.name');
     $('#address').textContent = address;
-    $('#coords').textContent = t('location.coords', { lat: lat.toFixed(2), lng: lng.toFixed(2) });
+    if (has('#coords')) $('#coords').textContent = t('location.coords', { lat: lat.toFixed(2), lng: lng.toFixed(2) });
     const note = t('location.address_note');
     $('#address-note').textContent = note;
     $('#address-note').hidden = !note;
@@ -364,6 +366,7 @@
 
   // Animated <details>: the answer slides open/closed, the + turns into a −.
   function initFaq() {
+    if (!has('#faq-list')) return;
     $('#faq-list').addEventListener('click', (e) => {
       const summary = e.target.closest('summary');
       if (!summary) return;
@@ -563,11 +566,11 @@
   function initStaticActions() {
     $('#add-calendar').addEventListener('click', downloadCalendar);
 
-    $('#copy-address').addEventListener('click', async () => {
+    if (has('#copy-address')) $('#copy-address').addEventListener('click', async () => {
       if (await copyText(CFG.venue.address)) toast(t('location.copied'));
     });
 
-    $('#gifts-toggle').addEventListener('click', (e) => {
+    if (has('#gifts-toggle')) $('#gifts-toggle').addEventListener('click', (e) => {
       const btn = e.currentTarget;
       const open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
@@ -575,7 +578,7 @@
       renderBank();
     });
 
-    $('#copy-account').addEventListener('click', async () => {
+    if (has('#copy-account')) $('#copy-account').addEventListener('click', async () => {
       if (await copyText(CFG.bank.account.replace(/-/g, ''))) toast(t('common.copied'));
     });
 
@@ -599,7 +602,7 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    if (!('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window) || !has('#sticky-cta') || !has('#rsvp')) return;
     const sticky = $('#sticky-cta');
     let heroVisible = true;
     let rsvpVisible = false;
@@ -626,6 +629,7 @@
 
     init() {
       this.form = $('#rsvp-form');
+      if (!this.form) return;
 
       this.form.addEventListener('change', (e) => {
         if (e.target.name === 'attending') this.setAttending(e.target.value);

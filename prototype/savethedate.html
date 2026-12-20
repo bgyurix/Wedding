@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- Save the date: a shorter copy of index.html with only the names, date,
+     venue and contacts. The full invitation (schedule, dress code, gifts,
+     FAQ, RSVP) stays in index.html. -->
+<html lang="hu" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Save the date · Barbara & Ádám · 2027. május 15.</title>
+  <meta name="description" content="Összeházasodunk! Jegyezzétek fel a dátumot: 2027. május 15.">
+  <meta name="theme-color" content="#f5efe4">
+
+  <!-- Link preview (WhatsApp, Messenger). og:image is added once it's designed in Figma. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Barbara & Ádám · 2027. május 15.">
+  <meta property="og:description" content="Összeházasodunk! Jegyezzétek fel a dátumot: 2027. május 15.">
+  <meta property="og:locale" content="hu_HU">
+
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../static/css/tokens.css">
+  <link rel="stylesheet" href="../static/css/site.css">
+  <link rel="stylesheet" href="../static/css/watercolor.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Ugrás a tartalomhoz</a>
+
+  <!-- Reusable monogram -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="monogram" viewBox="0 0 160 160" font-family="'Cormorant Garamond', Georgia, serif" font-weight="300">
+      <circle cx="80" cy="80" r="77" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="80" cy="80" r="71" fill="none" stroke="currentColor" stroke-width="0.5"/>
+      <text x="55" y="99" text-anchor="middle" font-size="56">B</text>
+      <text x="80" y="92" text-anchor="middle" font-size="30" class="monogram__amp">&amp;</text>
+      <text x="106" y="99" text-anchor="middle" font-size="56">A</text>
+    </symbol>
+  </svg>
+
+  <!-- ============ Cover ============ -->
+  <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <div class="cover__lang">
+      <div class="lang" role="group" aria-label="Nyelv · Language · 语言">
+        <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+      </div>
+    </div>
+    <img class="cover__birds" src="../static/img/wc/birds.webp" alt="" aria-hidden="true" decoding="async">
+    <div class="cover__inner">
+      <svg class="monogram" aria-hidden="true"><use href="#monogram"/></svg>
+      <p class="eyebrow" data-i18n="savedate.eyebrow">Jegyezzétek fel a dátumot</p>
+      <p class="cover__title" id="cover-title" data-i18n="cover.greeting">Kedves Vendégeink!</p>
+      <p class="cover__text" data-i18n="savedate.cover_text">Összeházasodunk, és szeretnénk, ha velünk ünnepelnétek. Kérjük, tartsátok szabadon ezt a napot!</p>
+      <button type="button" class="btn btn--primary" id="cover-open" data-i18n="savedate.open">Megnyitás</button>
+    </div>
+  </div>
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar" id="topbar">
+    <a class="topbar__mark" href="#top" aria-label="Barbara & Ádám">B<span>&amp;</span>A</a>
+    <nav class="topbar__nav" aria-label="Fő menü">
+      <a href="#location" data-i18n="nav.location">Helyszín</a>
+      <a href="#contact" data-i18n="contact.eyebrow">Kapcsolat</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Nyelv · Language · 语言">
+      <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-names">
+      <div class="arch">
+        <span class="arch__light" aria-hidden="true"></span>
+        <span class="arch__glow" aria-hidden="true"></span>
+        <p class="eyebrow hero-in" style="--i:0" data-i18n="savedate.eyebrow">Jegyezzétek fel a dátumot</p>
+        <h1 class="hero__names hero-in" style="--i:1" id="hero-names">
+          <span data-i18n="couple.a">Barbara</span>
+          <span class="amp" aria-label="és">&amp;</span>
+          <span data-i18n="couple.b">Ádám</span>
+        </h1>
+        <p class="hero__date hero-in" style="--i:2" id="hero-date">2027. május 15., szombat</p>
+        <p class="hero__place hero-in" style="--i:3" data-i18n="hero.place">Lázár Lovaspark · Gödöllő</p>
+      </div>
+
+      <div class="hero-in" style="--i:4">
+        <div class="countdown" id="countdown" role="timer" aria-label="Visszaszámlálás az esküvőig" data-i18n-attr="aria-label:countdown.label">
+          <div class="countdown__cell"><span class="countdown__n" data-unit="days">–</span><span class="countdown__l" data-i18n="countdown.days">nap</span></div>
+          <div class="countdown__cell"><span class="countdown__n" data-unit="hours">–</span><span class="countdown__l" data-i18n="countdown.hours">óra</span></div>
+          <div class="countdown__cell"><span class="countdown__n" data-unit="minutes">–</span><span class="countdown__l" data-i18n="countdown.minutes">perc</span></div>
+        </div>
+        <p class="countdown__today" id="countdown-today" data-i18n="countdown.today" hidden>Ma van a nagy nap!</p>
+      </div>
+
+      <div class="hero__actions hero-in" style="--i:5">
+        <button type="button" class="btn btn--primary" id="add-calendar" data-i18n="hero.cta_calendar">Naptárba</button>
+      </div>
+      <p class="hero__note hero-in" style="--i:6" data-i18n="savedate.note">A hivatalos meghívót később küldjük.</p>
+
+      <span class="scroll-cue" aria-hidden="true"></span>
+      <canvas class="hero__sparkles" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- ============ Welcome ============ -->
+    <section class="section" id="welcome">
+      <div class="wrap wrap--narrow center reveal">
+        <div class="ornament" aria-hidden="true"><span></span></div>
+        <p class="welcome__text" data-i18n="welcome.text">Hét év, két költözés és egy kutya után úgy döntöttünk, hogy hivatalossá tesszük. Nagyon szeretnénk, ha ezt a napot veletek ünnepelhetnénk.</p>
+        <p class="welcome__sign" data-i18n="welcome.sign">Barbara & Ádám</p>
+      </div>
+    </section>
+
+    <!-- ============ Location ============ -->
+    <section class="section" id="location" aria-labelledby="location-title">
+      <div class="wrap wrap--narrow location location--solo">
+        <div class="location__info reveal">
+          <p class="eyebrow" data-i18n="location.eyebrow">Helyszín</p>
+          <h2 class="title location__name" id="location-title" data-i18n="location.name">Lázár Lovaspark</h2>
+          <p class="location__address-note" id="address-note" hidden></p>
+          <address class="location__address" id="address" lang="hu"></address>
+          <ul class="location__notes" id="location-notes"></ul>
+          <div class="location__actions">
+            <a class="btn btn--primary btn--small" id="map-google" target="_blank" rel="noopener" data-i18n="location.google">Google Térkép</a>
+            <a class="btn btn--small" id="map-apple" target="_blank" rel="noopener" data-i18n="location.apple">Apple Térkép</a>
+            <button type="button" class="btn btn--small" id="copy-address" data-i18n="location.copy">Cím másolása</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Kapcsolat</p>
+          <h2 class="title" id="contact-title" data-i18n="contact.title">Kérdésetek van?</h2>
+          <p class="section-head__sub" data-i18n="contact.text">Írjatok vagy hívjatok bátran.</p>
+        </div>
+        <div class="contacts reveal" id="contacts"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="monogram" aria-hidden="true"><use href="#monogram"/></svg>
+    <p class="footer__love" data-i18n="footer.with_love">Szeretettel várunk benneteket</p>
+    <p class="footer__date" id="footer-date">2027 · 05 · 15</p>
+    <div class="footer__row">
+      <div class="lang" role="group" aria-label="Nyelv · Language · 语言">
+        <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+      </div>
+      <button type="button" class="link" data-open-dialog="privacy" data-i18n="footer.privacy">Adatkezelés</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="privacy" aria-labelledby="privacy-title">
+    <div class="dialog__body">
+      <h2 class="dialog__title" id="privacy-title" data-i18n="privacy.title">Adatkezelés</h2>
+      <p data-i18n="privacy.p1"></p>
+      <p data-i18n="privacy.p2"></p>
+      <p data-i18n="privacy.p3"></p>
+      <form method="dialog" class="dialog__actions">
+        <button class="btn btn--small" data-i18n="common.close">Bezárás</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Prototype only: switch between states for review -->
+  <div class="demo" id="demo">
+    <button type="button" class="demo__toggle" aria-expanded="false" aria-controls="demo-menu">Demo</button>
+    <div class="demo__menu" id="demo-menu" hidden>
+      <p>Prototype states</p>
+      <button type="button" data-demo="cover">Show the cover again</button>
+      <a href="index.html">Open the full invitation →</a>
+    </div>
+  </div>
+
+  <script src="mock.js"></script>
+  <script src="../static/js/site.js"></script>
+  <script src="../static/js/sparkle.js"></script>
+  <script src="../static/js/petals.js"></script>
+  <script src="../static/js/watercolor.js"></script>
+</body>
+</html>

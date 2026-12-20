@@ -36,6 +36,9 @@ It serves the folder on port 8000 (or the next free one) with caching off:
 
 - Invitation: http://localhost:8000/prototype/index.html (add `?debug` to
   inspect the flowers: `window.__wc.list()`)
+- Save the date: http://localhost:8000/prototype/savethedate.html, a shorter
+  copy of the invitation (names, date, venue, contacts). When you change a
+  shared part of `index.html` (hero, venue, contact, footer), change it here too.
 - Admin: http://localhost:8000/prototype/admin.html
 - 3D opening page: http://localhost:8000/prototype/opening.html
 

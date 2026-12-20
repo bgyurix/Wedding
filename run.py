@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
 PAGES = {
     "Invitation": "/prototype/index.html",
+    "Save the date": "/prototype/savethedate.html",
     "Opening": "/prototype/opening.html",
     "Admin": "/prototype/admin.html",
 }
@@ -105,7 +106,7 @@ def main() -> None:
     base = f"http://localhost:{port}"
     print("\n  Wedding site prototype is running\n")
     for name, path in PAGES.items():
-        print(f"  {name:<11} {base}{path}")
+        print(f"  {name:<14} {base}{path}")
     print("\n  Stop: red ■ in PyCharm, or Ctrl+C\n", flush=True)
 
     if not args.no_browser:

@@ -29,7 +29,7 @@
   },
   "hero": {
     "eyebrow": "Összeházasodunk",
-    "place": "Fehérakác Birtok · Etyek",
+    "place": "Lázár Lovaspark · Gödöllő",
     "cta_rsvp": "Visszajelzés",
     "cta_calendar": "Naptárba"
   },
@@ -57,13 +57,13 @@
   },
   "location": {
     "eyebrow": "Helyszín",
-    "name": "Fehérakác Birtok",
-    "region": "Etyek",
+    "name": "Lázár Lovaspark",
+    "region": "Gödöllő",
     "coords": "{lat}° É · {lng}° K",
     "address_note": "",
     "notes": [
-      "Budapest belvárosából kb. 35 perc autóval.",
-      "Ingyenes parkolás a birtok területén.",
+      "Budapest belvárosából kb. 40 perc autóval, az M3-ason.",
+      "Ingyenes parkolás a lovaspark területén.",
       "Transzferbusz Budapestre 23:00-kor és 02:00-kor."
     ],
     "google": "Google Térkép",
@@ -94,7 +94,7 @@
     "items": [
       { "q": "Hozhatok kísérőt?", "a": "A meghívón szereplő létszámmal tudunk számolni. Ha bizonytalan vagy, írj nekünk bátran." },
       { "q": "Jöhetnek gyerekek?", "a": "Igen, a gyerekeket is szeretettel várjuk! Kérjük, őket is írjátok bele a visszajelzésbe, hogy tudjunk velük számolni." },
-      { "q": "Hol lehet megszállni?", "a": "A birtokon és Etyeken is van több panzió – a listát hamarosan elküldjük." },
+      { "q": "Hol lehet megszállni?", "a": "A lovasparkban és Gödöllőn is van több szállás – a listát hamarosan elküldjük." },
       { "q": "Fotózhatunk a szertartáson?", "a": "A szertartás alatt kérjük, tegyétek el a telefont – lesz fotósunk. Utána fotózzatok bátran!" },
       { "q": "Meddig tart a buli?", "a": "Hajnali 3-ig. Az utolsó transzfer 02:00-kor indul Budapestre." }
     ]
@@ -184,5 +184,11 @@
     "p2": "Az adatokat csak mi és a szervezésben segítő családtagok látják. A vendéglátóval csak a szükséges mértékben osztjuk meg őket.",
     "p3": "Az esküvő után legkésőbb három hónappal minden adatot törlünk. Ha ezt korábban szeretnéd, írj nekünk."
   },
-  "sticky": "Visszajelzés"
+  "sticky": "Visszajelzés",
+  "savedate": {
+    "eyebrow": "Jegyezzétek fel a dátumot",
+    "cover_text": "Összeházasodunk, és szeretnénk, ha velünk ünnepelnétek. Kérjük, tartsátok szabadon ezt a napot!",
+    "open": "Megnyitás",
+    "note": "A hivatalos meghívót később küldjük."
+  }
 }

@@ -21,6 +21,7 @@ python3 run.py
 Pages (port 8000, or the next free one, as printed in the console):
 
 - Invitation: http://localhost:8000/prototype/index.html
+- Save the date (shorter version, no schedule, dress code, gifts, FAQ or RSVP): http://localhost:8000/prototype/savethedate.html
 - Admin: http://localhost:8000/prototype/admin.html
 - Opening page (3D cherry blossom garden): http://localhost:8000/prototype/opening.html
 

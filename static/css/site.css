@@ -960,6 +960,13 @@ html[lang="zh-Hans"] .timeline__title {
   }
 }
 
+/* Venue text on its own (no map card): one centred column */
+@media (min-width: 880px) {
+  .location.location--solo {
+    grid-template-columns: 1fr;
+  }
+}
+
 .location__visual {
   position: relative;
   display: flex;
