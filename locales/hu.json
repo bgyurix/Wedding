@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Barbara & Ádám · 2027. május 15.",
+    "title": "Barbi & Ádám · 2027. május 15.",
     "description": "Szeretettel meghívunk benneteket az esküvőnkre."
   },
   "common": {
@@ -11,9 +11,9 @@
     "language": "Nyelv"
   },
   "couple": {
-    "a": "Barbara",
+    "a": "Barbi",
     "b": "Ádám",
-    "both": "Barbara & Ádám"
+    "both": "Barbi & Ádám"
   },
   "nav": {
     "program": "Program",
@@ -42,7 +42,7 @@
   },
   "welcome": {
     "text": "Hét év, két költözés és egy kutya után úgy döntöttünk, hogy hivatalossá tesszük. Nagyon szeretnénk, ha ezt a napot veletek ünnepelhetnénk.",
-    "sign": "Barbara & Ádám"
+    "sign": "Barbi & Ádám"
   },
   "schedule": {
     "eyebrow": "A nagy nap",
@@ -161,7 +161,7 @@
     "err_code": "Ezt a kódot nem találjuk. Ellenőrizd, és próbáld újra."
   },
   "calendar": {
-    "title": "Barbara & Ádám esküvője",
+    "title": "Barbi & Ádám esküvője",
     "description": "Program és részletek a meghívó linkjén.",
     "in_app": "Ha nem nyílik meg a naptár, nyissátok meg az oldalt a böngészőben (⋯ menü → Megnyitás böngészőben)."
   },

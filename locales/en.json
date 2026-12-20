@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Barbara & Ádám · 15 May 2027",
+    "title": "Barbara & Adam · 15 May 2027",
     "description": "You're invited to our wedding."
   },
   "common": {
@@ -12,8 +12,8 @@
   },
   "couple": {
     "a": "Barbara",
-    "b": "Ádám",
-    "both": "Barbara & Ádám"
+    "b": "Adam",
+    "both": "Barbara & Adam"
   },
   "nav": {
     "program": "Schedule",
@@ -42,7 +42,7 @@
   },
   "welcome": {
     "text": "Seven years, two moves and one dog later, we've decided to make it official. Nothing would make us happier than celebrating this day with you.",
-    "sign": "Barbara & Ádám"
+    "sign": "Barbara & Adam"
   },
   "schedule": {
     "eyebrow": "The big day",
@@ -173,7 +173,7 @@
     "err_code": "We couldn't find that code. Please check it and try again."
   },
   "calendar": {
-    "title": "Barbara & Ádám's wedding",
+    "title": "Barbara & Adam's wedding",
     "description": "Schedule and details on your invitation link.",
     "in_app": "If your calendar doesn't open, open this page in your browser (⋯ menu → Open in browser)."
   },
