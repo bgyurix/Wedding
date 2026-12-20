@@ -174,7 +174,8 @@
   },
   "calendar": {
     "title": "Barbara & Ádám's wedding",
-    "description": "Schedule and details on your invitation link."
+    "description": "Schedule and details on your invitation link.",
+    "in_app": "If your calendar doesn't open, open this page in your browser (⋯ menu → Open in browser)."
   },
   "contact": {
     "eyebrow": "Contact",

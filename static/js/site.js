@@ -55,12 +55,12 @@
   }
 
   let toastTimer;
-  function toast(message) {
+  function toast(message, ms = 2200) {
     const el = $('#toast');
     el.textContent = message;
     el.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200);
+    toastTimer = setTimeout(() => el.classList.remove('is-visible'), ms);
   }
 
   async function copyText(text) {
@@ -552,6 +552,37 @@
     });
   }
 
+  // Android: Google Calendar won't open an .ics file, so open its own "new event"
+  // page instead (the app, or the website when the app isn't there). iPhones and
+  // computers get the .ics file, which opens the phone's "Add to Calendar" sheet.
+  // Chat apps' built-in browsers (Messenger, Instagram, WeChat…) often block both,
+  // so there guests also get a hint to open the page in their own browser.
+  const UA = navigator.userAgent;
+  const IS_ANDROID = /Android/i.test(UA);
+  const IN_APP = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|MicroMessenger|WeChat|Line\/|Snapchat|TikTok|musical_ly/i.test(UA);
+
+  function addToCalendar() {
+    if (IN_APP) toast(t('calendar.in_app'), 6000);
+    if (IS_ANDROID) googleCalendar();
+    else downloadCalendar();
+  }
+
+  function googleCalendar() {
+    const stamp = (d) => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const q = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: t('calendar.title'),
+      dates: `${stamp(CFG.weddingStart)}/${stamp(CFG.weddingEnd)}`,
+      ctz: CFG.timeZone,
+      location: `${CFG.venue.name || t('location.name')}, ${CFG.venue.address}`,
+      details: t('calendar.description'),
+    });
+    const a = h('a', { href: `https://calendar.google.com/calendar/render?${q}`, target: '_blank', rel: 'noopener' });
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+
   function downloadCalendar() {
     const stamp = (d) => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const esc = (s) => String(s).replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, '\\n');
@@ -582,7 +613,7 @@
   }
 
   function initStaticActions() {
-    $('#add-calendar').addEventListener('click', downloadCalendar);
+    $('#add-calendar').addEventListener('click', addToCalendar);
 
     if (has('#copy-address')) $('#copy-address').addEventListener('click', async () => {
       if (await copyText(CFG.venue.address)) toast(t('location.copied'));

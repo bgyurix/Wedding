@@ -162,7 +162,8 @@
   },
   "calendar": {
     "title": "Barbara & Ádám esküvője",
-    "description": "Program és részletek a meghívó linkjén."
+    "description": "Program és részletek a meghívó linkjén.",
+    "in_app": "Ha nem nyílik meg a naptár, nyissátok meg az oldalt a böngészőben (⋯ menü → Megnyitás böngészőben)."
   },
   "contact": {
     "eyebrow": "Kapcsolat",
