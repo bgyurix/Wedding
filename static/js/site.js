@@ -296,6 +296,7 @@
   function renderDates() {
     const longDate = formatDate(CFG.weddingStart, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
     $('#hero-date').textContent = longDate;
+    if (has('#std-date')) $('#std-date').textContent = formatDate(CFG.weddingStart, { year: 'numeric', month: 'long', day: 'numeric' });
     if (has('#schedule-date')) $('#schedule-date').textContent = longDate;
     $('#footer-date').textContent = formatDate(CFG.weddingStart, { year: 'numeric', month: '2-digit', day: '2-digit' });
   }
@@ -462,6 +463,21 @@
 
   const cover = {
     init() {
+      // The save-the-date page has no cover: its second screen plays its
+      // entrance when it scrolls into view.
+      if (!has('#cover')) {
+        const hero = $('.hero');
+        if (!hero) return;
+        if (!('IntersectionObserver' in window)) return this.playHero();
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            this.playHero();
+          }
+        }, { threshold: 0.2 });
+        io.observe(hero);
+        return;
+      }
       $('#cover-open').addEventListener('click', () => this.open());
       let seen = false;
       try {

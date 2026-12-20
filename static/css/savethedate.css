@@ -1,0 +1,349 @@
+/* Save the date (prototype/savethedate.html): the first screen is the opening
+   page's painted cherry tree with the two quetzals and the names in an arch.
+   There is no Enter button: guests just scroll on. Same layout as
+   static/css/opening.css, but inside a scrolling section instead of fixed. */
+
+.std-open {
+  /* Phones and portrait screens: the cherry spray frames the names like a
+     card. --art is the painting's width; its stem starts 0.029 of the width
+     from its top and the branch runs at 1.06 of the width. */
+  --art: min(100vw, 58vh);
+  --art: min(100vw, 58svh);
+  --group-top: calc((100vh - var(--art) * 1.034 - 100px) / 2);
+  --group-top: calc((100svh - var(--art) * 1.034 - 100px) / 2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--group-top) + var(--art) * 0.06) 20px 0;
+  overflow: clip;
+  text-align: center;
+  background-image:
+    radial-gradient(ellipse 46% 40% at 50% 42%, rgba(255, 250, 243, 0.9), transparent 75%),
+    radial-gradient(ellipse 40% 36% at 12% 78%, rgba(140, 159, 106, 0.12), transparent 74%),
+    radial-gradient(ellipse 40% 34% at 88% 20%, rgba(232, 113, 95, 0.09), transparent 74%);
+}
+
+.std-open__tree {
+  position: absolute;
+  top: calc(var(--group-top) - var(--art) * 0.029);
+  left: calc((100% - var(--art)) / 2);
+  pointer-events: none;
+}
+
+.std-open__tree img {
+  display: block;
+  width: var(--art);
+  max-width: none;
+  height: auto;
+  /* the spray grows in from the left */
+  -webkit-mask-image: linear-gradient(to right, #000 33%, transparent 66%);
+  mask-image: linear-gradient(to right, #000 33%, transparent 66%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+}
+
+.js .std-open__tree img {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: std-grow 2.6s 0.2s var(--ease-out) forwards;
+}
+
+@keyframes std-grow {
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+/* names and date inside the arch */
+.std-open__text {
+  position: relative;
+  z-index: 1;
+  padding: clamp(52px, 11vw, 104px) clamp(22px, 6vw, 60px) clamp(18px, 4vw, 34px);
+}
+
+/* soft cream glow so the names stay readable over the blossoms */
+.std-open__text::before {
+  content: "";
+  position: absolute;
+  inset: -30% -25%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(250, 245, 238, 0.82), rgba(250, 245, 238, 0.45) 55%, transparent);
+  filter: blur(6px);
+}
+
+/* a little gold leaf at the top of the arch */
+.std-open__text::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50% 0 50% 0;
+  background: #c9a227;
+  transform: rotate(45deg);
+}
+
+.std-open__arch,
+.std-open__arch::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 100%);
+  mask-image: linear-gradient(#000 45%, transparent 100%);
+}
+
+.std-open__arch::after {
+  content: "";
+  inset: 9px 9px 0;
+  border-color: var(--line);
+}
+
+.std-open__eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.std-open__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(56px, 14vw, 118px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+html[lang="zh-Hans"] .std-open__names {
+  font-size: clamp(48px, 12vw, 96px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.std-open__amp {
+  margin: 0.04em 0;
+  background: linear-gradient(135deg, #b8912c, #e2bc4f 45%, #a87a22 70%, #d4af37);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.48em;
+  font-style: italic;
+}
+
+/* two fine lines and a sage leaf between the names and the date */
+.std-open__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px auto 0;
+  color: var(--coral);
+}
+
+.std-open__ornament::before,
+.std-open__ornament::after {
+  content: "";
+  width: clamp(48px, 9vw, 84px);
+  height: 1px;
+  opacity: 0.6;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.std-open__ornament::after {
+  background: linear-gradient(270deg, transparent, currentColor);
+}
+
+.std-open__ornament span {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--sage);
+  border-radius: 50% 0 50% 0;
+  background: rgba(140, 159, 106, 0.25);
+}
+
+.std-open__date {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4.4vw, 26px);
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* "scroll down": a gold dot gliding down a fine line, under the branch */
+.std-open__scroll {
+  position: absolute;
+  top: calc(var(--group-top) - var(--art) * 0.029 + var(--art) * 1.06 + 28px);
+  left: 50%;
+  z-index: 1;
+  width: 24px;
+  height: 52px;
+  margin-left: -12px;
+}
+
+.std-open__scroll::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(transparent, var(--line-strong) 30%, var(--line-strong) 70%, transparent);
+}
+
+.std-open__scroll span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #c9a227;
+  animation: std-scroll 2.4s var(--ease-inout) infinite;
+}
+
+@keyframes std-scroll {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(45px); opacity: 0; }
+}
+
+/* Wide screens: the tree fills the left of the screen at full height and the
+   names sit in the open space on the right. */
+@media (min-width: 900px) and (min-aspect-ratio: 13/10) {
+  .std-open {
+    align-items: flex-start;
+    padding: max(10vh, 84px) 0 0 55.5vw;
+  }
+
+  .std-open__tree {
+    top: auto;
+    bottom: 0;
+    left: min(-70px, calc(77.75vw - 265px - 98vh));
+    left: min(-70px, calc(77.75vw - 265px - 98svh));
+  }
+
+  .std-open__tree img {
+    width: auto;
+    height: 100vh;
+    height: 100svh;
+    -webkit-mask-image: linear-gradient(to top, #000 33%, transparent 66%);
+    mask-image: linear-gradient(to top, #000 33%, transparent 66%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+
+  .js .std-open__tree img {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    animation-name: std-grow-up;
+  }
+
+  .std-open__text {
+    width: min(460px, 34vw);
+  }
+
+  .std-open__scroll {
+    top: auto;
+    bottom: max(6vh, 32px);
+    left: calc(55.5vw + min(460px, 34vw) / 2);
+  }
+}
+
+@keyframes std-grow-up {
+  to {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+}
+
+/* Entrance: arch, then the words one by one */
+@keyframes std-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.js .std-open__arch,
+.js .std-open__eyebrow,
+.js .std-open__names > *,
+.js .std-open__ornament,
+.js .std-open__date,
+.js .std-open__text::after,
+.js .std-open__scroll {
+  animation: std-rise 1.3s var(--ease-out) both;
+}
+
+.js .std-open__arch { animation-delay: 0.25s; }
+.js .std-open__eyebrow { animation-delay: 0.5s; }
+.js .std-open__names > :nth-child(1) { animation-delay: 0.65s; }
+.js .std-open__names > :nth-child(2) { animation-delay: 0.8s; }
+.js .std-open__names > :nth-child(3) { animation-delay: 0.95s; }
+.js .std-open__ornament { animation-delay: 1.05s; }
+.js .std-open__date { animation-delay: 1.15s; }
+.js .std-open__text::after { animation-delay: 0.9s; }
+.js .std-open__scroll { animation-delay: 1.8s; }
+
+/* the second screen only holds the date, so it needs less height */
+.hero--when {
+  min-height: 0;
+  padding: clamp(64px, 12vh, 112px) 20px clamp(56px, 10vh, 96px);
+}
+
+.hero__date--big {
+  font-size: clamp(26px, 5vw, 36px);
+}
+
+.hero--when .arch {
+  padding-top: clamp(64px, 12vw, 92px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .std-open__tree img {
+    animation: none;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+
+  .js .std-open__arch,
+  .js .std-open__eyebrow,
+  .js .std-open__names > *,
+  .js .std-open__ornament,
+  .js .std-open__date,
+  .js .std-open__text::after,
+  .js .std-open__scroll,
+  .std-open__scroll span {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 900px) and (min-aspect-ratio: 13/10) {
+  .js .std-open__tree img {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+}

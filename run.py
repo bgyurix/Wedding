@@ -3,7 +3,8 @@
 In PyCharm: open this file and press the green ▶ (or pick "Prototype" in the
 Run menu at the top right). From a terminal:  python3 run.py
 
-It serves this folder, opens the invitation in your browser, and tells the
+It serves this folder, opens the save-the-date page in your browser (the
+painted cherry tree first, then scroll down), lists the other pages, and tells the
 browser not to cache files, so every refresh shows your latest changes.
 Stop it with the red ■ in PyCharm, or Ctrl+C in a terminal.
 
@@ -26,12 +27,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
+# The first page is the one that opens in the browser.
 PAGES = {
-    "Invitation": "/prototype/index.html",
     "Save the date": "/prototype/savethedate.html",
+    "Invitation": "/prototype/index.html",
     "Opening": "/prototype/opening.html",
     "Admin": "/prototype/admin.html",
 }
+HOME = next(iter(PAGES.values()))
 
 
 class DevHandler(SimpleHTTPRequestHandler):
@@ -51,10 +54,10 @@ class DevHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def _redirect_home(self) -> bool:
-        # Visiting the bare address goes straight to the invitation.
+        # Visiting the bare address goes straight to the first page.
         if self.path in ("/", "/index.html"):
             self.send_response(302)
-            self.send_header("Location", PAGES["Invitation"])
+            self.send_header("Location", HOME)
             self.end_headers()
             return True
         return False
@@ -110,7 +113,7 @@ def main() -> None:
     print("\n  Stop: red ■ in PyCharm, or Ctrl+C\n", flush=True)
 
     if not args.no_browser:
-        threading.Timer(0.6, webbrowser.open, args=(base + PAGES["Invitation"],)).start()
+        threading.Timer(0.6, webbrowser.open, args=(base + HOME,)).start()
 
     try:
         server.serve_forever()

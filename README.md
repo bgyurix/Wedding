@@ -10,7 +10,7 @@ The full plan is in [PLAN.md](PLAN.md).
 
 ## Look at the prototype
 
-**PyCharm:** open the `Wedding` folder, pick **Prototype** in the run menu at the top right, and press the green ▶. (Or open `run.py` and press ▶ next to it.) The invitation opens in your browser. Stop with the red ■.
+**PyCharm:** open the `Wedding` folder, pick **Prototype** in the run menu at the top right, and press the green ▶. (Or open `run.py` and press ▶ next to it.) The save-the-date page opens in your browser (the painted cherry tree first; scroll down for the rest), and the console lists the links to the other pages. Stop with the red ■.
 
 **Terminal:**
 
@@ -21,7 +21,7 @@ python3 run.py
 Pages (port 8000, or the next free one, as printed in the console):
 
 - Invitation: http://localhost:8000/prototype/index.html
-- Save the date (shorter version, no schedule, dress code, gifts, FAQ or RSVP): http://localhost:8000/prototype/savethedate.html
+- Save the date (opens on the painted cherry tree, then scrolls on; no schedule, dress code, gifts, FAQ or RSVP): http://localhost:8000/prototype/savethedate.html
 - Admin: http://localhost:8000/prototype/admin.html
 - Opening page (painted cherry tree with the two quetzals): http://localhost:8000/prototype/opening.html
 

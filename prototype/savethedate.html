@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="../static/css/tokens.css">
   <link rel="stylesheet" href="../static/css/site.css">
   <link rel="stylesheet" href="../static/css/watercolor.css">
+  <link rel="stylesheet" href="../static/css/savethedate.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
@@ -39,25 +40,6 @@
       <text x="106" y="99" text-anchor="middle" font-size="56">A</text>
     </symbol>
   </svg>
-
-  <!-- ============ Cover ============ -->
-  <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
-    <div class="cover__lang">
-      <div class="lang" role="group" aria-label="Nyelv · Language · 语言">
-        <button type="button" data-lang="hu" aria-pressed="true">HU</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
-      </div>
-    </div>
-    <img class="cover__birds" src="../static/img/wc/birds.webp" alt="" aria-hidden="true" decoding="async">
-    <div class="cover__inner">
-      <svg class="monogram" aria-hidden="true"><use href="#monogram"/></svg>
-      <p class="eyebrow" data-i18n="savedate.eyebrow">Jegyezzétek fel a dátumot</p>
-      <p class="cover__title" id="cover-title" data-i18n="cover.greeting">Kedves Vendégeink!</p>
-      <p class="cover__text" data-i18n="savedate.cover_text">Összeházasodunk, és szeretnénk, ha velünk ünnepelnétek. Kérjük, tartsátok szabadon ezt a napot!</p>
-      <button type="button" class="btn btn--primary" id="cover-open" data-i18n="savedate.open">Megnyitás</button>
-    </div>
-  </div>
 
   <!-- ============ Top bar ============ -->
   <header class="topbar" id="topbar">
@@ -75,18 +57,34 @@
 
   <main id="main" tabindex="-1">
 
-    <!-- ============ Hero ============ -->
-    <section class="hero" id="top" aria-labelledby="hero-names">
+    <!-- ============ Opening screen: the painted cherry tree with the quetzals
+         (same paintings as opening.html). No Enter button: scroll down. ============ -->
+    <section class="std-open" id="top" aria-labelledby="std-names">
+      <picture class="std-open__tree" aria-hidden="true">
+        <source media="(min-width: 900px) and (min-aspect-ratio: 13/10)" srcset="../static/img/wc/tree-wide.webp">
+        <img src="../static/img/wc/tree-tall.webp" alt="" decoding="async" fetchpriority="high">
+      </picture>
+      <div class="std-open__text">
+        <span class="std-open__arch" aria-hidden="true"></span>
+        <p class="std-open__eyebrow" data-i18n="savedate.eyebrow">Jegyezzétek fel a dátumot</p>
+        <h1 class="std-open__names" id="std-names">
+          <span data-i18n="couple.a">Barbara</span>
+          <span class="std-open__amp" aria-label="és">&amp;</span>
+          <span data-i18n="couple.b">Ádám</span>
+        </h1>
+        <div class="std-open__ornament" aria-hidden="true"><span></span></div>
+        <p class="std-open__date" id="std-date">2027. május 15.</p>
+      </div>
+      <a class="std-open__scroll" href="#when" aria-hidden="true" tabindex="-1"><span></span></a>
+    </section>
+
+    <!-- ============ Date, countdown, calendar ============ -->
+    <section class="hero hero--when" id="when">
       <div class="arch">
         <span class="arch__light" aria-hidden="true"></span>
         <span class="arch__glow" aria-hidden="true"></span>
         <p class="eyebrow hero-in" style="--i:0" data-i18n="savedate.eyebrow">Jegyezzétek fel a dátumot</p>
-        <h1 class="hero__names hero-in" style="--i:1" id="hero-names">
-          <span data-i18n="couple.a">Barbara</span>
-          <span class="amp" aria-label="és">&amp;</span>
-          <span data-i18n="couple.b">Ádám</span>
-        </h1>
-        <p class="hero__date hero-in" style="--i:2" id="hero-date">2027. május 15., szombat</p>
+        <p class="hero__date hero__date--big hero-in" style="--i:1" id="hero-date">2027. május 15., szombat</p>
         <p class="hero__place hero-in" style="--i:3" data-i18n="hero.place">Lázár Lovaspark · Gödöllő</p>
       </div>
 
@@ -104,7 +102,6 @@
       </div>
       <p class="hero__note hero-in" style="--i:6" data-i18n="savedate.note">A hivatalos meghívót később küldjük.</p>
 
-      <span class="scroll-cue" aria-hidden="true"></span>
       <canvas class="hero__sparkles" aria-hidden="true"></canvas>
     </section>
 
@@ -181,7 +178,6 @@
     <button type="button" class="demo__toggle" aria-expanded="false" aria-controls="demo-menu">Demo</button>
     <div class="demo__menu" id="demo-menu" hidden>
       <p>Prototype states</p>
-      <button type="button" data-demo="cover">Show the cover again</button>
       <a href="index.html">Open the full invitation →</a>
     </div>
   </div>
