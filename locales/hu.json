@@ -63,8 +63,7 @@
     "address_note": "",
     "notes": [
       "Budapest belvárosából kb. 40 perc autóval, az M3-ason.",
-      "Ingyenes parkolás a resort területén.",
-      "Transzferbusz Budapestre 23:00-kor és 02:00-kor."
+      "Ingyenes parkolás a resort területén."
     ],
     "google": "Google Térkép",
     "apple": "Apple Térkép",
@@ -96,7 +95,7 @@
       { "q": "Jöhetnek gyerekek?", "a": "Igen, a gyerekeket is szeretettel várjuk! Kérjük, őket is írjátok bele a visszajelzésbe, hogy tudjunk velük számolni." },
       { "q": "Hol lehet megszállni?", "a": "A Mythos Resortban is lehet szobát foglalni, és a környéken, Gödöllőn is van több szállás – a listát hamarosan elküldjük." },
       { "q": "Fotózhatunk a szertartáson?", "a": "A szertartás alatt kérjük, tegyétek el a telefont – lesz fotósunk. Utána fotózzatok bátran!" },
-      { "q": "Meddig tart a buli?", "a": "Hajnali 3-ig. Az utolsó transzfer 02:00-kor indul Budapestre." }
+      { "q": "Meddig tart a buli?", "a": "Hajnali 3-ig." }
     ]
   },
   "rsvp": {

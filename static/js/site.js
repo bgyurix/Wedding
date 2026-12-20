@@ -583,6 +583,8 @@
 
   function initStaticActions() {
     $('#add-calendar').addEventListener('click', downloadCalendar);
+    // the venue section has its own calendar button as well
+    document.querySelectorAll('[data-add-calendar]').forEach((b) => b.addEventListener('click', downloadCalendar));
 
     if (has('#copy-address')) $('#copy-address').addEventListener('click', async () => {
       if (await copyText(CFG.venue.address)) toast(t('location.copied'));
