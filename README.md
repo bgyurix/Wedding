@@ -23,11 +23,13 @@ Pages (port 8000, or the next free one, as printed in the console):
 - Invitation: http://localhost:8000/prototype/index.html
 - Save the date (shorter version, no schedule, dress code, gifts, FAQ or RSVP): http://localhost:8000/prototype/savethedate.html
 - Admin: http://localhost:8000/prototype/admin.html
-- Opening page (3D cherry blossom garden): http://localhost:8000/prototype/opening.html
+- Opening page (painted cherry tree with the two quetzals): http://localhost:8000/prototype/opening.html
 
-### The 3D opening page
+### The opening page
 
-`prototype/opening.html` is a separate, swappable welcome page: 3D cherry blossoms (open flowers, half-open flowers and buds) float across the whole screen and react to the cursor like the shapes on lusion.co. Moving the mouse shoves and tumbles the flowers it touches, a click blasts the nearby ones away, and they all float back to their spots. **Enter** blasts them away and opens `index.html`, skipping that page's own cover.
+`prototype/opening.html` is a separate, swappable welcome page. It shows a watercolor cherry tree with the two quetzals beside the names (`static/img/wc/tree-wide.webp` on wide screens, `tree-tall.webp` on phones; made by `design/compose_tree.py`, then `design/tree_feet.py` for the birds' feet and a lighter file). **Enter** opens `index.html`, skipping that page's own cover.
+
+The earlier 3D version is still in the code, switched off with `SHOW_BLOSSOMS = false` in `static/js/opening.js`: 3D cherry blossoms (open flowers, half-open flowers and buds) float across the whole screen and react to the cursor like the shapes on lusion.co. Moving the mouse shoves and tumbles the flowers it touches, a click blasts the nearby ones away, and they all float back to their spots. **Enter** blasts them away and opens `index.html`, skipping that page's own cover.
 
 - To use it as the first page, send guests the opening page link instead of `index.html`. To go back, just link `index.html` again; nothing else needs changing.
 - Files: `static/js/opening.js` (names, languages, Enter; always works), `static/js/blossoms.js` (the 3D scene, three.js from a CDN), `static/css/opening.css`.

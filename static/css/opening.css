@@ -14,7 +14,14 @@ body {
 
 body {
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 20%, #fbf6ef 0%, #f6eee4 55%, #f1e2da 100%);
+  /* Same paper as the invitation: fibre grain, soft washes, cream */
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 46% 40% at 50% 42%, rgba(255, 250, 243, 0.9), transparent 75%),
+    radial-gradient(ellipse 40% 36% at 12% 78%, rgba(140, 159, 106, 0.12), transparent 74%),
+    radial-gradient(ellipse 40% 34% at 88% 20%, rgba(232, 113, 95, 0.09), transparent 74%),
+    radial-gradient(ellipse 30% 26% at 70% 84%, rgba(138, 107, 184, 0.06), transparent 72%);
   color: var(--ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -61,59 +68,126 @@ body {
   opacity: 1;
 }
 
-/* ---------- The two painted birds, a little to the side ---------- */
+/* ---------- The flowering tree with the two birds ---------- */
 
-.opening__birds {
+/* The paintings (generated in Figma, finished by design/compose_tree.py:
+   transparent paper, the birds sitting on the branch).
+
+   Phones and portrait screens: a blossoming cherry spray frames the names
+   like an invitation card. A straight stem rises along the left edge, a
+   straight branch runs along the bottom, and the two birds sit on its right
+   end beside the arch. The names are in the middle, Enter just under the
+   branch; the whole group is centred on the screen.
+
+   --art is the painting's width. In the painting the stem starts at 0.03 of
+   the width from its top and the branch runs at 1.06 of the width. */
+:root {
+  --art: min(100vw, 58vh);
+  --art: min(100vw, 58svh);
+  /* top of the group: stem top .. bottom of Enter (branch + 44px + 56px) */
+  --group-top: calc((100vh - var(--art) * 1.034 - 100px) / 2);
+  --group-top: calc((100svh - var(--art) * 1.034 - 100px) / 2);
+}
+
+.opening__tree {
   position: fixed;
+  top: calc(var(--group-top) - var(--art) * 0.029);
+  left: calc((100vw - var(--art)) / 2);
   z-index: 1;
-  right: clamp(8px, 7vw, 140px);
-  top: 50%;
-  width: clamp(170px, 22vw, 340px);
-  translate: 0 -50%;
   pointer-events: none;
-  opacity: 0;
-  animation: birds-in 1.8s 0.6s var(--ease-out) forwards;
 }
 
-/* a soft paper halo so the birds read over the flowers */
-.opening__birds::before {
-  content: "";
-  position: absolute;
-  inset: -12% -18%;
-  z-index: -1;
-  background: radial-gradient(closest-side, rgba(252, 244, 234, 0.92), rgba(252, 244, 234, 0.6) 55%, rgba(252, 244, 234, 0) 100%);
-}
-
-.opening__birds img {
+.opening__tree img {
   display: block;
-  width: 100%;
+  width: var(--art);
   height: auto;
-  transform-origin: 40% 30%;
-  animation: birds-breathe 7s 2.4s ease-in-out infinite;
+  /* the spray grows in from the left: a soft mask edge sweeps to the right */
+  -webkit-mask-image: linear-gradient(to right, #000 33%, transparent 66%);
+  mask-image: linear-gradient(to right, #000 33%, transparent 66%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
 }
 
-@keyframes birds-in {
-  from { opacity: 0; filter: blur(8px); transform: translateY(18px); }
-  to   { opacity: 1; filter: none; transform: none; }
-}
-@keyframes birds-breathe {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  50%      { transform: rotate(-1.2deg) translateY(-4px); }
+.js .opening__tree img {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: tree-grow 2.6s 0.2s var(--ease-out) forwards;
 }
 
-@media (max-width: 699px) {
-  .opening__birds {
+@keyframes tree-grow {
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+/* names inside the frame, Enter right under the branch */
+main.opening {
+  padding-top: calc(var(--group-top) + var(--art) * 0.06);
+  padding-bottom: var(--group-top);
+}
+
+/* Wide screens: the tree and the birds fill the left of the screen at full
+   height and the names move into the open space on the right. Only a sliver of
+   the trunk shows at the left edge; where the screen is narrower the painting
+   slides further left so the branch tip never reaches the arch. The tree grows
+   in from the bottom here. */
+@media (min-width: 900px) and (min-aspect-ratio: 13/10) {
+  .opening__tree {
     top: auto;
-    bottom: 13vh;
-    right: 2vw;
-    width: 36vw;
-    translate: none;
+    bottom: 0;
+    left: min(-70px, calc(77.75vw - 265px - 98vh));
+    left: min(-70px, calc(77.75vw - 265px - 98svh));
+  }
+
+  .opening__tree img {
+    width: auto;
+    height: 100vh;
+    height: 100svh;
+    -webkit-mask-image: linear-gradient(to top, #000 33%, transparent 66%);
+    mask-image: linear-gradient(to top, #000 33%, transparent 66%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+
+  .js .opening__tree img {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    animation-name: tree-grow-up;
+  }
+
+  main.opening {
+    padding-top: max(10vh, 72px);
+    padding-left: 55.5vw;
+  }
+}
+
+@keyframes tree-grow-up {
+  to {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .opening__birds { animation: none; opacity: 1; }
-  .opening__birds img { animation: none; }
+  .js .opening__tree img {
+    animation: none;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 900px) and (min-aspect-ratio: 13/10) {
+  .js .opening__tree img {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
 }
 
 /* ---------- Text overlay ---------- */
@@ -137,7 +211,86 @@ body {
 
 .opening__text {
   position: relative;
-  padding: 18px 40px 26px;
+  padding: clamp(72px, 11vw, 104px) clamp(30px, 6vw, 60px) 34px;
+}
+
+/* A slim double arch around the names, like the invitation's hero.
+   The lines fade out towards the bottom. */
+.opening__arch,
+.opening__arch::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 100%);
+  mask-image: linear-gradient(#000 45%, transparent 100%);
+}
+
+.opening__arch::after {
+  content: "";
+  inset: 9px 9px 0;
+  border-color: var(--line);
+}
+
+/* A little gold leaf at the top of the arch */
+.opening__text::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50% 0 50% 0;
+  background: #c9a227;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out) 0.9s;
+}
+
+.is-in .opening__text::after {
+  opacity: 1;
+}
+
+.opening.is-leaving .opening__text::after {
+  opacity: 0;
+}
+
+/* Between the names and the date: two fine lines and a sage leaf */
+.opening__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px auto 0;
+  color: var(--coral);
+}
+
+.opening__ornament::before,
+.opening__ornament::after {
+  content: "";
+  width: clamp(48px, 9vw, 84px);
+  height: 1px;
+  opacity: 0.6;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.opening__ornament::after {
+  background: linear-gradient(270deg, transparent, currentColor);
+}
+
+.opening__ornament span {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--sage);
+  border-radius: 50% 0 50% 0;
+  background: rgba(140, 159, 106, 0.25);
+}
+
+.opening__ornament + .opening__date {
+  margin-top: 14px;
 }
 
 /* Soft cream glow so the names stay readable over the blossoms */
@@ -366,6 +519,46 @@ html[lang="zh-Hans"] .opening__names {
   transform: none;
 }
 
+/* The arch draws in first; the ornament lines open out after the names */
+.js .opening__arch {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.6s var(--ease-out), transform 1.8s var(--ease-out);
+}
+
+.js .opening__ornament::before,
+.js .opening__ornament::after {
+  transform: scaleX(0);
+  transition: transform 1.4s var(--ease-out);
+}
+
+.js .opening__ornament::before { transform-origin: right; }
+.js .opening__ornament::after { transform-origin: left; }
+
+.js .opening__ornament span {
+  opacity: 0;
+  transform: scale(0.4) rotate(-45deg);
+  transition: opacity 0.8s var(--ease-out), transform 1s var(--ease-spring);
+}
+
+.is-in .opening__arch {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+.is-in .opening__ornament::before,
+.is-in .opening__ornament::after {
+  transform: none;
+  transition-delay: 1.05s;
+}
+
+.is-in .opening__ornament span {
+  opacity: 1;
+  transform: none;
+  transition-delay: 1.25s;
+}
+
 .opening.is-leaving .opening__text,
 .opening.is-leaving .opening__actions {
   opacity: 0;
@@ -377,7 +570,7 @@ html[lang="zh-Hans"] .opening__names {
 
 @media (max-width: 520px) {
   .opening__text {
-    padding: 14px 16px 20px;
+    padding: 52px 22px 18px;
   }
 }
 
@@ -395,5 +588,14 @@ html[lang="zh-Hans"] .opening__names {
   .opening.is-leaving .opening__text,
   .opening.is-leaving .opening__actions {
     transform: none;
+  }
+
+  .js .opening__arch,
+  .js .opening__ornament::before,
+  .js .opening__ornament::after,
+  .js .opening__ornament span {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

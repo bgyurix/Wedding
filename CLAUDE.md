@@ -40,7 +40,7 @@ It serves the folder on port 8000 (or the next free one) with caching off:
   copy of the invitation (names, date, venue, contacts). When you change a
   shared part of `index.html` (hero, venue, contact, footer), change it here too.
 - Admin: http://localhost:8000/prototype/admin.html
-- 3D opening page: http://localhost:8000/prototype/opening.html
+- Opening page (painted cherry tree): http://localhost:8000/prototype/opening.html
 
 It must be served (not opened as a file), because translations load from
 `locales/`. No build step and nothing to install for the prototype.
@@ -52,7 +52,8 @@ It must be served (not opened as a file), because translations load from
   `watercolor.css` (painted flowers), `opening.css`, `admin.css`.
 - `static/js/` `site.js` (page logic, i18n, RSVP form), `watercolor.js`
   (branches that grow and bloom while scrolling), `petals.js` (falling petals),
-  `opening.js` + `blossoms.js` (3D opening page, three.js from a CDN),
+  `opening.js` (opening page; its 3D blossoms in `blossoms.js` are switched
+  off with `SHOW_BLOSSOMS`),
   `admin.js`.
 - `static/img/wc/` flower cut-outs: `<name>.webp` (branch and leaves) plus
   `<name>-bloom<N>.webp` (petals, animated from bud to bloom).
