@@ -26,12 +26,13 @@
   /* ----- Petal pictures: drawn once, then reused ----- */
 
   // A sakura petal: narrow base, round blade, a small notch at the tip.
-  // Pink at the base fading to almost white, with a faint centre vein.
+  // White with only a soft pink blush at the base, a faint centre vein and a
+  // thin rosy edge, so the petals still show against the cream paper.
   const TONES = [
-    ['#e57f9e', '#f9d3df'],
-    ['#ec98b1', '#fbe2ea'],
-    ['#de6f91', '#f6c4d3'],
-    ['#f0a9bd', '#fdebf1'],
+    ['#f3c3d1', '#ffffff'],
+    ['#f6d2dc', '#fffafb'],
+    ['#efb9c8', '#ffffff'],
+    ['#f8dde5', '#fffdfd'],
   ];
   const SPRITE_W = 40;
   const SPRITE_H = 48;
@@ -57,7 +58,10 @@
     grad.addColorStop(1, tip);
     g.fillStyle = grad;
     g.fill();
-    g.strokeStyle = 'rgba(200, 90, 125, 0.28)'; // centre vein
+    g.strokeStyle = 'rgba(205, 130, 155, 0.45)'; // edge
+    g.lineWidth = 1;
+    g.stroke();
+    g.strokeStyle = 'rgba(200, 110, 140, 0.22)'; // centre vein
     g.lineWidth = 1;
     g.beginPath();
     g.moveTo(w / 2, h - 4);
