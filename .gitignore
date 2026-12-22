@@ -19,3 +19,8 @@ __pycache__/
 # Screen recordings and other large media
 *.mov
 *.mp4
+
+# Public build of the site (made by scripts/build_public.py) and its private
+# details (real phone numbers): never commit these
+dist/
+deploy/private.json

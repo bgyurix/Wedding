@@ -286,7 +286,7 @@
     if (has('#palette')) renderPalette();
     if (has('#gifts-toggle')) renderBank();
     if (has('#faq-list')) renderFaq();
-    renderContacts();
+    if (has('#contacts')) renderContacts();
     tickCountdown();
     if (rsvp.form) rsvp.renderLanguage();
     observeReveal();
