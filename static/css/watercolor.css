@@ -33,6 +33,13 @@
   transform-origin: 50% 62%;
   will-change: transform, opacity;
 }
+.wc__visitor {
+  position: absolute;
+  display: block;
+  max-width: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
 
 /* Phones: the sprays tuck further off the edge and sit lighter behind text. */
 @media (max-width: 699px) {

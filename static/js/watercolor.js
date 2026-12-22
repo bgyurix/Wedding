@@ -21,7 +21,10 @@
     'quince-top':  { w: 509, h: 545, dir: 250, blooms: [[0.7446, 0.3651, 0.2554, 0.2606]] },
     'sweetpea':    { w: 840, h: 430, dir: 75,  blooms: [[0.3048, 0.393, 0.2024, 0.3767], [0.5619, 0.1209, 0.2369, 0.3814]] },
     'honeysuckle': { w: 694, h: 365, dir: 270, blooms: [[0.2939, 0.011, 0.5504, 0.7041]] },
-    'passion':     { w: 740, h: 615, dir: 115, blooms: [[0.0662, 0.2016, 0.3635, 0.4293]] },
+    'passion':     { w: 740, h: 615, dir: 115, blooms: [[0.0662, 0.2016, 0.3635, 0.4293]],
+                     // the dragonfly from design/paintings/7 (cut with design/cut_dragonfly.py)
+                     // lands on the top stamens once the flower has opened
+                     visitor: { src: 'dragonfly', box: [0.269, -0.031, 0.28, 0.397], bloom: 0 } },
     'iris':        { w: 470, h: 312, dir: 40,  blooms: [[0.0043, 0.0513, 0.6723, 0.9167]] },
     'pompom':      { w: 334, h: 240, dir: 300, blooms: [[0.1168, 0.0792, 0.6347, 0.7167]] },
     'tulip':       { w: 490, h: 449, dir: 30,  blooms: [[0.2837, 0, 0.698, 0.6281]] },
@@ -97,9 +100,29 @@
       return { img, at: clamp01(0.5 + reach / span), sway: Math.random() * 6.28 };
     });
 
+    let visitor = null;
+    if (s.visitor) {
+      const v = s.visitor, [x, y, w, h] = v.box, bl = s.blooms[v.bloom];
+      const img = new Image();
+      img.className = 'wc__visitor';
+      img.alt = '';
+      img.decoding = 'async';
+      img.loading = 'lazy';
+      img.src = IMG + v.src + '.webp';
+      img.style.left = x * 100 + '%';
+      img.style.top = y * 100 + '%';
+      img.style.width = w * 100 + '%';
+      img.style.height = h * 100 + '%';
+      // turn about the flower's own centre, so it sways together with the flower
+      const ox = (bl[0] + bl[2] * 0.5 - x) / w, oy = (bl[1] + bl[3] * 0.62 - y) / h;
+      img.style.transformOrigin = `${(ox * 100).toFixed(1)}% ${(oy * 100).toFixed(1)}%`;
+      el.appendChild(img);
+      visitor = { img, bloom: blooms[v.bloom] };
+    }
+
     host.appendChild(el);
     const band = plan.band !== false && host.classList.contains('section');
-    items.push({ plan, s, el, host, band, stem, blooms, grow: 0, target: 0, done: false });
+    items.push({ plan, s, el, host, band, stem, blooms, visitor, grow: 0, target: 0, done: false });
   }
 
   function size() {
@@ -150,6 +173,18 @@
       // a blurred bud looked as if the picture had not loaded)
       const sat = 1.25 - 0.25 * open;
       b.img.style.filter = sat > 1.005 ? `saturate(${sat.toFixed(3)})` : '';
+      b.open = open;
+      b.swayNow = sway;
+    }
+
+    // A visitor (the dragonfly) flies in from above, away from the flower, as
+    // the flower finishes opening, and settles on it.
+    const v = it.visitor;
+    if (v) {
+      const k = smooth(clamp01((v.bloom.open - 0.7) / 0.3));
+      const off = 1 - k;
+      v.img.style.opacity = smooth(clamp01(k * 1.8)).toFixed(3);
+      v.img.style.transform = `rotate(${(v.bloom.swayNow - off * 16).toFixed(2)}deg) translate(${(off * 55).toFixed(1)}%, ${(-off * 70).toFixed(1)}%)`;
     }
   }
 
