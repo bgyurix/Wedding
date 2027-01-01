@@ -20,7 +20,7 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // the three arched belfry windows: x, y as fractions of the painting
-  const WINDOWS = [[0.718, 0.415], [0.746, 0.415], [0.775, 0.415]];
+  const WINDOWS = [[0.690, 0.428], [0.717, 0.428], [0.744, 0.428]];
 
   /* ----- The dove picture: side view, flying right ----- */
 
