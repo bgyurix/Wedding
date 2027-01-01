@@ -7,7 +7,7 @@ window.WEDDING_CONFIG = {
   localesPath: '../locales',
   siteUrl: 'https://barbaraesadam.hu', // placeholder domain
   timeZone: 'Europe/Budapest',
-  weddingStart: '2027-05-15T15:00:00+02:00',
+  weddingStart: '2027-05-15T12:00:00+02:00', // noon, Budapest time (CEST in May): the countdown ends and the calendar event starts then
   weddingEnd: '2027-05-16T03:00:00+02:00',
   rsvpDeadline: '2027-04-10T23:59:59+02:00',
   venue: {
