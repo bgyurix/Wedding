@@ -21,6 +21,9 @@ Optional 5th argument: female strength (default FEMALE, see below); the female
 reads apart from the male (see the F_* settings). 0 gives her the same mild
 boost as the male.
 
+After this, run design/fix_female_perch.py on the *-vivid.webp files (it
+mends the female where she sits on the branch).
+
 The pages use the *-vivid.webp files; to undo, point the <picture> in
 prototype/opening.html and prototype/savethedate.html back to tree-wide.webp
 and tree-tall.webp (those files are kept untouched).
