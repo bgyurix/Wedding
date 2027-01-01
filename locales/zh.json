@@ -30,7 +30,7 @@
   },
   "hero": {
     "eyebrow": "我们要结婚了",
-    "place": "Mythos 度假村 · 匈牙利 Domonyvölgy",
+    "place": "Mythos Resort · 匈牙利 Domonyvölgy",
     "cta_rsvp": "回复出席",
     "cta_calendar": "添加到日历"
   },
@@ -64,7 +64,7 @@
   },
   "location": {
     "eyebrow": "婚礼地点",
-    "name": "Mythos 度假村",
+    "name": "Mythos Resort",
     "region": "匈牙利 Domonyvölgy",
     "coords": "北纬 {lat}° · 东经 {lng}°",
     "address_note": "请向出租车司机出示以下匈牙利语地址：",
@@ -204,7 +204,7 @@
     "note": "正式请柬及婚礼详细流程将另行发送。",
     "reception": "婚宴",
     "nav_reception": "婚宴",
-    "reception_text": "仪式结束后，诚邀各位移步拉扎尔马术公园（Lázár Lovaspark）内风景如画的 Mythos 度假村，与我们共同欢庆，直至天明。",
+    "reception_text": "仪式结束后，诚邀各位移步拉扎尔马术公园（Lázár Lovaspark）内风景如画的 Mythos Resort，与我们共同欢庆，直至天明。",
     "resort_site": "度假村官网"
   }
 }

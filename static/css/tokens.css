@@ -56,10 +56,12 @@
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* tiny overshoot for small pops */
 }
 
-/* Chinese: switch to fonts that contain CJK glyphs */
+/* Chinese: Cormorant Garamond first, so Latin letters and numbers (names,
+   addresses, Mythos Resort, the countdown) look exactly as in the other
+   languages; Chinese characters, which Cormorant doesn't have, fall through
+   to Noto Serif SC, a serif (Song-style) face that sits well beside it */
 html[lang="zh-Hans"] {
-  --font-display: "Noto Serif SC", "Songti SC", "Cormorant Garamond", serif;
-  --font-body: "Noto Sans SC", "PingFang SC", "Cormorant Garamond", sans-serif;
-  /* the names are in Latin letters in Chinese too, so Cormorant comes first */
+  --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", serif;
+  --font-body: "Cormorant Garamond", "Noto Serif SC", "Songti SC", serif;
   --font-names: "Cormorant Garamond", "Noto Serif SC", "Songti SC", serif;
 }

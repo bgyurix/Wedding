@@ -340,7 +340,7 @@ html[lang="zh-Hans"] .btn {
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink-2);
-  font-family: "Cormorant Garamond", "PingFang SC", Georgia, serif;
+  font-family: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "PingFang SC", Georgia, serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
