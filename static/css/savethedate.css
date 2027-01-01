@@ -9,8 +9,10 @@
      from its top and the branch runs at 1.06 of the width. */
   --art: min(100vw, 58vh);
   --art: min(100vw, 58svh);
-  --group-top: calc((100vh - var(--art) * 1.034 - 100px) / 2);
-  --group-top: calc((100svh - var(--art) * 1.034 - 100px) / 2);
+  /* + 3px: the names, the branch and the birds sit about 0.5 mm lower on a
+     phone (3 CSS px on an iPhone 13 Pro), as the couple asked */
+  --group-top: calc((100vh - var(--art) * 1.034 - 100px) / 2 + 3px);
+  --group-top: calc((100svh - var(--art) * 1.034 - 100px) / 2 + 3px);
   position: relative;
   display: flex;
   flex-direction: column;
