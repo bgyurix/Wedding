@@ -81,6 +81,8 @@ def brighten(img, m):
 def main():
     for path, off in ((SPRAY, (0, 0)), (BLOOM1, BLOOM1_AT)):
         img = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+        if img is None:          # the blooms are now merged into the spray (see watercolor.js)
+            continue
         m = bird_mask(img, off)
         cv2.imwrite(path, brighten(img, m), [cv2.IMWRITE_WEBP_QUALITY, 92])
         print('brightened', path, int((m > 0.5).sum()), 'px')
