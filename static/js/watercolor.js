@@ -41,11 +41,18 @@
   // the section and the text starts below the flower, so it never runs over the
   // painting (band: false turns that off). unless: a selector; the flower is
   // left out on pages that have it (so a flower isn't shown twice); only: the
-  // flower is used only on pages that have it.
+  // flower is used only on pages that have it. play: instead of following the
+  // scroll, the spray grows by itself, in dur seconds after a pause of delay
+  // seconds, once its section has come up to `at` of the screen height (and
+  // has started its entrance, if it has one: the hero's text fades in when
+  // site.js gives it .is-in) and the spray is on screen. The hero uses it: on
+  // the invitation it is the first screen (hidden by the cover until that
+  // opens), and on the save the date it is a short second screen, so a
+  // scroll-driven grow would finish before it is seen or stop half-way.
   // The hero and the footer keep their own layout.
   const PLAN = [
-    { sel: '.hero',     spray: 'quince',      side: 'left',  flip: false, width: [32, 36], max: 560, top: '46%', phoneTop: '80%' },
-    { sel: '.hero',     spray: 'quince-top',  side: 'right', flip: false, width: [26, 44], max: 460, top: '64px' },
+    { sel: '.hero',     spray: 'quince',      side: 'left',  flip: false, width: [32, 36], max: 560, top: '46%', phoneTop: '80%', play: { at: 0.45, delay: 0.9, dur: 2.8 } },
+    { sel: '.hero',     spray: 'quince-top',  side: 'right', flip: false, width: [26, 44], max: 460, top: '64px', play: { at: 0.45, delay: 0.25, dur: 2.8 } },
     { sel: '#welcome',  spray: 'sweetpea',    side: 'left',  flip: false, width: [38, 64], max: 680, top: '6%' },
     { sel: '#schedule', spray: 'honeysuckle', side: 'right', flip: false, width: [38, 46], max: 640, top: '3%', phoneTop: '-3%' },
     { sel: '#location', spray: 'passion',     side: 'right', flip: true,  width: [34, 50], max: 580, top: '22%', phoneTop: '0%' },
@@ -145,7 +152,8 @@
 
     host.appendChild(el);
     const band = plan.band !== false && host.classList.contains('section');
-    items.push({ plan, s, el, host, band, stem, blooms, visitor, grow: 0, target: 0, done: false });
+    items.push({ plan, s, el, host, band, stem, blooms, visitor, grow: 0, target: 0, done: false,
+                 play: plan.play || null, entrance: !!host.querySelector('.hero-in'), clock: 0 });
   }
 
   function size() {
@@ -248,6 +256,16 @@
     const atEnd = window.scrollY + H >= document.documentElement.scrollHeight - 4;
     for (const it of items) {
       const r = it.el.getBoundingClientRect();
+      if (it.play) {
+        // grows by itself once its section is in view (see PLAN); target 1 arms it
+        if (it.target < 1) {
+          const hr = it.host.getBoundingClientRect();
+          const inView = hr.top <= H * it.play.at && hr.bottom > H * 0.2 &&
+                         r.top + r.height * 0.4 < H && r.bottom > 0;
+          if (inView && (!it.entrance || it.host.classList.contains('is-in'))) it.target = 1;
+        }
+        continue;
+      }
       // Starts when the spray's top is 8% above the bottom of the screen,
       // done when its middle reaches the middle of the screen.
       const start = H * 0.92, end = H * 0.42 - r.height * 0.3;
@@ -265,7 +283,13 @@
     last = t;
     let moving = false;
     for (const it of items) {
-      if (it.grow < it.target) {
+      if (it.play && it.grow < it.target) {
+        // a timed grow: slow start, steady middle, the buds opening unhurried at the end
+        // (its own clock, from the capped frame steps, so a hidden tab doesn't jump it)
+        it.clock += dt;
+        it.grow = Math.max(it.grow, smooth(clamp01((it.clock - it.play.delay) / it.play.dur)));
+        moving = true;
+      } else if (it.grow < it.target) {
         // ease towards the target, at most a full grow in ~1.6 s
         it.grow = Math.min(it.target, it.grow + Math.max((it.target - it.grow) * (1 - Math.pow(0.04, dt)), dt * 0.08));
         moving = true;
@@ -292,6 +316,12 @@
     for (const it of items) paint(it, 0, 0);
     kick();
     window.addEventListener('scroll', kick, { passive: true });
+    // a timed spray may be waiting for its section's entrance (.is-in), which
+    // can start without a scroll (the invitation's cover opening)
+    if (window.MutationObserver) {
+      const mo = new MutationObserver(kick);
+      for (const it of items) if (it.play && it.entrance) mo.observe(it.host, { attributes: true, attributeFilter: ['class'] });
+    }
     let rt = 0;
     window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); kick(); }, 150); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
