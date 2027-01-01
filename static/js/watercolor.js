@@ -69,8 +69,8 @@
     { sel: '#contact',  spray: 'tulip',       side: 'right', flip: true,  width: [24, 30], max: 380, top: '34%', phoneTop: '85%', band: false, unless: '#rsvp', still: true },
     // the footer quince: on the save the date it grows from the left, so it
     // doesn't sit on the same side as the contact section's tulip just above
-    { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, bottom: '0px', band: false, only: '#rsvp' },
-    { sel: '.footer',   spray: 'quince-low',  side: 'left',  flip: false, width: [30, 50], max: 480, bottom: '0px', band: false, unless: '#rsvp' },
+    { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, bottom: '0px', band: false, only: '#rsvp', still: true },
+    { sel: '.footer',   spray: 'quince-low',  side: 'left',  flip: false, width: [30, 50], max: 480, bottom: '0px', band: false, unless: '#rsvp', still: true },
   ];
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
