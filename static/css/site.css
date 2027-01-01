@@ -2382,3 +2382,64 @@ body {
     gap: 56px;
   }
 }
+
+/* ---------- Church ceremony: the watercolor of the church by the Danube ---------- */
+
+/* Phones: the painting, then the words under it. Wide screens: side by side. */
+.church__layout {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.church__figure {
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+}
+
+/* the painting's paper is transparent and its edges fade out, so it sits on
+   the page like a print */
+.church__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.church__text {
+  margin-top: clamp(8px, 3vw, 24px);
+}
+
+.church__name {
+  max-width: 14em;
+  margin-inline: auto;
+  font-size: clamp(32px, 7vw, 48px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.church__place {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 3.6vw, 23px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-2);
+}
+
+.church .ornament {
+  margin: 22px auto 22px;
+}
+
+@media (min-width: 880px) {
+  .church__layout {
+    grid-template-columns: minmax(0, 480px) minmax(0, 420px);
+    justify-content: center;
+    align-items: center;
+    gap: clamp(40px, 5vw, 80px);
+  }
+
+  .church__text {
+    margin-top: 0;
+  }
+}

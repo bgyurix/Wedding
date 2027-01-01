@@ -55,6 +55,12 @@
       { "time": "00:00", "title": "Bride's dance", "text": "A Hungarian tradition – bring some small change!" }
     ]
   },
+  "church": {
+    "eyebrow": "Church wedding",
+    "name": "Szilágyi Dezső Square Reformed Church",
+    "place": "On the Danube · Budapest",
+    "alt": "Watercolor of the Reformed Church on Szilágyi Dezső Square, by the Danube"
+  },
   "location": {
     "eyebrow": "Venue",
     "name": "Mythos Resort",

@@ -55,6 +55,12 @@
       { "time": "00:00", "title": "Menyasszonytánc", "text": "Készítsétek az aprót!" }
     ]
   },
+  "church": {
+    "eyebrow": "Templomi esküvő",
+    "name": "Szilágyi Dezső téri Református Templom",
+    "place": "Duna-part · Budapest",
+    "alt": "A Szilágyi Dezső téri református templom a Duna-parton, akvarell"
+  },
   "location": {
     "eyebrow": "Helyszín",
     "name": "Mythos Resort",
