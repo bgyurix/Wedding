@@ -14,7 +14,7 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // the three arched belfry windows: x, y as fractions of the painting
-  const WINDOWS = [[0.699, 0.38], [0.729, 0.38], [0.760, 0.38]];
+  const WINDOWS = [[0.718, 0.415], [0.746, 0.415], [0.775, 0.415]];
 
   // a dove in side view, flying right: slim body, small head, fanned tail,
   // long pointed wings (two separate paths, so they can beat)

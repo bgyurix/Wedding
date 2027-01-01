@@ -1,6 +1,7 @@
-"""Replace the three crosses on the church painting with slender finials
-(a small ball and a tapering spike), like on the real Reformed church on
-Szilágyi Dezső tér, which has no crosses on its roofs.
+"""Replace the three crosses on the church painting with what the real
+Reformed church on Szilágyi Dezső tér has: a weathercock on the tower spire
+and slender finials (a small ball and a tapering spike) on the two domes.
+Also dots a few bushes with tiny white flowers, very lightly.
 
 Usage: python3 -I finials.py IN.png OUT.png
 Then run prep.py on OUT.png to make static/img/church-900/600.webp:
@@ -78,8 +79,107 @@ def finial(canvas, cx, top, ring, hw):
     canvas[y0:y0 + h_, x0:x0 + w_] = region * (1 - a[..., None] * 0.95) + col * (a[..., None] * 0.95)
 
 
-for cr in CROSSES:
+ROOSTER = [  # weathercock facing left, in a unit box (x right, y down)
+    (0.02, 0.27), (0.10, 0.24), (0.11, 0.16), (0.14, 0.19), (0.16, 0.10), (0.19, 0.17),
+    (0.22, 0.09), (0.25, 0.17), (0.28, 0.14), (0.29, 0.22), (0.30, 0.30), (0.33, 0.40),
+    (0.44, 0.46), (0.55, 0.47),
+    (0.60, 0.40), (0.62, 0.24), (0.68, 0.10), (0.78, 0.03), (0.88, 0.04), (0.80, 0.10),
+    (0.74, 0.20), (0.72, 0.30),                                           # tall sickle feather
+    (0.80, 0.18), (0.90, 0.16), (0.97, 0.22), (0.88, 0.24), (0.80, 0.33), # second feather
+    (0.90, 0.36), (0.99, 0.44), (0.90, 0.46), (0.82, 0.48),               # third feather
+    (0.88, 0.58), (0.76, 0.62), (0.66, 0.70), (0.56, 0.73),
+    (0.55, 0.82), (0.57, 0.90), (0.49, 0.90), (0.50, 0.82),               # leg on the rod
+    (0.40, 0.72), (0.28, 0.66), (0.20, 0.56), (0.17, 0.44), (0.13, 0.42), (0.12, 0.36),
+    (0.10, 0.32), (0.06, 0.30)]
+WING = [(0.36, 0.54), (0.46, 0.50), (0.58, 0.52), (0.64, 0.60), (0.52, 0.64), (0.42, 0.62)]
+
+
+def rooster(canvas, cx, top, ring, hw):
+    """A weathercock on a short rod with an orb, in old bronze with a gilt glint."""
+    S = 8
+    size = hw * 2.3                                     # the cock's width
+    rod_top = top + 16                                  # where its feet stand
+    x0, y0 = int(cx - size), int(rod_top - size * 0.95)
+    w_, h_ = int(size * 2), int(ring - y0 + 3)
+    sh = np.zeros((h_ * S, w_ * S), np.float32)
+    c = (cx - x0) * S
+    base_y = (ring - y0 + 1) * S
+    rt = (rod_top - y0) * S
+    bw = hw * 0.12 * S
+    cv2.fillPoly(sh, [np.array([(c - bw, base_y), (c + bw, base_y), (c + bw * 0.6, rt), (c - bw * 0.6, rt)], np.int32)], 1.0, cv2.LINE_AA)
+    orb_y = int(base_y - (ring - rod_top) * 0.45 * S)
+    cv2.circle(sh, (int(c), orb_y), int(hw * 0.26 * S), 1.0, -1, cv2.LINE_AA)
+    bx0 = c - size * 0.53 * S                            # its leg sits on the rod
+    by0 = rt - size * 0.90 * S
+    P = lambda pts: np.array([(bx0 + px * size * S, by0 + py * size * S) for px, py in pts], np.int32)
+    cv2.fillPoly(sh, [P(ROOSTER)], 1.0, cv2.LINE_AA)
+    a = cv2.GaussianBlur(cv2.resize(sh, (w_, h_), interpolation=cv2.INTER_AREA), (0, 0), 0.4)
+    # fine engraved lines: the wing and the feather partings
+    ln = np.zeros_like(sh)
+    cv2.polylines(ln, [P(WING)], True, 1.0, int(0.9 * S), cv2.LINE_AA)
+    cv2.polylines(ln, [P([(0.66, 0.50), (0.76, 0.30), (0.84, 0.12)]), P([(0.72, 0.52), (0.85, 0.36), (0.93, 0.24)])], False, 1.0, int(0.7 * S), cv2.LINE_AA)
+    ln = cv2.resize(ln, (w_, h_), interpolation=cv2.INTER_AREA) * a
+    # old bronze, lit from the upper left, with a gilt glint
+    bronze_hi = np.array([96, 162, 206], np.float32)    # BGR
+    bronze_lo = np.array([48, 70, 96], np.float32)
+    yy, xx = np.mgrid[0:h_, 0:w_].astype(np.float32)
+    t = np.clip(((xx - (cx - x0 - size * 0.55)) / (size * 1.1)) * 0.55 + ((yy - (rod_top - y0 - size * 0.9)) / (size * 1.6)) * 0.45, 0, 1)
+    col = bronze_hi * (1 - t[..., None]) + bronze_lo * t[..., None]
+    edge = np.clip(a - cv2.erode(a, np.ones((2, 2), np.uint8)), 0, 1)
+    col = col * (1 - 0.45 * np.maximum(edge, ln * 0.8)[..., None])
+    region = canvas[y0:y0 + h_, x0:x0 + w_]
+    canvas[y0:y0 + h_, x0:x0 + w_] = region * (1 - a[..., None] * 0.96) + col * (a[..., None] * 0.96)
+
+
+# the tower gets the weathercock, the domes the finials
+rooster(clean, *CROSSES[0])
+for cr in CROSSES[1:]:
     finial(clean, *cr)
+
+# tiny white flowers on a few bushes (x0, y0, x1, y1, how many clusters)
+BUSHES = [
+    (70, 1000, 330, 1140, 9),     # front left
+    (520, 1050, 700, 1120, 4),    # by the church wall
+    (975, 930, 1165, 1120, 7),    # right of the steps
+    (40, 690, 230, 960, 4),       # a few on the tree on the left
+]
+rng = np.random.default_rng(15)
+hsv = cv2.cvtColor(np.clip(clean, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV_FULL).astype(np.float32)
+hue, sat = hsv[..., 0] * 360 / 256, hsv[..., 1]
+leafy = (hue > 45) & (hue < 130) & (sat > 60)
+S = 6
+for bx0, by0, bx1, by1, n in BUSHES:
+    done = 0
+    for _ in range(n * 40):
+        if done >= n:
+            break
+        x, y = int(rng.uniform(bx0, bx1)), int(rng.uniform(by0, by1))
+        if not leafy[y - 3:y + 4, x - 3:x + 4].mean() > 0.7:
+            continue
+        done += 1
+        for _k in range(int(rng.integers(3, 7))):       # a small loose cluster
+            fx, fy = x + rng.normal(0, 4.5), y + rng.normal(0, 3.5)
+            r = rng.uniform(1.6, 2.6)
+            box = int(r * 3) + 2
+            X0, Y0 = int(fx) - box, int(fy) - box
+            m = np.zeros((2 * box * S, 2 * box * S), np.float32)
+            ang = rng.uniform(0, 2 * np.pi)
+            for p in range(5):                              # five round petals
+                th = ang + p * 2 * np.pi / 5
+                px = (fx - X0 + np.cos(th) * r * 0.7) * S
+                py = (fy - Y0 + np.sin(th) * r * 0.7) * S
+                cv2.circle(m, (int(px), int(py)), int(r * 0.62 * S), 1.0, -1, cv2.LINE_AA)
+            m = cv2.resize(m, (2 * box, 2 * box), interpolation=cv2.INTER_AREA)
+            reg = clean[Y0:Y0 + 2 * box, X0:X0 + 2 * box]
+            if reg.shape[:2] != m.shape:
+                continue
+            shade = cv2.GaussianBlur(m, (0, 0), 0.9)
+            reg[:] = reg * (1 - 0.18 * np.roll(shade, (1, 1), (0, 1))[..., None])          # faint shadow
+            white = np.array([244, 249, 252], np.float32)
+            reg[:] = reg * (1 - m[..., None] * 0.88) + white * (m[..., None] * 0.88)
+            cxp, cyp = int(fx - X0), int(fy - Y0)                                          # a warm eye
+            if 0 <= cyp < reg.shape[0] and 0 <= cxp < reg.shape[1]:
+                reg[cyp, cxp] = reg[cyp, cxp] * 0.5 + np.array([110, 190, 225], np.float32) * 0.5
 
 cv2.imwrite(out, np.clip(clean, 0, 255).astype(np.uint8))
 print('saved', out)
