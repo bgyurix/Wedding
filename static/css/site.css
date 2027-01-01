@@ -702,12 +702,6 @@ main,
   color: var(--accent);
 }
 
-html[lang="zh-Hans"] .hero__names {
-  font-size: clamp(56px, 15vw, 104px);
-  line-height: 1.1;
-  letter-spacing: 0.08em;
-}
-
 .hero__date {
   margin: 0 0 8px;
   font-family: var(--font-display);
@@ -857,13 +851,6 @@ html[lang="zh-Hans"] .welcome__text {
   font-size: 24px;
   font-style: italic;
   color: var(--accent);
-}
-
-html[lang="zh-Hans"] .welcome__sign {
-  font-family: var(--font-display);
-  font-style: normal;
-  font-size: 20px;
-  letter-spacing: 0.1em;
 }
 
 /* ---------- Schedule ---------- */

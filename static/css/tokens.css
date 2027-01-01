@@ -60,5 +60,6 @@
 html[lang="zh-Hans"] {
   --font-display: "Noto Serif SC", "Songti SC", "Cormorant Garamond", serif;
   --font-body: "Noto Sans SC", "PingFang SC", "Cormorant Garamond", sans-serif;
-  --font-names: "Noto Serif SC", "Songti SC", "Cormorant Garamond", serif;
+  /* the names are in Latin letters in Chinese too, so Cormorant comes first */
+  --font-names: "Cormorant Garamond", "Noto Serif SC", "Songti SC", serif;
 }

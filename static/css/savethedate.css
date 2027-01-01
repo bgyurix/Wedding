@@ -101,12 +101,6 @@
   letter-spacing: 0.01em;
 }
 
-html[lang="zh-Hans"] .std-open__names {
-  font-size: clamp(48px, 12vw, 96px);
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-}
-
 .std-open__amp {
   margin: 0.02em 0 0;
   background: linear-gradient(135deg, #b8912c, #e2bc4f 45%, #a87a22 70%, #d4af37);

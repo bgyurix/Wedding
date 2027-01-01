@@ -12,7 +12,7 @@
   const TEXT = {
     hu: { eyebrow: 'Összeházasodunk', and: 'és', a: 'Barbara', b: 'Ádám', date: '2027. május 15.', enter: 'Belépés', hint: 'Érintsd meg a virágokat', htmlLang: 'hu', title: 'Barbara & Ádám · 2027. május 15.' },
     en: { eyebrow: 'We’re getting married', and: 'and', a: 'Barbara', b: 'Ádám', date: '15 May 2027', enter: 'Enter', hint: 'Touch the blossoms', htmlLang: 'en', title: 'Barbara & Ádám · 15 May 2027' },
-    zh: { eyebrow: '我们要结婚了', and: '和', a: '芭芭拉', b: '亚当', date: '2027年5月15日', enter: '进入', hint: '轻触花朵', htmlLang: 'zh-Hans', title: '芭芭拉 & 亚当 · 2027年5月15日' },
+    zh: { eyebrow: '我们要结婚了', and: '和', a: 'Barbara', b: 'Adam', date: '2027年5月15日', enter: '进入', hint: '轻触花朵', htmlLang: 'zh-Hans', title: 'Barbara & Adam · 2027年5月15日' },
   };
 
   function initialLang() {
