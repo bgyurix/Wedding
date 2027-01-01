@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Barbara & Adam · 2027年5月15日",
-    "description": "诚挚邀请您参加我们的婚礼。"
+    "description": "诚挚邀请您见证我们的婚礼。"
   },
   "common": {
     "skip": "跳到主要内容",
@@ -30,9 +30,9 @@
   },
   "hero": {
     "eyebrow": "我们要结婚了",
-    "place": "Mythos Resort 度假村 · 匈牙利 Domonyvölgy",
+    "place": "Mythos 度假村 · 匈牙利 Domonyvölgy",
     "cta_rsvp": "回复出席",
-    "cta_calendar": "加入日历"
+    "cta_calendar": "添加到日历"
   },
   "countdown": {
     "label": "婚礼倒计时",
@@ -42,7 +42,7 @@
     "today": "就是今天！"
   },
   "welcome": {
-    "text": "八年前，在松博（Szob）的新生营里，我们谁也没有想到，自己刚刚遇见的，正是将来要一起慢慢变老的那个人。从伦敦的第一次约会，到在北京共同的生活，再到布达佩斯，我们明白了：无论人生之路通向何方，我们总能在彼此身上找到家。如今，我们希望在最珍爱的人们的见证下，许下相守一生的誓言。",
+    "text": "八年前，在松博（Szob）的迎新营里，我们谁也不曾想到，眼前这个人，就是将来要与自己携手白头的人。从伦敦的初次约会，到北京的共同生活，再到布达佩斯，我们渐渐明白：无论走到哪里，只要彼此在身边，哪里就是家。如今，我们希望在最亲爱的家人和朋友的见证下，许下相守一生的誓言。",
     "sign": "Barbara & Adam"
   },
   "schedule": {
@@ -58,13 +58,13 @@
   },
   "church": {
     "eyebrow": "教堂婚礼",
-    "name": "西拉吉·德热广场归正会教堂",
+    "name": "西拉吉·德热广场 归正会教堂",
     "place": "多瑙河畔 · 布达佩斯",
     "alt": "多瑙河畔西拉吉·德热广场归正会教堂水彩画"
   },
   "location": {
     "eyebrow": "婚礼地点",
-    "name": "Mythos Resort 度假村",
+    "name": "Mythos 度假村",
     "region": "匈牙利 Domonyvölgy",
     "coords": "北纬 {lat}° · 东经 {lng}°",
     "address_note": "请向出租车司机出示以下匈牙利语地址：",
@@ -174,14 +174,14 @@
   },
   "contact": {
     "eyebrow": "联系我们",
-    "title": "有问题吗？",
+    "title": "有任何疑问吗？",
     "text": "发个消息，我们马上回复。",
     "bride": "新娘",
     "groom": "新郎",
     "whatsapp": "WhatsApp",
     "ask_bride": "问问新娘",
     "ask_groom": "问问新郎",
-    "note_whatsapp": "我们在 WhatsApp 上回复",
+    "note_whatsapp": "欢迎通过 WhatsApp 联系我们",
     "note_wechat": "点击即可复制微信号",
     "wechat_copied": "微信号已复制：{id}，请在微信中搜索添加。",
     "message": "{name}你好！关于婚礼我想问一下："
@@ -198,13 +198,13 @@
   },
   "sticky": "回复出席",
   "savedate": {
-    "eyebrow": "敬请预留日期",
-    "cover_text": "我们要结婚了，诚挚希望您与我们一同庆祝。请为我们预留这一天！",
+    "eyebrow": "婚期预告",
+    "cover_text": "我们要结婚啦！诚邀您与我们共同庆祝，请为我们留出这一天。",
     "open": "打开",
-    "note": "正式请柬和详细日程将随后寄出。",
+    "note": "正式请柬及婚礼详细流程将另行发送。",
     "reception": "婚宴",
     "nav_reception": "婚宴",
-    "reception_text": "仪式结束后，诚挚欢迎大家前往坐落于拉扎尔马术公园（Lázár Lovaspark）如画风景之中的 Mythos 度假村，与我们一同欢庆至天明。",
+    "reception_text": "仪式结束后，诚邀各位移步拉扎尔马术公园（Lázár Lovaspark）内风景如画的 Mythos 度假村，与我们共同欢庆，直至天明。",
     "resort_site": "度假村官网"
   }
 }
