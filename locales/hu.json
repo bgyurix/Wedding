@@ -198,9 +198,9 @@
   },
   "sticky": "Visszajelzés",
   "savedate": {
-    "eyebrow": "Jegyezzétek fel a dátumot",
+    "eyebrow": "Save the date",
     "cover_text": "Összeházasodunk, és szeretnénk, ha velünk ünnepelnétek. Kérjük, tartsátok szabadon ezt a napot!",
     "open": "Megnyitás",
-    "note": "A hivatalos meghívót később küldjük."
+    "note": "A hivatalos meghívót és a részletes programot később küldjük."
   }
 }
