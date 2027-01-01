@@ -62,7 +62,7 @@
   }
 }
 
-/* names and date inside the arch */
+/* names and date (no arch outline: the couple preferred it without) */
 .std-open__text {
   position: relative;
   z-index: 1;
@@ -77,38 +77,6 @@
   z-index: -1;
   background: radial-gradient(closest-side, rgba(250, 245, 238, 0.82), rgba(250, 245, 238, 0.45) 55%, transparent);
   filter: blur(6px);
-}
-
-/* a little gold leaf at the top of the arch */
-.std-open__text::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  border-radius: 50% 0 50% 0;
-  background: #c9a227;
-  transform: rotate(45deg);
-}
-
-.std-open__arch,
-.std-open__arch::after {
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--line-strong);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000 45%, transparent 100%);
-  mask-image: linear-gradient(#000 45%, transparent 100%);
-}
-
-.std-open__arch::after {
-  content: "";
-  inset: 9px 9px 0;
-  border-color: var(--line);
 }
 
 .std-open__eyebrow {
@@ -285,7 +253,7 @@ html[lang="zh-Hans"] .std-open__names {
   }
 }
 
-/* Entrance: arch, then the words one by one */
+/* Entrance: the words one by one */
 @keyframes std-rise {
   from {
     opacity: 0;
@@ -293,24 +261,20 @@ html[lang="zh-Hans"] .std-open__names {
   }
 }
 
-.js .std-open__arch,
 .js .std-open__eyebrow,
 .js .std-open__names > *,
 .js .std-open__ornament,
 .js .std-open__date,
-.js .std-open__text::after,
 .js .std-open__scroll {
   animation: std-rise 1.3s var(--ease-out) both;
 }
 
-.js .std-open__arch { animation-delay: 0.25s; }
 .js .std-open__eyebrow { animation-delay: 0.5s; }
 .js .std-open__names > :nth-child(1) { animation-delay: 0.65s; }
 .js .std-open__names > :nth-child(2) { animation-delay: 0.8s; }
 .js .std-open__names > :nth-child(3) { animation-delay: 0.95s; }
 .js .std-open__ornament { animation-delay: 1.05s; }
 .js .std-open__date { animation-delay: 1.15s; }
-.js .std-open__text::after { animation-delay: 0.9s; }
 .js .std-open__scroll { animation-delay: 1.8s; }
 
 /* the second screen only holds the date, so it needs less height */
@@ -323,8 +287,14 @@ html[lang="zh-Hans"] .std-open__names {
   font-size: clamp(26px, 5vw, 36px);
 }
 
+/* the date block keeps the arch's spacing, without its outline */
 .hero--when .arch {
-  padding-top: clamp(64px, 12vw, 92px);
+  padding-top: clamp(40px, 8vw, 64px);
+}
+
+.hero--when .arch::before,
+.hero--when .arch::after {
+  content: none;
 }
 
 /* church ceremony (markup and styles shared with index.html, site.css): here
@@ -341,12 +311,10 @@ html[lang="zh-Hans"] .std-open__names {
     mask-position: 0 0;
   }
 
-  .js .std-open__arch,
   .js .std-open__eyebrow,
   .js .std-open__names > *,
   .js .std-open__ornament,
   .js .std-open__date,
-  .js .std-open__text::after,
   .js .std-open__scroll,
   .std-open__scroll span {
     animation: none;
