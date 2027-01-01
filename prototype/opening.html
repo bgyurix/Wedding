@@ -40,8 +40,10 @@
        left edge, with the two quetzals on a branch (design/compose_tree.py). It grows in from the
        bottom on load. Wide screens get a landscape painting, phones a tall one. -->
   <picture class="opening__tree" aria-hidden="true">
-    <source media="(min-width: 900px) and (min-aspect-ratio: 13/10)" srcset="../static/img/wc/tree-wide.webp">
-    <img src="../static/img/wc/tree-tall.webp" alt="" decoding="async" fetchpriority="high">
+    <!-- Birds a little richer (design/vivid_birds.py). To undo, use tree-wide.webp
+         and tree-tall.webp again (instead of the two *-vivid.webp files). -->
+    <source media="(min-width: 900px) and (min-aspect-ratio: 13/10)" srcset="../static/img/wc/tree-wide-vivid.webp">
+    <img src="../static/img/wc/tree-tall-vivid.webp" alt="" decoding="async" fetchpriority="high">
   </picture>
 
   <main class="opening" id="opening">

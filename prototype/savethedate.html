@@ -61,8 +61,10 @@
          (same paintings as opening.html). No Enter button: scroll down. ============ -->
     <section class="std-open" id="top" aria-labelledby="std-names">
       <picture class="std-open__tree" aria-hidden="true">
-        <source media="(min-width: 900px) and (min-aspect-ratio: 13/10)" srcset="../static/img/wc/tree-wide.webp">
-        <img src="../static/img/wc/tree-tall.webp" alt="" decoding="async" fetchpriority="high">
+        <!-- Birds a little richer (design/vivid_birds.py). To undo, use tree-wide.webp
+             and tree-tall.webp again (instead of the two *-vivid.webp files). -->
+        <source media="(min-width: 900px) and (min-aspect-ratio: 13/10)" srcset="../static/img/wc/tree-wide-vivid.webp">
+        <img src="../static/img/wc/tree-tall-vivid.webp" alt="" decoding="async" fetchpriority="high">
       </picture>
       <div class="std-open__text">
         <span class="std-open__arch" aria-hidden="true"></span>
