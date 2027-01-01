@@ -52,6 +52,10 @@
 }
 .wc__visitor-wing-fore { transform-origin: 24.4% 52.8%; }
 .wc__visitor-wing-hind { transform-origin: 25% 53.8%; }
+/* the sunbirds (design/cut_sunbirds.py): tail, body and folded wing; the wing
+   turns about the shoulder and the tail about its root (origins set in JS) */
+.wc__visitor--bird .wc__visitor-wing,
+.wc__visitor--bird .wc__visitor-tail { will-change: transform; }
 
 /* Phones: the sprays tuck further off the edge and sit lighter behind text. */
 @media (max-width: 699px) {
