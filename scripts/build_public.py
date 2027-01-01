@@ -28,7 +28,7 @@ DOMAIN = 'https://barbiadamwedding.com'
 PRIVATE = ROOT / 'deploy' / 'private.json'
 
 CSS = ['tokens.css', 'site.css', 'watercolor.css', 'savethedate.css']
-JS = ['site.js', 'sparkle.js', 'petals.js', 'watercolor.js']
+JS = ['site.js', 'sparkle.js', 'petals.js', 'watercolor.js', 'doves.js']
 
 
 def cut(text, start, end):

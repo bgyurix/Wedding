@@ -2452,3 +2452,65 @@ body {
     margin-top: 0;
   }
 }
+
+/* ---------- Doves flying out of the church tower (static/js/doves.js) ---------- */
+
+.church__figure {
+  position: relative;
+}
+
+.doves {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.dove {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform-origin: 50% 33%;
+  will-change: transform, opacity;
+}
+
+.dove svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* white birds need a whisper of shade to read against the pale sky */
+  filter: drop-shadow(0 0.5px 0.6px rgba(90, 70, 55, 0.35));
+}
+
+.dove__body,
+.dove__wing {
+  fill: #fffdf8;
+  stroke: rgba(120, 104, 92, 0.55);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.dove__wing--far {
+  fill: #f1ece4;
+}
+
+.dove__wing {
+  transform-box: fill-box;
+  transform-origin: 30% 95%;
+  animation: dove-flap var(--flap, 0.25s) var(--flap-delay, 0s) ease-in-out infinite alternate;
+}
+
+.dove__wing--far {
+  animation-delay: calc(var(--flap-delay, 0s) - 0.03s);
+}
+
+@keyframes dove-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doves { display: none; }
+}
