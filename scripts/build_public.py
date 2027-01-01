@@ -13,6 +13,9 @@ What it changes compared with prototype/savethedate.html:
     contact section is left out, so no made-up numbers go online. Its shape:
         {"contacts": [{"key": "bride", "nameKey": "couple.a", "phone": "+36...", "wechat": "..."},
                       {"key": "groom", "nameKey": "couple.b", "phone": "+36...", "wechat": "..."}]}
+    Instead of "phone" a contact may have "whatsapp": their own WhatsApp link
+    (e.g. "https://wa.me/qr/..." from WhatsApp > Share profile); the button then
+    opens that, without the typed greeting a phone number allows.
     "wechat" (the WeChat ID) is optional: with it, the Chinese page's buttons
     copy the ID and open WeChat; without it they open WhatsApp as in the
     other languages.

@@ -430,7 +430,12 @@
         props.href = 'weixin://';
         props['aria-label'] = `${t(`contact.ask_${c.key}`)} · 微信 ${c.wechat}`;
       } else {
-        props.href = `https://wa.me/${c.phone.replace(/\D/g, '')}?text=${encodeURIComponent(t('contact.message', { name }))}`;
+        // a phone number opens the chat straight away with the greeting typed;
+        // without one, their own WhatsApp link (e.g. the wa.me/qr/… contact
+        // link from WhatsApp's "Share profile") is used as it is
+        props.href = c.phone
+          ? `https://wa.me/${c.phone.replace(/\D/g, '')}?text=${encodeURIComponent(t('contact.message', { name }))}`
+          : c.whatsapp;
         props.target = '_blank';
         props.rel = 'noopener';
       }
