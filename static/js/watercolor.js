@@ -39,7 +39,8 @@
   // the bottom of its section (the footer's branch grows up from the page's
   // end). On phones the sprays of ordinary sections sit in a band at the top of
   // the section and the text starts below the flower, so it never runs over the
-  // painting (band: false turns that off).
+  // painting (band: false turns that off). unless: a selector; the flower is
+  // left out on pages that have it (so a flower isn't shown twice).
   // The hero and the footer keep their own layout.
   const PLAN = [
     { sel: '.hero',     spray: 'quince',      side: 'left',  flip: false, width: [32, 36], max: 560, top: '46%', phoneTop: '80%' },
@@ -51,6 +52,10 @@
     { sel: '#faq',      spray: 'pompom',      side: 'left',  flip: true,  width: [25, 34], max: 400, top: '8%', phoneTop: '-2%' },
     { sel: '#rsvp',     spray: 'tulip',       side: 'right', flip: true,  width: [32, 38], max: 480, top: '30%', phoneTop: '4%' },
     { sel: '#contact',  spray: 'sweetpea2',   side: 'left',  flip: false, width: [30, 34], max: 500, top: '6%', phoneTop: '-6%' },
+    // a second flower for the contact section where the page has no tulip of
+    // its own (the save the date); on phones it sits low on the right, under
+    // the buttons, so it keeps out of the sweet pea's band
+    { sel: '#contact',  spray: 'tulip',       side: 'right', flip: true,  width: [24, 30], max: 380, top: '34%', phoneTop: '85%', band: false, unless: '#rsvp' },
     { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, bottom: '0px', band: false },
   ];
 
@@ -66,6 +71,7 @@
     const host = document.querySelector(plan.sel);
     const s = SPRAYS[plan.spray];
     if (!host || !s) return;
+    if (plan.unless && document.querySelector(plan.unless)) return;   // that page has it elsewhere
     host.classList.add('has-wc');
 
     const el = document.createElement('div');
