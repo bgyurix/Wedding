@@ -1926,10 +1926,12 @@ html[lang="zh-Hans"] .rsvp-view__title {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px 9px 12px;
+  padding: 8px 15px 8px 11px;
+  border: 1px solid #eddfc0;
   border-radius: var(--radius-pill);
-  background: var(--ink);
-  color: var(--white);
+  /* pastel champagne with honey-gold letters, a soft relative of the gold "&" */
+  background: #f8f0de;
+  color: #a0834a;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.13em;
@@ -1964,7 +1966,7 @@ html[lang="zh-Hans"] .rsvp-view__title {
   }
 
   .ask:hover .ask__label {
-    background: var(--accent);
+    background: #f3e7cc;
   }
 }
 
