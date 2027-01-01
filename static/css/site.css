@@ -694,9 +694,7 @@ main,
   margin: 0.04em 0 0;
   font-family: var(--font-amp);
   font-size: 0.6em;
-  font-style: italic; /* the italic ampersand of Cormorant Garamond */
-  font-synthesis: none;
-  font-weight: 400;
+  font-style: italic; /* Cormorant Infant Light Italic0;
   line-height: 1.05;
   letter-spacing: 0;
   color: var(--accent);
@@ -1879,7 +1877,7 @@ html[lang="zh-Hans"] .rsvp-view__title {
   font-size: 56px;
   font-style: italic;
   font-synthesis: none;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.05;
 }
 

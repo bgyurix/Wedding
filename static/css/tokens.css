@@ -31,11 +31,13 @@
   --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
   --font-body: "Cormorant Garamond", "Noto Sans SC", "PingFang SC", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  /* Cormorant Garamond everywhere: body text, titles, the couple's names and
-     the "&" between them (its italic ampersand). Earlier: Jost for body text,
-     Cormorant Light for the names, Pinyon Script for the "&". */
+  /* Cormorant Garamond everywhere: body text, titles and the couple's names.
+     The "&" between the names is Cormorant Infant Light Italic (its sister
+     face, a softer, rounder ampersand; loaded with text=%26, only that glyph).
+     Earlier: Jost for body text, Cormorant Light for the names, Pinyon Script
+     and then Cormorant Garamond Italic for the "&". */
   --font-names: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
-  --font-amp: "Cormorant Garamond", Georgia, serif;
+  --font-amp: "Cormorant Infant", "Cormorant Garamond", Georgia, serif;
 
   /* Shape */
   --radius-sm: 6px;
