@@ -175,12 +175,15 @@
   "contact": {
     "eyebrow": "Kapcsolat",
     "title": "Kérdésetek van?",
-    "text": "Írjatok nekünk bátran WhatsAppon.",
+    "text": "Egy üzenet, és már válaszolunk is.",
     "bride": "Menyasszony",
     "groom": "Vőlegény",
     "whatsapp": "WhatsApp",
     "ask_bride": "Kérdezd a menyasszonyt",
     "ask_groom": "Kérdezd a vőlegényt",
+    "note_whatsapp": "WhatsAppon válaszolunk",
+    "note_wechat": "Koppints, és a WeChat-azonosítót már másoltuk is",
+    "wechat_copied": "WeChat-azonosító másolva: {id}. Illeszd be a WeChat keresőjébe.",
     "message": "Szia {name}! Kérdésem lenne az esküvővel kapcsolatban: "
   },
   "footer": {

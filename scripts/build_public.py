@@ -11,8 +11,11 @@ What it changes compared with prototype/savethedate.html:
   - the contact cards use the real phone numbers from deploy/private.json.
     That file is never committed (the repository is public). Without it the
     contact section is left out, so no made-up numbers go online. Its shape:
-        {"contacts": [{"key": "bride", "nameKey": "couple.a", "phone": "+36..."},
-                      {"key": "groom", "nameKey": "couple.b", "phone": "+36..."}]}
+        {"contacts": [{"key": "bride", "nameKey": "couple.a", "phone": "+36...", "wechat": "..."},
+                      {"key": "groom", "nameKey": "couple.b", "phone": "+36...", "wechat": "..."}]}
+    "wechat" (the WeChat ID) is optional: with it, the Chinese page's buttons
+    copy the ID and open WeChat; without it they open WhatsApp as in the
+    other languages.
 
 Upload: Cloudflare → Workers & Pages → the project → Create deployment → drop
 the dist folder. dist/ is ignored by git.
@@ -94,7 +97,12 @@ def main():
     for f in CSS:
         shutil.copy2(ROOT / 'static' / 'css' / f, OUT / 'static' / 'css' / f)
     for f in JS:
-        shutil.copy2(ROOT / 'static' / 'js' / f, OUT / 'static' / 'js' / f)
+        # paths in the scripts are relative to the page: prototype/ pages say
+        # ../static/, the built index.html sits next to static/. Left as
+        # ../static/ they only work when the site is at the very top of the
+        # domain, and the flower pictures go missing anywhere else (a preview).
+        js = (ROOT / 'static' / 'js' / f).read_text(encoding='utf-8')
+        (OUT / 'static' / 'js' / f).write_text(js.replace("'../static/", "'static/"), encoding='utf-8')
     shutil.copytree(ROOT / 'static' / 'img' / 'wc', OUT / 'static' / 'img' / 'wc')
     # any other picture the page names directly in static/img (favicon, church ...)
     for path in static_refs(html):

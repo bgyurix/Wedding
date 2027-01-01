@@ -409,36 +409,55 @@
       .catch(() => {});
   }
 
-  // Two WhatsApp buttons: "Ask the bride" / "Ask the groom". The chat opens
-  // with a short greeting already typed, in the page's language.
-  const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.6Z"/></svg>';
+  // "Kérdésetek van?": the bride & the groom, each a button that opens a chat
+  // with them. WhatsApp, with a short greeting already typed; in Chinese
+  // WeChat instead (it has no link that opens a chat, so the button copies
+  // their WeChat ID and opens the app, where it can be pasted into search).
+  const ICONS = {
+    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.6Z"/></svg>',
+    wechat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.1 3.5C5 3.5 1.7 6.3 1.7 9.7c0 2 1.1 3.7 2.8 4.9l-.7 2.1 2.5-1.3c.9.3 1.8.4 2.8.4h.5a5.6 5.6 0 0 1-.2-1.5c0-3.3 3.1-6 7-6h.5c-.6-2.8-3.6-4.8-7.1-4.8ZM6.6 8.6a.9.9 0 1 1 0-1.9.9.9 0 0 1 0 1.9Zm5 0a.9.9 0 1 1 0-1.9.9.9 0 0 1 0 1.9Zm11.7 5.7c0-2.8-2.8-5.1-6.2-5.1s-6.2 2.3-6.2 5.1 2.8 5.1 6.2 5.1c.7 0 1.4-.1 2.1-.3l2 1.1-.5-1.8c1.6-1 2.6-2.5 2.6-4.1Zm-8.2-.9a.8.8 0 1 1 0-1.5.8.8 0 0 1 0 1.5Zm4 0a.8.8 0 1 1 0-1.5.8.8 0 0 1 0 1.5Z"/></svg>',
+  };
 
   function renderContacts() {
-    $('#contacts').replaceChildren(
-      ...CFG.contacts.map((c) => {
-        const name = t(c.nameKey);
-        const text = encodeURIComponent(t('contact.message', { name }));
-        const icon = h('span', { class: 'ask__icon' });
-        icon.innerHTML = WA_ICON;
-        return h(
-          'a',
-          {
-            class: 'ask',
-            href: `https://wa.me/${c.phone.replace(/\D/g, '')}?text=${text}`,
-            target: '_blank',
-            rel: 'noopener',
-          },
-          icon,
-          h(
-            'span',
-            { class: 'ask__text' },
-            h('span', { class: 'ask__label', text: t(`contact.ask_${c.key}`) }),
-            h('span', { class: 'ask__name', text: `${name} · WhatsApp` })
-          )
-        );
-      })
-    );
+    const wechat = state.lang === 'zh' && CFG.contacts.some((c) => c.wechat);
+    const buttons = CFG.contacts.map((c) => {
+      const name = t(c.nameKey);
+      const useWechat = wechat && c.wechat;
+      const icon = h('span', { class: 'ask__icon' });
+      icon.innerHTML = useWechat ? ICONS.wechat : ICONS.whatsapp;
+      const props = { class: 'ask' };
+      if (useWechat) {
+        props.href = 'weixin://';
+        props['aria-label'] = `${t(`contact.ask_${c.key}`)} · 微信 ${c.wechat}`;
+      } else {
+        props.href = `https://wa.me/${c.phone.replace(/\D/g, '')}?text=${encodeURIComponent(t('contact.message', { name }))}`;
+        props.target = '_blank';
+        props.rel = 'noopener';
+      }
+      const btn = h(
+        'a',
+        props,
+        h('span', { class: 'ask__name', text: name }),
+        h('span', { class: 'ask__label' }, icon, t(`contact.ask_${c.key}`))
+      );
+      if (useWechat) {
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          await copyText(c.wechat);
+          toast(t('contact.wechat_copied', { id: c.wechat }), 4200);
+          // inside WeChat itself there is nothing to open: just paste into search
+          if (!/MicroMessenger/i.test(navigator.userAgent)) setTimeout(() => { location.href = 'weixin://'; }, 700);
+        });
+      }
+      return btn;
+    });
+    // bride & groom, with the same script ampersand as the names at the top
+    const amp = h('span', { class: 'contacts__amp', 'aria-hidden': 'true', text: '&' });
+    $('#contacts').replaceChildren(...(buttons.length === 2 ? [buttons[0], amp, buttons[1]] : buttons));
+    const note = $('#contact-note');
+    if (note) note.textContent = t(wechat ? 'contact.note_wechat' : 'contact.note_whatsapp');
   }
+
 
 
   /* ------------------------------------------------------------------ */

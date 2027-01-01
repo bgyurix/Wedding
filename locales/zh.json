@@ -175,12 +175,15 @@
   "contact": {
     "eyebrow": "联系我们",
     "title": "有问题吗？",
-    "text": "欢迎随时通过 WhatsApp 联系我们。",
+    "text": "发个消息，我们马上回复。",
     "bride": "新娘",
     "groom": "新郎",
     "whatsapp": "WhatsApp",
     "ask_bride": "问问新娘",
     "ask_groom": "问问新郎",
+    "note_whatsapp": "我们在 WhatsApp 上回复",
+    "note_wechat": "点击即可复制微信号",
+    "wechat_copied": "微信号已复制：{id}，请在微信中搜索添加。",
     "message": "{name}你好！关于婚礼我想问一下："
   },
   "footer": {

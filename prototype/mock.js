@@ -22,8 +22,8 @@ window.WEDDING_CONFIG = {
     holder: 'Barbara & Ádám',
   },
   contacts: [
-    { key: 'bride', nameKey: 'couple.a', phone: '+36300000000' }, // placeholder numbers
-    { key: 'groom', nameKey: 'couple.b', phone: '+36300000001' },
+    { key: 'bride', nameKey: 'couple.a', phone: '+36300000000', wechat: 'barbi-placeholder' }, // placeholder numbers and WeChat IDs
+    { key: 'groom', nameKey: 'couple.b', phone: '+36300000001', wechat: 'adam-placeholder' },
   ],
 };
 

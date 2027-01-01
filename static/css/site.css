@@ -1848,32 +1848,58 @@ html[lang="zh-Hans"] .rsvp-view__title {
 
 /* ---------- Contact ---------- */
 
-/* Two WhatsApp buttons: "Ask the bride" / "Ask the groom" */
+/* The bride & the groom: two buttons joined by the script ampersand of the
+   names at the top of the page */
 .contacts {
-  display: grid;
-  gap: 14px;
-  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
   margin: 0 auto;
 }
 
 @media (min-width: 640px) {
   .contacts {
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+  }
+}
+
+.contacts__amp {
+  flex: none;
+  align-self: center;
+  margin: 2px 0 -6px;
+  font-family: var(--font-amp);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+@media (min-width: 640px) {
+  .contacts__amp {
+    margin: 0 18px;
+    font-size: 64px;
   }
 }
 
 .ask {
+  flex: 1 1 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 16px 26px 16px 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 250, 243, 0.7);
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  padding: 26px 16px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 250, 243, 0.66);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   color: var(--ink);
+  text-align: center;
   text-decoration: none;
   transition:
     transform 0.6s var(--ease-out),
@@ -1881,54 +1907,57 @@ html[lang="zh-Hans"] .rsvp-view__title {
     border-color 0.4s ease;
 }
 
-.ask__icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
+.ask__name {
+  font-family: var(--font-names);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* the call to action, like a small pill button under the name */
+.ask__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 12px;
+  border-radius: var(--radius-pill);
   background: var(--ink);
   color: var(--white);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
   transition: background-color 0.4s ease;
 }
 
+.ask__icon {
+  display: grid;
+  flex: none;
+}
+
 .ask__icon svg {
-  width: 22px;
-  height: 22px;
+  width: 17px;
+  height: 17px;
 }
 
-.ask__text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-  text-align: left;
-}
-
-.ask__label {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.15;
-}
-
-.ask__name {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.contacts__note {
+  margin: 22px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-align: center;
   color: var(--ink-3);
 }
 
 @media (hover: hover) {
   .ask:hover {
     transform: translateY(-3px);
-    border-color: rgba(178, 67, 61, 0.45);
+    border-color: rgba(178, 67, 61, 0.35);
     box-shadow: var(--shadow);
   }
 
-  .ask:hover .ask__icon {
+  .ask:hover .ask__label {
     background: var(--accent);
   }
 }

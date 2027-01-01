@@ -187,12 +187,15 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Any questions?",
-    "text": "Message us on WhatsApp any time.",
+    "text": "One message, and we'll get right back to you.",
     "bride": "Bride",
     "groom": "Groom",
     "whatsapp": "WhatsApp",
     "ask_bride": "Ask the bride",
     "ask_groom": "Ask the groom",
+    "note_whatsapp": "We reply on WhatsApp",
+    "note_wechat": "Tap to copy our WeChat ID",
+    "wechat_copied": "WeChat ID copied: {id}. Paste it into WeChat search.",
     "message": "Hi {name}! I have a question about the wedding: "
   },
   "footer": {
