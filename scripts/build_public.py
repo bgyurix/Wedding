@@ -39,6 +39,15 @@ def cut(text, start, end):
     return text[:i] + text[j:]
 
 
+def static_refs(html):
+    """Every static/... path the page names in src, srcset or href."""
+    paths = set()
+    for attr, value in re.findall(r'\b(src|srcset|href)="([^"]*)"', html):
+        parts = [u.strip().split()[0] for u in value.split(',') if u.strip()] if attr == 'srcset' else [value]
+        paths.update(u.split('?')[0].split('#')[0] for u in parts if u.startswith('static/'))
+    return sorted(paths)
+
+
 def main():
     contacts = []
     if PRIVATE.exists():
@@ -62,7 +71,7 @@ def main():
     html, n = re.subn(
         r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)">',
         lambda m: f'<link rel="stylesheet" href="{m.group(1)}" media="print" onload="this.media=&quot;all&quot;">', html)
-    assert n == 1, 'font link not found'
+    assert n >= 1, 'font link not found'
     if 'name="robots"' not in html:
         html = html.replace(
             '<meta name="viewport"',
@@ -86,9 +95,17 @@ def main():
         shutil.copy2(ROOT / 'static' / 'css' / f, OUT / 'static' / 'css' / f)
     for f in JS:
         shutil.copy2(ROOT / 'static' / 'js' / f, OUT / 'static' / 'js' / f)
-    shutil.copy2(ROOT / 'static' / 'img' / 'favicon.svg', OUT / 'static' / 'img' / 'favicon.svg')
     shutil.copytree(ROOT / 'static' / 'img' / 'wc', OUT / 'static' / 'img' / 'wc')
+    # any other picture the page names directly in static/img (favicon, church ...)
+    for path in static_refs(html):
+        src = ROOT / path
+        if path.startswith('static/img/') and src.is_file() and not (OUT / path).exists():
+            (OUT / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, OUT / path)
     shutil.copytree(ROOT / 'locales', OUT / 'locales')
+
+    missing = [p for p in static_refs(html) if not (OUT / p).is_file()]
+    assert not missing, f'index.html uses files that are not in dist/: {missing}'
 
     # --- for search engines and for Cloudflare ----------------------------------
     (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
