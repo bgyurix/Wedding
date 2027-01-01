@@ -175,11 +175,13 @@
   "contact": {
     "eyebrow": "联系我们",
     "title": "有问题吗？",
-    "text": "欢迎随时发消息或打电话给我们。",
+    "text": "欢迎随时通过 WhatsApp 联系我们。",
     "bride": "新娘",
     "groom": "新郎",
     "whatsapp": "WhatsApp",
-    "call": "打电话"
+    "ask_bride": "问问新娘",
+    "ask_groom": "问问新郎",
+    "message": "{name}你好！关于婚礼我想问一下："
   },
   "footer": {
     "with_love": "期待您的光临",

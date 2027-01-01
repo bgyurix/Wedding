@@ -187,11 +187,13 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Any questions?",
-    "text": "Message or call us any time.",
+    "text": "Message us on WhatsApp any time.",
     "bride": "Bride",
     "groom": "Groom",
     "whatsapp": "WhatsApp",
-    "call": "Call"
+    "ask_bride": "Ask the bride",
+    "ask_groom": "Ask the groom",
+    "message": "Hi {name}! I have a question about the wedding: "
   },
   "footer": {
     "with_love": "We can't wait to see you",

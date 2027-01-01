@@ -17,9 +17,9 @@ Usage (from the repository root):
         static/img/wc/tree-tall.webp static/img/wc/tree-tall-vivid.webp
 Optional 4th argument: strength (default 1.0; 0 = unchanged, 1.5 = stronger).
 Optional 5th argument: female strength (default FEMALE, see below); the female
-(the left, smaller bird) gets her own, stronger boost, because she is the
-palest: richer greens, a deeper red belly and more solid washes. 0 gives her
-the same mild boost as the male.
+(the left, smaller bird) gets her own softer, lighter, warmer colouring so she
+reads apart from the male (see the F_* settings). 0 gives her the same mild
+boost as the male.
 
 The pages use the *-vivid.webp files; to undo, point the <picture> in
 prototype/opening.html and prototype/savethedate.html back to tree-wide.webp
@@ -34,12 +34,19 @@ SAT = 0.20        # +20% saturation on the birds
 DEEPEN = 0.07     # mid-tones up to 7% darker (strongest at mid grey)
 ALPHA_POW = 1.7   # thin washes: a -> 1 - (1 - a) ** ALPHA_POW
 
-# extra for the female, on top of the above, scaled by the female strength
-FEMALE = 1.4
-F_SAT = 0.22      # more saturation (greens, red belly)
-F_DEEPEN = 0.07   # deeper mid-tones
-F_ALPHA_POW = 0.6 # more solid washes
-F_RED = 0.05      # the red belly a little deeper still
+# the female, on top of the shared boost above, scaled by the female strength:
+# a softer, lighter and warmer bird than the male, so the two read apart but
+# belong together. Her greens lean a little to bronze-olive (real female
+# quetzals are bronzier), her belly is a soft coral-rose instead of deep red,
+# and she is a touch lighter; her washes are still more solid than the
+# original painting's, so she doesn't look faded.
+FEMALE = 1.0
+F_SAT = -0.10     # a little less saturated than the shared boost gives
+F_DEEPEN = -0.09  # negative: mid-tones a little lighter
+F_ALPHA_POW = 0.25 # washes a little more solid
+F_GREEN_HUE = -9  # greens turned this many degrees towards bronze-olive
+F_RED_SAT = 0.24  # the red belly this much less saturated (coral-rose)
+F_RED_LIFT = 0.10 # ...and this much lighter
 # the female in birds.webp coordinates (left bird with her tail); the male's
 # long tail sweeps to the left further down, so this is a polygon, not x < 225
 FEMALE_POLY = [(0, 40), (208, 40), (220, 200), (208, 265), (125, 300),
@@ -117,10 +124,16 @@ def main():
     hsv = cv2.cvtColor(tree[..., :3], cv2.COLOR_BGR2HSV_FULL).astype(np.float32)
     hue = hsv[..., 0] * 360 / 256
     red = np.clip(1 - np.minimum(hue, 360 - hue) / 25, 0, 1)   # 1 at red, 0 past 25 deg
-    hsv[..., 1] = np.clip(hsv[..., 1] * (1 + SAT * w + F_SAT * wf), 0, 255)
+    green = np.clip(1 - np.abs(hue - 130) / 55, 0, 1)          # 1 at green, 0 past 75/185 deg
+    wf1 = np.clip(wf, 0, 1.5)
+    hue = (hue + F_GREEN_HUE * wf1 * green) % 360
+    hsv[..., 0] = np.round(hue * 256 / 360) % 256
+    sat = hsv[..., 1] * (1 + SAT * w + F_SAT * wf)
+    sat *= 1 - F_RED_SAT * wf1 * red
+    hsv[..., 1] = np.clip(sat, 0, 255)
     v = hsv[..., 2] / 255
     v *= 1 - (DEEPEN * w + F_DEEPEN * wf) * 4 * v * (1 - v)   # deepen mid-tones, keep highlights
-    v *= 1 - F_RED * wf * red                       # deeper red belly
+    v += (1 - v) * F_RED_LIFT * wf1 * red                      # lighter, softer belly
     hsv[..., 2] = np.clip(v * 255, 0, 255)
     rgb = cv2.cvtColor(np.round(hsv).astype(np.uint8), cv2.COLOR_HSV2BGR_FULL)
 

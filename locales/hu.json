@@ -175,11 +175,13 @@
   "contact": {
     "eyebrow": "Kapcsolat",
     "title": "Kérdésetek van?",
-    "text": "Írjatok vagy hívjatok bátran.",
+    "text": "Írjatok nekünk bátran WhatsAppon.",
     "bride": "Menyasszony",
     "groom": "Vőlegény",
     "whatsapp": "WhatsApp",
-    "call": "Hívás"
+    "ask_bride": "Kérdezd a menyasszonyt",
+    "ask_groom": "Kérdezd a vőlegényt",
+    "message": "Szia {name}! Kérdésem lenne az esküvővel kapcsolatban: "
   },
   "footer": {
     "with_love": "Szeretettel várunk benneteket",
