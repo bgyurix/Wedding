@@ -16,6 +16,10 @@ Usage (from the repository root):
     python3 -I design/vivid_birds.py static/img/wc/birds.webp \
         static/img/wc/tree-tall.webp static/img/wc/tree-tall-vivid.webp
 Optional 4th argument: strength (default 1.0; 0 = unchanged, 1.5 = stronger).
+Optional 5th argument: female strength (default FEMALE, see below); the female
+(the left, smaller bird) gets her own, stronger boost, because she is the
+palest: richer greens, a deeper red belly and more solid washes. 0 gives her
+the same mild boost as the male.
 
 The pages use the *-vivid.webp files; to undo, point the <picture> in
 prototype/opening.html and prototype/savethedate.html back to tree-wide.webp
@@ -29,6 +33,17 @@ import numpy as np
 SAT = 0.20        # +20% saturation on the birds
 DEEPEN = 0.07     # mid-tones up to 7% darker (strongest at mid grey)
 ALPHA_POW = 1.7   # thin washes: a -> 1 - (1 - a) ** ALPHA_POW
+
+# extra for the female, on top of the above, scaled by the female strength
+FEMALE = 1.4
+F_SAT = 0.22      # more saturation (greens, red belly)
+F_DEEPEN = 0.07   # deeper mid-tones
+F_ALPHA_POW = 0.6 # more solid washes
+F_RED = 0.05      # the red belly a little deeper still
+# the female in birds.webp coordinates (left bird with her tail); the male's
+# long tail sweeps to the left further down, so this is a polygon, not x < 225
+FEMALE_POLY = [(0, 40), (208, 40), (220, 200), (208, 265), (125, 300),
+               (110, 440), (100, 545), (35, 545), (0, 420)]
 
 
 def flat(im):
@@ -48,7 +63,8 @@ def tan_mask(bgr, alpha):
 
 
 def bird_mask(src, tree):
-    """Where the cut-out's birds land on the painting, 0..1."""
+    """Where the cut-out's birds land on the painting (0..1), and the female
+    part of it (0..1, soft edge)."""
     sift = cv2.SIFT_create()
     k1, d1 = sift.detectAndCompute(cv2.cvtColor(flat(src), cv2.COLOR_BGR2GRAY),
                                    (src[..., 3] > 128).astype(np.uint8))
@@ -79,29 +95,41 @@ def bird_mask(src, tree):
                        borderMode=cv2.BORDER_CONSTANT, borderValue=0)
     # never touch the painting's own tan/brown bark or twigs under the birds
     m *= 1 - tan_mask(tree[..., :3], tree[..., 3]) * (m < 0.98)
-    return np.clip(m, 0, 1)
+    fem = np.zeros(a.shape, np.float32)
+    cv2.fillPoly(fem, [np.array(FEMALE_POLY, np.int32)], 1)
+    fem = cv2.GaussianBlur(fem, (0, 0), 5)          # soft transition
+    f = cv2.warpAffine(fem, M, (W, H), flags=cv2.INTER_LINEAR,
+                       borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    return np.clip(m, 0, 1), np.clip(f, 0, 1)
 
 
 def main():
     src_p, tree_p, out_p = sys.argv[1:4]
     k = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
+    kf = float(sys.argv[5]) if len(sys.argv) > 5 else FEMALE
     src = cv2.imread(src_p, cv2.IMREAD_UNCHANGED)
     tree = cv2.imread(tree_p, cv2.IMREAD_UNCHANGED)
     print(tree_p)
-    w = bird_mask(src, tree) * k
+    m, fem = bird_mask(src, tree)
+    w = m * k
+    wf = m * fem * kf                               # female extra, 0 on the male
 
     hsv = cv2.cvtColor(tree[..., :3], cv2.COLOR_BGR2HSV_FULL).astype(np.float32)
-    hsv[..., 1] = np.clip(hsv[..., 1] * (1 + SAT * w), 0, 255)
+    hue = hsv[..., 0] * 360 / 256
+    red = np.clip(1 - np.minimum(hue, 360 - hue) / 25, 0, 1)   # 1 at red, 0 past 25 deg
+    hsv[..., 1] = np.clip(hsv[..., 1] * (1 + SAT * w + F_SAT * wf), 0, 255)
     v = hsv[..., 2] / 255
-    v *= 1 - DEEPEN * w * 4 * v * (1 - v)          # deepen mid-tones, keep highlights
+    v *= 1 - (DEEPEN * w + F_DEEPEN * wf) * 4 * v * (1 - v)   # deepen mid-tones, keep highlights
+    v *= 1 - F_RED * wf * red                       # deeper red belly
     hsv[..., 2] = np.clip(v * 255, 0, 255)
     rgb = cv2.cvtColor(np.round(hsv).astype(np.uint8), cv2.COLOR_HSV2BGR_FULL)
 
     a = tree[..., 3].astype(np.float32) / 255
-    a2 = 1 - (1 - a) ** (1 + (ALPHA_POW - 1) * np.clip(w, 0, 1.5))
+    a2 = 1 - (1 - a) ** (1 + (ALPHA_POW - 1) * np.clip(w, 0, 1.5)
+                         + F_ALPHA_POW * np.clip(wf, 0, 2))
     a2 = np.where(a > 0.02, a2, a)                  # empty paper stays empty
 
-    sel = w > 1e-3
+    sel = (w + wf) > 1e-3
     out = tree.copy()
     out[..., :3][sel] = rgb[sel]
     out[..., 3][sel] = np.clip(np.round(a2 * 255), 0, 255).astype(np.uint8)[sel]
