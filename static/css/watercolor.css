@@ -40,6 +40,18 @@
   opacity: 0;
   will-change: transform, opacity;
 }
+/* body and wings (design/split_dragonfly.py) stack exactly; the wings turn
+   about their roots at the back of the thorax */
+.wc__visitor-part {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.wc__visitor-wing-fore { transform-origin: 24.4% 52.8%; }
+.wc__visitor-wing-hind { transform-origin: 25% 53.8%; }
 
 /* Phones: the sprays tuck further off the edge and sit lighter behind text. */
 @media (max-width: 699px) {
