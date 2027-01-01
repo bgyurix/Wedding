@@ -4,7 +4,7 @@
    date) gets an overlay. When the painting comes into view a few doves slip
    out of the three belfry windows one after another, flap their wings and
    fly off in a soft curve into the sky, growing a little as they come nearer
-   and fading out. It repeats now and then while the painting is on screen.
+   and fading out. It repeats every 8 seconds while the painting is on screen.
    Nothing moves with prefers-reduced-motion.
 
    Window positions are fractions of the painting (static/img/church-*.webp). */
@@ -16,12 +16,13 @@
   // the three arched belfry windows: x, y as fractions of the painting
   const WINDOWS = [[0.699, 0.38], [0.729, 0.38], [0.760, 0.38]];
 
-  // a dove in side view, flying right; the two wings are separate paths
+  // a dove in side view, flying right: slim body, small head, fanned tail,
+  // long pointed wings (two separate paths, so they can beat)
   const DOVE = `
-    <svg viewBox="-30 -24 60 40" aria-hidden="true">
-      <path class="dove__wing dove__wing--far" d="M-2 -2 C -6 -14, -1 -22, 8 -23 C 5 -16, 6 -8, 4 -1 Z"/>
-      <path class="dove__body" d="M-24 2 L -15 -1 C -8 -4, 6 -4, 13 -3 C 16 -6, 21 -6, 23 -3 L 27 -2 L 23 0 C 21 3, 15 4, 11 4 C 4 6, -8 6, -15 3 Z"/>
-      <path class="dove__wing dove__wing--near" d="M-4 -1 C -12 -12, -8 -22, 3 -24 C 1 -15, 4 -7, 3 0 Z"/>
+    <svg viewBox="-32 -26 64 40" aria-hidden="true">
+      <path class="dove__wing dove__wing--far" d="M-1 -1 C -3 -10, 3 -19, 14 -24 C 9 -17, 7 -9, 5 -1 Z"/>
+      <path class="dove__body" d="M-27 2.2 L -20 -0.6 L -25 -2.6 L -15 -1.2 C -8 -2.6, 4 -2.8, 12 -2.2 C 14 -5, 18.6 -5.4, 21 -3.2 L 25 -2.4 L 21 -1.1 C 19.4 1, 15 2, 10 2.1 C 3 3.2, -8 3, -15 1.4 Z"/>
+      <path class="dove__wing dove__wing--near" d="M-3 0 C -8 -11, -3 -21, 9 -26 C 4 -18, 4 -9, 3 0 Z"/>
     </svg>`;
 
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -46,7 +47,7 @@
     const x0 = wx * W, y0 = wy * H;
     const right = Math.random() < 0.72;          // most fly off over the Danube side
     const dir = right ? 1 : -1;
-    const size = W * rand(0.075, 0.095);         // final wingspan, relative to the painting
+    const size = W * rand(0.05, 0.062);          // final wingspan, relative to the painting
     const dx = dir * W * rand(0.28, 0.5), dy = -H * rand(0.28, 0.42);
     const pts = curve(
       [x0, y0],
@@ -59,7 +60,7 @@
     dove.innerHTML = DOVE;
     dove.style.width = size + 'px';
     dove.style.height = size * (40 / 60) + 'px';
-    dove.style.setProperty('--flap', rand(0.2, 0.3).toFixed(2) + 's');
+    dove.style.setProperty('--flap', rand(0.3, 0.38).toFixed(2) + 's');
     dove.style.setProperty('--flap-delay', (-Math.random()).toFixed(2) + 's');
     layer.appendChild(dove);
 
@@ -75,7 +76,7 @@
       };
     });
     const anim = dove.animate(frames, {
-      duration: rand(4200, 5600),
+      duration: rand(5600, 7000),
       delay,
       easing: 'cubic-bezier(.35,.1,.45,1)',
       fill: 'both',
@@ -84,11 +85,11 @@
   }
 
   function flock(layer) {
-    const count = 2 + Math.floor(Math.random() * 3);   // 2-4 doves
+    const count = 2 + Math.floor(Math.random() * 2);   // 2-3 doves
     let t = 0;
     for (let i = 0; i < count; i++) {
       launch(layer, t);
-      t += rand(350, 900);
+      t += rand(500, 1100);
     }
   }
 
@@ -104,7 +105,7 @@
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (visible && !document.hidden) flock(layer);
-        if (visible) next(rand(9000, 15000));
+        if (visible) next(8000);                 // a new little flight every 8 s
       }, ms);
     };
     new IntersectionObserver((entries) => {

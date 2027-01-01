@@ -2481,14 +2481,14 @@ body {
   height: 100%;
   overflow: visible;
   /* white birds need a whisper of shade to read against the pale sky */
-  filter: drop-shadow(0 0.5px 0.6px rgba(90, 70, 55, 0.35));
+  filter: drop-shadow(0 0.4px 0.5px rgba(90, 70, 55, 0.28));
 }
 
 .dove__body,
 .dove__wing {
   fill: #fffdf8;
-  stroke: rgba(120, 104, 92, 0.55);
-  stroke-width: 0.9;
+  stroke: rgba(126, 110, 98, 0.5);
+  stroke-width: 0.75;
   stroke-linejoin: round;
 }
 
@@ -2499,16 +2499,17 @@ body {
 .dove__wing {
   transform-box: fill-box;
   transform-origin: 30% 95%;
-  animation: dove-flap var(--flap, 0.25s) var(--flap-delay, 0s) ease-in-out infinite alternate;
+  animation: dove-flap var(--flap, 0.34s) var(--flap-delay, 0s) cubic-bezier(.45, 0, .55, 1) infinite alternate;
 }
 
 .dove__wing--far {
   animation-delay: calc(var(--flap-delay, 0s) - 0.03s);
 }
 
+/* mostly raised in a soft V, a short downstroke */
 @keyframes dove-flap {
-  from { transform: scaleY(1); }
-  to { transform: scaleY(-0.55); }
+  0%, 30% { transform: scaleY(1); }
+  100% { transform: scaleY(-0.18); }
 }
 
 @media (prefers-reduced-motion: reduce) {
