@@ -17,16 +17,16 @@
   // Sizes in px of the cut images; blooms are [x, y, w, h] as fractions of the spray.
   // dir = CSS gradient angle the branch grows towards (90 = to the right).
   const SPRAYS = {
-    'quince':      { w: 610, h: 595, dir: 60,  blooms: [[0.0033, 0.3008, 0.3672, 0.2975], [0.3426, 0.7378, 0.3066, 0.2622]] },
-    'quince-top':  { w: 509, h: 545, dir: 250, blooms: [[0.7446, 0.3651, 0.2554, 0.2606]] },
+    'quince':      { w: 610, h: 650, dir: 60,  blooms: [[0.0033, 0.2754, 0.3672, 0.2723], [0.3426, 0.6754, 0.3066, 0.2723]] },
+    'quince-top':  { w: 509, h: 562, dir: 250, blooms: [[0.7446, 0.3541, 0.2554, 0.2527]] },
     'sweetpea':    { w: 840, h: 430, dir: 75,  blooms: [[0.3048, 0.393, 0.2024, 0.3767], [0.5619, 0.1209, 0.2369, 0.3814]] },
-    'honeysuckle': { w: 694, h: 365, dir: 270, blooms: [[0.2939, 0.011, 0.5504, 0.7041]] },
-    'passion':     { w: 740, h: 615, dir: 115, blooms: [[0.0662, 0.2016, 0.3635, 0.4293]],
+    'honeysuckle': { w: 694, h: 380, dir: 270, blooms: [[0.2939, 0.0105, 0.5504, 0.6763]] },
+    'passion':     { w: 740, h: 640, dir: 115, blooms: [[0.0662, 0.2125, 0.3635, 0.4125]],
                      // the dragonfly from design/paintings/7 (cut with design/cut_dragonfly.py)
                      // lands on the top stamens once the flower has opened
-                     visitor: { src: 'dragonfly', box: [0.269, -0.031, 0.28, 0.397], bloom: 0 } },
+                     visitor: { src: 'dragonfly', box: [0.269, -0.011, 0.28, 0.3815], bloom: 0 } },
     'iris':        { w: 470, h: 312, dir: 40,  blooms: [[0.0043, 0.0513, 0.6723, 0.9167]] },
-    'pompom':      { w: 334, h: 240, dir: 300, blooms: [[0.1168, 0.0792, 0.6347, 0.7167]] },
+    'pompom':      { w: 384, h: 355, dir: 300, blooms: [[0.2318, 0.1944, 0.5521, 0.4845]] },
     'tulip':       { w: 490, h: 449, dir: 30,  blooms: [[0.2837, 0, 0.698, 0.6281]] },
     'sweetpea2':   { w: 430, h: 340, dir: 70,  blooms: [[0.3302, 0.3265, 0.3628, 0.5059]] },
     'quince-low':  { w: 570, h: 560, dir: 35,  blooms: [[0.1123, 0.4089, 0.3281, 0.3607], [0.5333, 0.6321, 0.3105, 0.2625]] },
@@ -46,7 +46,7 @@
     { sel: '#schedule', spray: 'honeysuckle', side: 'right', flip: false, width: [38, 46], max: 640, top: '3%', phoneTop: '-3%' },
     { sel: '#location', spray: 'passion',     side: 'right', flip: true,  width: [34, 50], max: 580, top: '22%', phoneTop: '0%' },
     { sel: '#details',  spray: 'iris',        side: 'right', flip: true,  width: [30, 34], max: 500, top: '6%', phoneTop: '-2%' },
-    { sel: '#faq',      spray: 'pompom',      side: 'left',  flip: true,  width: [24, 32], max: 380, top: '8%', phoneTop: '-2%' },
+    { sel: '#faq',      spray: 'pompom',      side: 'left',  flip: true,  width: [25, 34], max: 400, top: '8%', phoneTop: '-2%' },
     { sel: '#rsvp',     spray: 'tulip',       side: 'right', flip: true,  width: [32, 38], max: 480, top: '30%', phoneTop: '4%' },
     { sel: '#contact',  spray: 'sweetpea2',   side: 'left',  flip: false, width: [30, 34], max: 500, top: '6%', phoneTop: '-6%' },
     { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, top: '-8%', band: false },
