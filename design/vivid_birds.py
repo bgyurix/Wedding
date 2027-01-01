@@ -36,6 +36,8 @@ import numpy as np
 SAT = 0.20        # +20% saturation on the birds
 DEEPEN = 0.07     # mid-tones up to 7% darker (strongest at mid grey)
 ALPHA_POW = 1.7   # thin washes: a -> 1 - (1 - a) ** ALPHA_POW
+MALE = 0.5        # the male (long tail) gets only this share of the boost above:
+                  # his colours stay close to the original painting
 
 # the female, on top of the shared boost above, scaled by the female strength:
 # a softer, lighter and warmer bird than the male, so the two read apart but
@@ -121,7 +123,7 @@ def main():
     tree = cv2.imread(tree_p, cv2.IMREAD_UNCHANGED)
     print(tree_p)
     m, fem = bird_mask(src, tree)
-    w = m * k
+    w = m * k * (fem + (1 - fem) * MALE)            # the male only gently
     wf = m * fem * kf                               # female extra, 0 on the male
 
     hsv = cv2.cvtColor(tree[..., :3], cv2.COLOR_BGR2HSV_FULL).astype(np.float32)
