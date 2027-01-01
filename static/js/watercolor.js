@@ -40,7 +40,8 @@
   // end). On phones the sprays of ordinary sections sit in a band at the top of
   // the section and the text starts below the flower, so it never runs over the
   // painting (band: false turns that off). unless: a selector; the flower is
-  // left out on pages that have it (so a flower isn't shown twice).
+  // left out on pages that have it (so a flower isn't shown twice); only: the
+  // flower is used only on pages that have it.
   // The hero and the footer keep their own layout.
   const PLAN = [
     { sel: '.hero',     spray: 'quince',      side: 'left',  flip: false, width: [32, 36], max: 560, top: '46%', phoneTop: '80%' },
@@ -56,7 +57,10 @@
     // its own (the save the date); on phones it sits low on the right, under
     // the buttons, so it keeps out of the sweet pea's band
     { sel: '#contact',  spray: 'tulip',       side: 'right', flip: true,  width: [24, 30], max: 380, top: '34%', phoneTop: '85%', band: false, unless: '#rsvp' },
-    { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, bottom: '0px', band: false },
+    // the footer quince: on the save the date it grows from the left, so it
+    // doesn't sit on the same side as the contact section's tulip just above
+    { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, bottom: '0px', band: false, only: '#rsvp' },
+    { sel: '.footer',   spray: 'quince-low',  side: 'left',  flip: false, width: [30, 50], max: 480, bottom: '0px', band: false, unless: '#rsvp' },
   ];
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -72,6 +76,7 @@
     const s = SPRAYS[plan.spray];
     if (!host || !s) return;
     if (plan.unless && document.querySelector(plan.unless)) return;   // that page has it elsewhere
+    if (plan.only && !document.querySelector(plan.only)) return;
     host.classList.add('has-wc');
 
     const el = document.createElement('div');
