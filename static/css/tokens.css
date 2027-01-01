@@ -31,6 +31,15 @@
   --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
   --font-body: "Jost", "Noto Sans SC", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* The couple's names and the "&" between them.
+     Names: Cormorant Light, the display cut of Cormorant Garamond (finer
+     hairlines, sharper at large sizes). "&": Pinyon Script, an engraved
+     copperplate ampersand (loaded with text=%26, only that glyph).
+     To revert: set --font-names to "Cormorant Garamond", Georgia, serif and
+     --font-amp to "Cormorant Garamond", Georgia, serif, and in the HTML drop
+     "family=Cormorant:wght@300;400&" and the Pinyon Script <link>. */
+  --font-names: "Cormorant", "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-amp: "Pinyon Script", "Cormorant Garamond", Georgia, serif;
 
   /* Shape */
   --radius-sm: 6px;
@@ -53,4 +62,5 @@
 html[lang="zh-Hans"] {
   --font-display: "Noto Serif SC", "Songti SC", "Cormorant Garamond", serif;
   --font-body: "Noto Sans SC", "PingFang SC", "Jost", system-ui, sans-serif;
+  --font-names: "Noto Serif SC", "Songti SC", "Cormorant", "Cormorant Garamond", serif;
 }

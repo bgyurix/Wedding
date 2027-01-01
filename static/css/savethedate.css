@@ -126,11 +126,11 @@
   align-items: center;
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-names); /* was var(--font-display), letter-spacing -0.02em */
   font-size: clamp(56px, 14vw, 118px);
   font-weight: 300;
   line-height: 0.92;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
 }
 
 html[lang="zh-Hans"] .std-open__names {
@@ -140,14 +140,19 @@ html[lang="zh-Hans"] .std-open__names {
 }
 
 .std-open__amp {
-  margin: 0.04em 0;
+  margin: 0.02em 0 0;
   background: linear-gradient(135deg, #b8912c, #e2bc4f 45%, #a87a22 70%, #d4af37);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.48em;
-  font-style: italic;
+  /* was: "Cormorant Garamond" italic, 0.48em, margin 0.04em 0 */
+  font-family: var(--font-amp);
+  font-size: 0.6em;
+  font-style: italic; /* Pinyon has no italic; synthesis off keeps it upright, the fallback uses real italics */
+  font-synthesis: none;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
 }
 
 /* two fine lines and a sage leaf between the names and the date */
