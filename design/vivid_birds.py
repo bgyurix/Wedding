@@ -36,7 +36,7 @@ import numpy as np
 SAT = 0.20        # +20% saturation on the birds
 DEEPEN = 0.07     # mid-tones up to 7% darker (strongest at mid grey)
 ALPHA_POW = 1.7   # thin washes: a -> 1 - (1 - a) ** ALPHA_POW
-MALE = 0.5        # the male (long tail) gets only this share of the boost above:
+MALE = 0.3        # the male (long tail) gets only this share of the boost above:
                   # his colours stay close to the original painting
 
 # the female, on top of the shared boost above, scaled by the female strength:
