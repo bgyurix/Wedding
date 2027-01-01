@@ -201,7 +201,7 @@
 
   // A resting dragonfly keeps its wings still and spread, and now and then
   // gives them a quick little quiver: 2-4 tiny beats in about half a second,
-  // the hindwings a moment behind the forewings. Then still again for 4-10 s.
+  // the hindwings a moment behind the forewings. Then still again for 2-4.5 s.
   function flick(v) {
     if (!v.fore.animate) return;
     const beats = 2 + Math.floor(Math.random() * 3);
@@ -227,7 +227,7 @@
       const r = it.el.getBoundingClientRect();
       if (!document.hidden && r.bottom > 0 && r.top < H) flick(v);
       restAndFlick(it);
-    }, 4000 + Math.random() * 6000);
+    }, 1800 + Math.random() * 2700);
   }
 
   function measure() {
