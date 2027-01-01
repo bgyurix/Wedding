@@ -332,7 +332,7 @@
     if (has('#location-notes')) $('#location-notes').replaceChildren(...t('location.notes').map((text) => h('li', { text })));
     // search by name and address, so the maps open the resort's own listing
     $('#map-google').href = `https://www.google.com/maps/search/?api=1&query=${query}`;
-    $('#map-apple').href = `https://maps.apple.com/?q=${encodeURIComponent(name)}&address=${encodeURIComponent(address)}&ll=${lat},${lng}`;
+    if (has('#map-apple')) $('#map-apple').href = `https://maps.apple.com/?q=${encodeURIComponent(name)}&address=${encodeURIComponent(address)}&ll=${lat},${lng}`;
   }
 
   function renderPalette() {
