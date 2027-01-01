@@ -17,17 +17,8 @@
   // Sizes in px of the cut images; blooms are [x, y, w, h] as fractions of the spray.
   // dir = CSS gradient angle the branch grows towards (90 = to the right).
   const SPRAYS = {
-    'quince':      { w: 610, h: 650, dir: 60,  blooms: [[0.0033, 0.2754, 0.3672, 0.2723], [0.3426, 0.6754, 0.3066, 0.2723]],
-                     // the sunbirds of design/paintings/4 (lifted off with design/cut_sunbirds.py)
-                     // fly in once their branch has grown and land on it. from: the side
-                     // they come from (-1 left, 1 right), the way they face; lift: the
-                     // turn that raises the wing and the tail; pivots as fractions of the box
-                     visitor: { kind: 'bird', src: 'sunbird-left', box: [0.241, 0.4431, 0.3393, 0.4169],
-                                from: -1, lift: 1, feet: [0.531, 0.657], shoulder: [0.662, 0.229], tail: [0.329, 0.605],
-                                bloom: 1 } },   // the tip of its perch is painted with this flower
-    'quince-top':  { w: 509, h: 562, dir: 250, blooms: [[0.7446, 0.3541, 0.2554, 0.2527]],
-                     visitor: { kind: 'bird', src: 'sunbird-right', box: [0.2515, 0.2189, 0.5049, 0.7456],
-                                from: 1, lift: -1, feet: [0.444, 0.279], shoulder: [0.389, 0.136], tail: [0.669, 0.298] } },
+    'quince':      { w: 610, h: 650, dir: 60,  blooms: [[0.0033, 0.2754, 0.3672, 0.2723], [0.3426, 0.6754, 0.3066, 0.2723]] },
+    'quince-top':  { w: 509, h: 562, dir: 250, blooms: [[0.7446, 0.3541, 0.2554, 0.2527]] },
     'sweetpea':    { w: 840, h: 430, dir: 75,  blooms: [[0.3048, 0.393, 0.2024, 0.3767], [0.5619, 0.1209, 0.2369, 0.3814]] },
     'honeysuckle': { w: 694, h: 380, dir: 270, blooms: [[0.2939, 0.0105, 0.5504, 0.6763]] },
     'passion':     { w: 740, h: 640, dir: 115, blooms: [[0.0662, 0.2125, 0.3635, 0.4125]],
@@ -130,34 +121,7 @@
     });
 
     let visitor = null;
-    if (s.visitor && s.visitor.kind === 'bird') {
-      // tail, body and folded wing: layers of the same size that stack exactly
-      // (design/cut_sunbirds.py), so the wing can beat and the tail flick
-      const v = s.visitor, [x, y, w, h] = v.box;
-      const img = document.createElement('div');
-      img.className = 'wc__visitor wc__visitor--bird';
-      const pct = (p) => `${(p[0] * 100).toFixed(1)}% ${(p[1] * 100).toFixed(1)}%`;
-      const part = (name, origin) => {
-        const p = new Image();
-        p.className = 'wc__visitor-part wc__visitor-' + name;
-        p.alt = '';
-        p.decoding = 'async';
-        if (plan.sel !== '.hero') p.loading = 'lazy';
-        p.src = IMG + v.src + '-' + name + '.webp';
-        if (origin) p.style.transformOrigin = pct(origin);
-        img.appendChild(p);
-        return p;
-      };
-      const tail = part('tail', v.tail), body = part('body'), wing = part('wing', v.shoulder);
-      img.style.left = x * 100 + '%';
-      img.style.top = y * 100 + '%';
-      img.style.width = w * 100 + '%';
-      img.style.height = h * 100 + '%';
-      img.style.transformOrigin = pct(v.feet);       // it dips and turns about its feet
-      el.appendChild(img);
-      visitor = { kind: 'bird', img, tail, body, wing, from: v.from, lift: v.lift, bloom: v.bloom != null ? blooms[v.bloom] : null,
-                  ar: (w * s.w) / (h * s.h), started: false, landed: false };
-    } else if (s.visitor) {
+    if (s.visitor) {
       const v = s.visitor, [x, y, w, h] = v.box, bl = s.blooms[v.bloom];
       // body and wings are separate layers of the same size (design/split_dragonfly.py),
       // so the wings can flick about their roots once it has landed
@@ -248,11 +212,7 @@
     // A visitor (the dragonfly) flies in from above, away from the flower, as
     // the flower finishes opening, and settles on it.
     const v = it.visitor;
-    if (v && v.kind === 'bird') {
-      // a bird waits until its branch has (all but) grown and the flower by its
-      // perch has opened, then flies in
-      if (!v.started && g >= 0.86 && (!v.bloom || v.bloom.open >= 0.97)) { v.started = true; arrive(it); }
-    } else if (v) {
+    if (v) {
       const k = smooth(clamp01((v.bloom.open - 0.7) / 0.3));
       const off = 1 - k;
       v.img.style.opacity = smooth(clamp01(k * 1.8)).toFixed(3);
@@ -290,116 +250,6 @@
       if (!document.hidden && r.bottom > 0 && r.top < H) flick(v);
       restAndFlick(it);
     }, 3000 + Math.random() * 1000);
-  }
-
-  // A sunbird arrives: it glides in from its own side along a soft curve, a
-  // few wing beats first, dips below its perch and swoops up onto it, then
-  // settles (a small dip, the wing folds, the tail flicks up for balance).
-  // With reduced motion it is simply there on its perch.
-  function arrive(it) {
-    const v = it.visitor;
-    const parts = [v.tail, v.body, v.wing];
-    if (reduce || !v.img.animate) { perch(it); return; }
-    Promise.all(parts.map((p) => (p.decode ? p.decode().catch(() => {}) : null))).then(() => fly(it));
-  }
-  function perch(it) {
-    const v = it.visitor;
-    v.img.style.opacity = 1;
-    v.landed = true;
-    v.img.classList.add('is-landed');
-  }
-  function fly(it) {
-    const v = it.visitor, f = v.from, L = v.lift;
-    const dur = 1700, n = 24, kf = [];
-    // quadratic curve in % of the bird's width: from high up beyond its side,
-    // down past the perch, and up onto it (translate's y % is of the height)
-    const p0 = [f * 130, -190 * v.ar], p1 = [f * 34, 40 * v.ar], p2 = [0, 0];
-    for (let i = 0; i <= n; i++) {
-      const u = i / n;
-      const t = 1 - Math.pow(1 - u, 1.7);                // slows down as it comes in
-      const a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
-      const px = a * p0[0] + b * p1[0] + c * p2[0], py = a * p0[1] + b * p1[1] + c * p2[1];
-      // nose down while it glides down, up as it swoops onto the branch
-      const pitch = -f * (t < 0.7 ? 9 * (1 - t / 0.7) - 4 * (t / 0.7) : -4 * (1 - (t - 0.7) / 0.3));
-      const sc = 0.8 + 0.2 * smooth(t);
-      kf.push({ offset: u, opacity: clamp01(u / 0.16), transform: `translate(${px.toFixed(1)}%, ${py.toFixed(1)}%) rotate(${pitch.toFixed(2)}deg) scale(${sc.toFixed(3)})` });
-    }
-    v.img.style.opacity = 1;
-    const flight = v.img.animate(kf, { duration: dur, easing: 'linear' });
-    // wing beats, fewer and smaller as it glides in, then held half raised
-    const wk = [{ offset: 0, transform: `rotate(${L * 10}deg)` }];
-    const beats = 6;
-    for (let i = 0; i < beats; i++) {
-      const o = 0.04 + (i / beats) * 0.58, amp = 1 - i / (beats + 2);
-      wk.push({ offset: o, transform: `rotate(${(L * 34 * amp).toFixed(1)}deg) scale(1, ${(1 - 0.12 * amp).toFixed(3)})` });
-      wk.push({ offset: o + 0.29 / beats, transform: `rotate(${(-L * 6 * amp).toFixed(1)}deg)` });
-    }
-    wk.push({ offset: 0.8, transform: `rotate(${L * 16}deg)` });
-    wk.push({ offset: 1, transform: `rotate(${L * 12}deg)` });
-    v.wing.animate(wk, { duration: dur, easing: 'ease-in-out' });
-    v.tail.animate([{ transform: `rotate(${-L * 5}deg)` }, { transform: `rotate(${-L * 3}deg)` }], { duration: dur });
-    flight.onfinish = () => {
-      perch(it);
-      // the landing: a dip on the legs, the wing folds (a touch past, then
-      // back), the tail tips up and down
-      v.img.animate([
-        { transform: 'none' },
-        { transform: `translateY(${(3 * v.ar).toFixed(2)}%) rotate(${(-f * 2.5).toFixed(1)}deg)`, offset: 0.3 },
-        { transform: `translateY(${(-0.7 * v.ar).toFixed(2)}%) rotate(${(f * 0.8).toFixed(1)}deg)`, offset: 0.65 },
-        { transform: 'none' },
-      ], { duration: 620, easing: 'ease-out' });
-      v.wing.animate([
-        { transform: `rotate(${L * 12}deg)` },
-        { transform: `rotate(${-L * 2}deg)`, offset: 0.55 },
-        { transform: 'none' },
-      ], { duration: 520, easing: 'ease-out' });
-      v.tail.animate([
-        { transform: `rotate(${-L * 3}deg)` },
-        { transform: `rotate(${L * 9}deg)`, offset: 0.35 },
-        { transform: `rotate(${-L * 2}deg)`, offset: 0.7 },
-        { transform: 'none' },
-      ], { duration: 760, easing: 'ease-in-out' });
-      live(it);
-    };
-  }
-  // Once it sits, every 6-12 s a small sign of life, never two at once: a
-  // flick of the tail, a bob on its legs, or the wing lifted a little and
-  // folded again.
-  function live(it) {
-    const v = it.visitor;
-    clearTimeout(v.timer);
-    v.timer = setTimeout(() => {
-      const r = it.el.getBoundingClientRect();
-      if (!document.hidden && r.bottom > 0 && r.top < H) lifeSign(v);
-      live(it);
-    }, 6000 + Math.random() * 6000);
-  }
-  function lifeSign(v, which) {
-    const L = v.lift, f = v.from;
-    const k = which || ['tail', 'tail', 'bob', 'wing'][Math.floor(Math.random() * 4)];
-    if (k === 'tail') {
-      v.tail.animate([
-        { transform: 'none' },
-        { transform: `rotate(${L * 7}deg)`, offset: 0.25 },
-        { transform: `rotate(${-L * 1.5}deg)`, offset: 0.55 },
-        { transform: `rotate(${L * 3}deg)`, offset: 0.75 },
-        { transform: 'none' },
-      ], { duration: 700, easing: 'ease-in-out' });
-    } else if (k === 'bob') {
-      v.img.animate([
-        { transform: 'none' },
-        { transform: `translateY(${(2 * v.ar).toFixed(2)}%) rotate(${(-f * 1.5).toFixed(1)}deg)`, offset: 0.35 },
-        { transform: 'none', offset: 0.7 },
-        { transform: 'none' },
-      ], { duration: 900, easing: 'ease-in-out' });
-    } else {
-      v.wing.animate([
-        { transform: 'none' },
-        { transform: `rotate(${L * 7}deg)`, offset: 0.35 },
-        { transform: `rotate(${-L * 1}deg)`, offset: 0.7 },
-        { transform: 'none' },
-      ], { duration: 650, easing: 'ease-in-out' });
-    }
   }
 
   function measure() {
@@ -481,10 +331,7 @@
         list: () => items.map((it) => ({ spray: it.plan.spray, sel: it.plan.sel, grow: +it.grow.toFixed(3), top: Math.round(it.el.getBoundingClientRect().top + window.scrollY) })),
         growAll: () => { for (const it of items) it.target = 1; kick(); },
         setAll: (g) => { for (const it of items) { it.grow = it.target = g; paint(it, g, 0); } },
-        flick: () => { for (const it of items) if (it.visitor && it.visitor.landed && it.visitor.kind !== 'bird') flick(it.visitor); },
-        // the birds fly in again, or give a sign of life now ('tail', 'bob', 'wing')
-        fly: () => { for (const it of items) if (it.visitor && it.visitor.kind === 'bird' && it.visitor.started) { clearTimeout(it.visitor.timer); it.visitor.img.getAnimations({ subtree: true }).forEach((a) => a.cancel()); fly(it); } },
-        life: (k) => { for (const it of items) if (it.visitor && it.visitor.kind === 'bird' && it.visitor.landed) lifeSign(it.visitor, k); },
+        flick: () => { for (const it of items) if (it.visitor && it.visitor.landed) flick(it.visitor); },
       };
     }
   }
