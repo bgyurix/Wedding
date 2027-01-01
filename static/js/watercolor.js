@@ -29,15 +29,17 @@
     'pompom':      { w: 384, h: 355, dir: 300, blooms: [[0.2318, 0.1944, 0.5521, 0.4845]] },
     'tulip':       { w: 490, h: 449, dir: 30,  blooms: [[0.2837, 0, 0.698, 0.6281]] },
     'sweetpea2':   { w: 430, h: 340, dir: 70,  blooms: [[0.3302, 0.3265, 0.3628, 0.5059]] },
-    'quince-low':  { w: 570, h: 560, dir: 35,  blooms: [[0.1123, 0.4089, 0.3281, 0.3607], [0.5333, 0.6321, 0.3105, 0.2625]] },
+    'quince-low':  { w: 570, h: 600, dir: 35,  blooms: [[0.1123, 0.3817, 0.3281, 0.3367], [0.5333, 0.59, 0.3105, 0.245]] },
   };
 
   // One flower per section. side = screen edge it hangs from; flip mirrors the
   // painting so a branch painted on the left can come from the right.
   // width: [desktop, phone] in vw (desktop is capped by max px); top: CSS value
-  // (phoneTop overrides it on phones). On phones the sprays of ordinary sections
-  // sit in a band at the top of the section and the text starts below the
-  // flower, so it never runs over the painting (band: false turns that off).
+  // (phoneTop overrides it on phones); bottom instead of top stands the spray on
+  // the bottom of its section (the footer's branch grows up from the page's
+  // end). On phones the sprays of ordinary sections sit in a band at the top of
+  // the section and the text starts below the flower, so it never runs over the
+  // painting (band: false turns that off).
   // The hero and the footer keep their own layout.
   const PLAN = [
     { sel: '.hero',     spray: 'quince',      side: 'left',  flip: false, width: [32, 36], max: 560, top: '46%', phoneTop: '80%' },
@@ -49,7 +51,7 @@
     { sel: '#faq',      spray: 'pompom',      side: 'left',  flip: true,  width: [25, 34], max: 400, top: '8%', phoneTop: '-2%' },
     { sel: '#rsvp',     spray: 'tulip',       side: 'right', flip: true,  width: [32, 38], max: 480, top: '30%', phoneTop: '4%' },
     { sel: '#contact',  spray: 'sweetpea2',   side: 'left',  flip: false, width: [30, 34], max: 500, top: '6%', phoneTop: '-6%' },
-    { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, top: '-8%', band: false },
+    { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, bottom: '0px', band: false },
   ];
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -141,7 +143,8 @@
     for (const it of items) {
       const w = Math.min(it.plan.width[phone ? 1 : 0] * window.innerWidth / 100, phone ? 9999 : it.plan.max);
       it.el.style.width = Math.round(w) + 'px';
-      it.el.style.top = (phone && it.plan.phoneTop) || it.plan.top;
+      it.el.style.top = it.plan.bottom ? 'auto' : (phone && it.plan.phoneTop) || it.plan.top;
+      if (it.plan.bottom) it.el.style.bottom = it.plan.bottom;
       if (it.band) {
         it.host.style.paddingTop = '';
         if (phone) {
