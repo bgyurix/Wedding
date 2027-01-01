@@ -17,6 +17,7 @@
   canvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
+  const overlay = (window.__petalsOverlay = window.__petalsOverlay || []);
 
   const small = window.matchMedia('(max-width: 700px)').matches;
   const STEADY = small ? 9 : 16; // petals always on screen
@@ -152,6 +153,12 @@
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
+    // other little animations (the church doves, static/js/doves.js) draw on
+    // this same canvas, under the petals: no extra layer for the browser to
+    // move, so nothing stutters when they fly
+    for (const draw of overlay) draw(ctx, dpr, now);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
 
     for (let i = petals.length - 1; i >= 0; i--) {
       const p = petals[i];
