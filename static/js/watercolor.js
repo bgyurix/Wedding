@@ -103,12 +103,22 @@
     let visitor = null;
     if (s.visitor) {
       const v = s.visitor, [x, y, w, h] = v.box, bl = s.blooms[v.bloom];
-      const img = new Image();
+      // body and wings are separate layers of the same size (design/split_dragonfly.py),
+      // so the wings can flick about their roots once it has landed
+      const img = document.createElement('div');
       img.className = 'wc__visitor';
-      img.alt = '';
-      img.decoding = 'async';
-      img.loading = 'lazy';
-      img.src = IMG + v.src + '.webp';
+      const part = (name) => {
+        const p = new Image();
+        p.className = 'wc__visitor-part wc__visitor-' + name;
+        p.alt = '';
+        p.decoding = 'async';
+        p.loading = 'lazy';
+        p.src = IMG + v.src + '-' + name + '.webp';
+        img.appendChild(p);
+        return p;
+      };
+      part('body');
+      const hind = part('wing-hind'), fore = part('wing-fore');
       img.style.left = x * 100 + '%';
       img.style.top = y * 100 + '%';
       img.style.width = w * 100 + '%';
@@ -117,7 +127,7 @@
       const ox = (bl[0] + bl[2] * 0.5 - x) / w, oy = (bl[1] + bl[3] * 0.62 - y) / h;
       img.style.transformOrigin = `${(ox * 100).toFixed(1)}% ${(oy * 100).toFixed(1)}%`;
       el.appendChild(img);
-      visitor = { img, bloom: blooms[v.bloom] };
+      visitor = { img, fore, hind, bloom: blooms[v.bloom], landed: false };
     }
 
     host.appendChild(el);
@@ -185,7 +195,39 @@
       const off = 1 - k;
       v.img.style.opacity = smooth(clamp01(k * 1.8)).toFixed(3);
       v.img.style.transform = `rotate(${(v.bloom.swayNow - off * 16).toFixed(2)}deg) translate(${(off * 55).toFixed(1)}%, ${(-off * 70).toFixed(1)}%)`;
+      if (k >= 1 && !v.landed) { v.landed = true; v.img.classList.add('is-landed'); if (!reduce) restAndFlick(it); }
     }
+  }
+
+  // A resting dragonfly keeps its wings still and spread, and now and then
+  // gives them a quick little quiver: 2-4 tiny beats in about half a second,
+  // the hindwings a moment behind the forewings. Then still again for 4-10 s.
+  function flick(v) {
+    if (!v.fore.animate) return;
+    const beats = 2 + Math.floor(Math.random() * 3);
+    const amp = 0.7 + Math.random() * 0.5;
+    const wing = (el, deg, squash, lag) => {
+      const kf = [{ transform: 'none', offset: 0 }];
+      for (let i = 0; i < beats; i++) {
+        const f = amp * (1 - i / (beats + 0.5));           // each beat a little smaller
+        const o = (i + 0.5) / (beats + 0.6);
+        kf.push({ transform: `rotate(${(-deg * f).toFixed(2)}deg) scale(1, ${(1 - squash * f).toFixed(3)})`, offset: o * 0.9 });
+        kf.push({ transform: `rotate(${(deg * 0.3 * f).toFixed(2)}deg) scale(1, 1)`, offset: ((i + 1) / (beats + 0.6)) * 0.9 + 0.02 });
+      }
+      kf.push({ transform: 'none', offset: 1 });
+      el.animate(kf, { duration: 110 * beats + 120, delay: lag, easing: 'ease-in-out' });
+    };
+    wing(v.fore, 7, 0.1, 0);
+    wing(v.hind, 5, 0.08, 45);
+  }
+  function restAndFlick(it) {
+    const v = it.visitor;
+    clearTimeout(v.timer);
+    v.timer = setTimeout(() => {
+      const r = it.el.getBoundingClientRect();
+      if (!document.hidden && r.bottom > 0 && r.top < H) flick(v);
+      restAndFlick(it);
+    }, 4000 + Math.random() * 6000);
   }
 
   function measure() {
@@ -245,6 +287,7 @@
         list: () => items.map((it) => ({ spray: it.plan.spray, sel: it.plan.sel, grow: +it.grow.toFixed(3), top: Math.round(it.el.getBoundingClientRect().top + window.scrollY) })),
         growAll: () => { for (const it of items) it.target = 1; kick(); },
         setAll: (g) => { for (const it of items) { it.grow = it.target = g; paint(it, g, 0); } },
+        flick: () => { for (const it of items) if (it.visitor && it.visitor.landed) flick(it.visitor); },
       };
     }
   }
