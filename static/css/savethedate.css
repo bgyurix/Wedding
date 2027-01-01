@@ -327,6 +327,13 @@ html[lang="zh-Hans"] .std-open__names {
   padding-top: clamp(64px, 12vw, 92px);
 }
 
+/* church ceremony (markup and styles shared with index.html, site.css): here
+   it sits between the welcome and the resort, so it needs less air of its own
+   to read as the first of the two places rather than a separate chapter */
+.church {
+  padding-block: clamp(40px, 8vw, 104px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js .std-open__tree img {
     animation: none;
