@@ -834,16 +834,18 @@ html[lang="zh-Hans"] .hero__date {
 /* ---------- Welcome ---------- */
 
 .welcome__text {
-  max-width: 30ch;
+  max-width: 34ch;
   margin: 0 auto 28px;
   font-family: var(--font-display);
-  font-size: clamp(27px, 4.6vw, 38px);
+  font-size: clamp(23px, 3.9vw, 32px);
+  font-style: italic;
   font-weight: 300;
-  line-height: 1.35;
+  line-height: 1.4;
   text-wrap: balance;
 }
 
 html[lang="zh-Hans"] .welcome__text {
+  font-style: normal;
   max-width: 24em;
   font-size: clamp(21px, 3.6vw, 28px);
   line-height: 1.8;
