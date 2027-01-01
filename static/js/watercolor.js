@@ -292,9 +292,12 @@
     }, 3000 + Math.random() * 1000);
   }
 
-  // A sunbird arrives: it glides in from its own side along a soft curve, a
-  // few wing beats first, dips below its perch and swoops up onto it, then
-  // settles (a small dip, the wing folds, the tail flicks up for balance).
+  // A sunbird arrives the way a small bird really lands: a few quick wing
+  // beats as it comes in from beyond its own side, a little above the branch, a glide on half-raised
+  // wings down a soft arc, then, just before the branch, it flares (body tips
+  // up, tail fans down, two or three strong braking beats), hangs a moment
+  // just above the perch and lets itself down onto it; then it settles (a
+  // soft dip on its legs, the wing folds, the tail bobs for balance).
   // With reduced motion it is simply there on its perch.
   function arrive(it) {
     const v = it.visitor;
@@ -309,56 +312,78 @@
     v.img.classList.add('is-landed');
   }
   function fly(it) {
-    const v = it.visitor, f = v.from, L = v.lift;
-    const dur = 1700, n = 24, kf = [];
-    // quadratic curve in % of the bird's width: from high up beyond its side,
-    // down past the perch, and up onto it (translate's y % is of the height)
-    const p0 = [f * 130, -190 * v.ar], p1 = [f * 34, 40 * v.ar], p2 = [0, 0];
+    const v = it.visitor, f = v.from, L = v.lift, ar = v.ar;
+    const dur = 2600, n = 104;
+    // timeline (ms): quick beats, glide, flare with braking beats, let down
+    const BEAT_END = 700, GLIDE_END = 1500, FLARE_END = 2250;
+    // path: a cubic arc in % of the bird's width (translate's y % is of its
+    // height, hence ar), from high beyond its side down to the perch
+    const P = [[f * 200, -120 * ar], [f * 125, -100 * ar], [f * 30, -28 * ar], [0, 0]];
+    const bez = (t, i) => {
+      const u = 1 - t;
+      return u * u * u * P[0][i] + 3 * u * u * t * P[1][i] + 3 * u * t * t * P[2][i] + t * t * t * P[3][i];
+    };
+    const bump = (x, c, w) => Math.exp(-((x - c) / w) * ((x - c) / w));
+    const body = [], wing = [], tail = [];
     for (let i = 0; i <= n; i++) {
-      const u = i / n;
-      const t = 1 - Math.pow(1 - u, 1.7);                // slows down as it comes in
-      const a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
-      const px = a * p0[0] + b * p1[0] + c * p2[0], py = a * p0[1] + b * p1[1] + c * p2[1];
-      // nose down while it glides down, up as it swoops onto the branch
-      const pitch = -f * (t < 0.7 ? 9 * (1 - t / 0.7) - 4 * (t / 0.7) : -4 * (1 - (t - 0.7) / 0.3));
-      const sc = 0.8 + 0.2 * smooth(t);
-      kf.push({ offset: u, opacity: clamp01(u / 0.16), transform: `translate(${px.toFixed(1)}%, ${py.toFixed(1)}%) rotate(${pitch.toFixed(2)}deg) scale(${sc.toFixed(3)})` });
+      const u = i / n, ms = u * dur;
+      // eases off steadily: quick at first, very slow over the last stretch
+      const t = 1 - Math.pow(1 - u, 2.4);
+      let px = bez(t, 0), py = bez(t, 1);
+      // the flare: it rises a little just above the branch, then sinks onto it
+      py -= 9 * ar * bump(u, 0.83, 0.08) * (1 - smooth(clamp01((u - 0.9) / 0.1)));
+      // nose a little down while gliding, up in the flare, level on landing
+      const pitch = -f * (5 * (1 - smooth(clamp01(u / 0.55)))) +
+                    f * 9 * bump(u, 0.8, 0.1) * (1 - smooth(clamp01((u - 0.9) / 0.1)));
+      const sc = 0.74 + 0.26 * smooth(clamp01(u / 0.78));
+      body.push({ offset: u, opacity: smooth(clamp01(ms / 380)),
+                  transform: `translate(${px.toFixed(2)}%, ${py.toFixed(2)}%) rotate(${pitch.toFixed(2)}deg) scale(${sc.toFixed(3)})` });
+      // wing: quick small beats, then held half raised for the glide, then
+      // big slower braking beats in the flare, then folding down
+      let wa, wsy = 1;
+      if (ms < BEAT_END) {
+        const ph = (ms / 125) % 1, up = 0.5 - 0.5 * Math.cos(ph * 2 * Math.PI);
+        wa = -4 + 34 * up; wsy = 1 - 0.14 * (1 - up);
+      } else if (ms < GLIDE_END) {
+        const k = smooth(clamp01((ms - BEAT_END) / 160));
+        wa = 30 * (1 - k) + 20 * k + 2 * Math.sin(ms / 140);
+      } else if (ms < FLARE_END) {
+        const ph = ((ms - GLIDE_END) / 240) % 1, up = 0.5 + 0.5 * Math.cos(ph * 2 * Math.PI);
+        wa = 2 + 38 * up; wsy = 1 - 0.1 * (1 - up);
+      } else {
+        wa = 40 * (1 - smooth(clamp01((ms - FLARE_END) / (dur - FLARE_END)))) * 0.35;
+      }
+      wing.push({ offset: u, transform: `rotate(${(L * wa).toFixed(2)}deg) scale(1, ${wsy.toFixed(3)})` });
+      // tail: lifted a touch in flight, fanned down to brake in the flare
+      const ta = -6 * (1 - smooth(clamp01((ms - GLIDE_END) / 300))) + 10 * bump(u, 0.82, 0.09);
+      tail.push({ offset: u, transform: `rotate(${(L * ta).toFixed(2)}deg)` });
     }
     v.img.style.opacity = 1;
-    const flight = v.img.animate(kf, { duration: dur, easing: 'linear' });
-    // wing beats, fewer and smaller as it glides in, then held half raised
-    const wk = [{ offset: 0, transform: `rotate(${L * 10}deg)` }];
-    const beats = 6;
-    for (let i = 0; i < beats; i++) {
-      const o = 0.04 + (i / beats) * 0.58, amp = 1 - i / (beats + 2);
-      wk.push({ offset: o, transform: `rotate(${(L * 34 * amp).toFixed(1)}deg) scale(1, ${(1 - 0.12 * amp).toFixed(3)})` });
-      wk.push({ offset: o + 0.29 / beats, transform: `rotate(${(-L * 6 * amp).toFixed(1)}deg)` });
-    }
-    wk.push({ offset: 0.8, transform: `rotate(${L * 16}deg)` });
-    wk.push({ offset: 1, transform: `rotate(${L * 12}deg)` });
-    v.wing.animate(wk, { duration: dur, easing: 'ease-in-out' });
-    v.tail.animate([{ transform: `rotate(${-L * 5}deg)` }, { transform: `rotate(${-L * 3}deg)` }], { duration: dur });
+    const flight = v.img.animate(body, { duration: dur, easing: 'linear' });
+    v.wing.animate(wing, { duration: dur, easing: 'linear' });
+    v.tail.animate(tail, { duration: dur, easing: 'linear' });
     flight.onfinish = () => {
       perch(it);
-      // the landing: a dip on the legs, the wing folds (a touch past, then
-      // back), the tail tips up and down
+      const last = wing[wing.length - 1].transform;
+      // settling: a soft dip on its legs, the wing folds home, the tail bobs
       v.img.animate([
         { transform: 'none' },
-        { transform: `translateY(${(3 * v.ar).toFixed(2)}%) rotate(${(-f * 2.5).toFixed(1)}deg)`, offset: 0.3 },
-        { transform: `translateY(${(-0.7 * v.ar).toFixed(2)}%) rotate(${(f * 0.8).toFixed(1)}deg)`, offset: 0.65 },
+        { transform: `translateY(${(2.2 * ar).toFixed(2)}%) rotate(${(-f * 1.6).toFixed(1)}deg)`, offset: 0.35 },
+        { transform: `translateY(${(-0.4 * ar).toFixed(2)}%)`, offset: 0.7 },
         { transform: 'none' },
-      ], { duration: 620, easing: 'ease-out' });
+      ], { duration: 820, easing: 'cubic-bezier(.3,.6,.35,1)' });
       v.wing.animate([
-        { transform: `rotate(${L * 12}deg)` },
-        { transform: `rotate(${-L * 2}deg)`, offset: 0.55 },
+        { transform: last },
+        { transform: `rotate(${-L * 1.5}deg)`, offset: 0.6 },
         { transform: 'none' },
-      ], { duration: 520, easing: 'ease-out' });
+      ], { duration: 600, easing: 'ease-out' });
       v.tail.animate([
-        { transform: `rotate(${-L * 3}deg)` },
-        { transform: `rotate(${L * 9}deg)`, offset: 0.35 },
-        { transform: `rotate(${-L * 2}deg)`, offset: 0.7 },
         { transform: 'none' },
-      ], { duration: 760, easing: 'ease-in-out' });
+        { transform: `rotate(${L * 7}deg)`, offset: 0.3 },
+        { transform: `rotate(${-L * 2}deg)`, offset: 0.62 },
+        { transform: `rotate(${L * 1}deg)`, offset: 0.85 },
+        { transform: 'none' },
+      ], { duration: 1000, easing: 'ease-in-out' });
       live(it);
     };
   }
