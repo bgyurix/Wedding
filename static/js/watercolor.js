@@ -43,7 +43,8 @@
   // the section and the text starts below the flower, so it never runs over the
   // painting (band: false turns that off). unless: a selector; the flower is
   // left out on pages that have it (so a flower isn't shown twice); only: the
-  // flower is used only on pages that have it. play: instead of following the
+  // flower is used only on pages that have it. still: true shows it in full
+  // bloom from the start (no growing in). play: instead of following the
   // scroll, the spray grows by itself, in dur seconds after a pause of delay
   // seconds, once its section has come up to `at` of the screen height (and
   // has started its entrance, if it has one: the hero's text fades in when
@@ -65,7 +66,7 @@
     // a second flower for the contact section where the page has no tulip of
     // its own (the save the date); on phones it sits low on the right, under
     // the buttons, so it keeps out of the sweet pea's band
-    { sel: '#contact',  spray: 'tulip',       side: 'right', flip: true,  width: [24, 30], max: 380, top: '34%', phoneTop: '85%', band: false, unless: '#rsvp' },
+    { sel: '#contact',  spray: 'tulip',       side: 'right', flip: true,  width: [24, 30], max: 380, top: '34%', phoneTop: '85%', band: false, unless: '#rsvp', still: true },
     // the footer quince: on the save the date it grows from the left, so it
     // doesn't sit on the same side as the contact section's tulip just above
     { sel: '.footer',   spray: 'quince-low',  side: 'right', flip: true,  width: [30, 50], max: 480, bottom: '0px', band: false, only: '#rsvp' },
@@ -257,6 +258,7 @@
   function measure() {
     const atEnd = window.scrollY + H >= document.documentElement.scrollHeight - 4;
     for (const it of items) {
+      if (it.plan.still) continue;
       const r = it.el.getBoundingClientRect();
       if (it.play) {
         // grows by itself once its section is in view (see PLAN); target 1 arms it
@@ -315,7 +317,10 @@
       for (const it of items) { it.grow = it.target = 1; paint(it, 1, 0); }
       return;
     }
-    for (const it of items) paint(it, 0, 0);
+    // still: shown in full bloom from the start, no growing in
+    for (const it of items) {
+      if (it.plan.still) { it.grow = it.target = 1; paint(it, 1, 0); } else paint(it, 0, 0);
+    }
     kick();
     window.addEventListener('scroll', kick, { passive: true });
     // a timed spray may be waiting for its section's entrance (.is-in), which
