@@ -342,7 +342,9 @@ main.opening {
   /* was: "Cormorant Garamond" italic, 0.48em, margin 0.04em 0 */
   font-family: var(--font-amp);
   font-size: 0.6em;
-  font-style: italic; /* Cormorant Infant Light Italic0;
+  font-style: italic; /* Cormorant Infant Light Italic */
+  font-synthesis: none;
+  font-weight: 300;
   line-height: 1.05;
   letter-spacing: 0;
 }
