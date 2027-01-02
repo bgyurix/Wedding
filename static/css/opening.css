@@ -80,10 +80,13 @@ body {
    branch; the whole group is centred on the screen.
 
    --art is the painting's width. In the painting the stem starts at 0.03 of
-   the width from its top and the branch runs at 1.06 of the width. */
+   the width from its top and the branch runs at 1.06 of the width.
+   The male quetzal's tail reaches the painting's bottom edge (1.5 of the
+   width), which ends at 50svh - 50px + 0.954 * --art; the third term keeps it
+   at least 12px above the screen bottom (it only bites on tall tablets). */
 :root {
-  --art: min(100vw, 58vh);
-  --art: min(100vw, 58svh);
+  --art: min(100vw, 58vh, calc(52.4vh + 39px));
+  --art: min(100vw, 58svh, calc(52.4svh + 39px));
   /* top of the group: stem top .. bottom of Enter (branch + 44px + 56px) */
   --group-top: calc((100vh - var(--art) * 1.034 - 100px) / 2);
   --group-top: calc((100svh - var(--art) * 1.034 - 100px) / 2);
@@ -137,6 +140,13 @@ main.opening {
    slides further left so the branch tip never reaches the arch. The tree grows
    in from the bottom here. */
 @media (min-width: 900px) and (min-aspect-ratio: 13/10) {
+  /* the tail limit above is for the tall painting only; here --art still
+     sets main.opening's bottom padding, so it keeps its old value */
+  :root {
+    --art: min(100vw, 58vh);
+    --art: min(100vw, 58svh);
+  }
+
   .opening__tree {
     top: auto;
     bottom: 0;

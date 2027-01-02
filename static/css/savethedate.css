@@ -6,13 +6,22 @@
 .std-open {
   /* Phones and portrait screens: the cherry spray frames the names like a
      card. --art is the painting's width; its stem starts 0.029 of the width
-     from its top and the branch runs at 1.06 of the width. */
-  --art: min(100vw, 58vh);
-  --art: min(100vw, 58svh);
-  /* + 45px: the whole group (names, cherry branch, birds) sits about 0.75 cm
-     lower on a phone (about 60 CSS px make 1 cm on an iPhone 13 Pro) */
-  --group-top: calc((100vh - var(--art) * 1.034 - 100px) / 2 + 45px);
-  --group-top: calc((100svh - var(--art) * 1.034 - 100px) / 2 + 45px);
+     from its top and the branch runs at 1.06 of the width.
+     The male quetzal's long tail reaches the painting's bottom edge (1.5 of
+     the width), so the painting's bottom must stay on the first screen: with
+     the group centred it ends at 50svh - 50px + 0.954 * --art (+ the shift
+     below). The third term keeps that at least 12px above the screen bottom
+     on short or tall-narrow screens (tablets), shrinking everything together. */
+  --art: min(100vw, 58vh, calc(52.4vh + 39px));
+  --art: min(100vw, 58svh, calc(52.4svh + 39px));
+  /* + up to 45px: the whole group (names, cherry branch, birds) sits about
+     0.75 cm lower on a phone (about 60 CSS px make 1 cm on an iPhone 13 Pro),
+     but only as far as the tail still ends 12px above the screen bottom
+     (short phones, e.g. Safari with its bars, get a smaller shift) */
+  --group-shift: clamp(0px, 50vh + 38px - var(--art) * 0.954, 45px);
+  --group-shift: clamp(0px, 50svh + 38px - var(--art) * 0.954, 45px);
+  --group-top: calc((100vh - var(--art) * 1.034 - 100px) / 2 + var(--group-shift));
+  --group-top: calc((100svh - var(--art) * 1.034 - 100px) / 2 + var(--group-shift));
   position: relative;
   display: flex;
   flex-direction: column;
