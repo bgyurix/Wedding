@@ -17,8 +17,12 @@
   // Sizes in px of the cut images; blooms are [x, y, w, h] as fractions of the spray.
   // dir = CSS gradient angle the branch grows towards (90 = to the right).
   const SPRAYS = {
-    'quince':      { w: 610, h: 650, dir: 60,  blooms: [[0.0033, 0.2754, 0.3672, 0.2723], [0.3426, 0.6754, 0.3066, 0.2723]] },
-    'quince-top':  { w: 509, h: 562, dir: 250, blooms: [[0.7446, 0.3541, 0.2554, 0.2527]] },
+    // the sprays with a bird are one picture each: their original branch and
+    // flower layers stacked into one (design/merge_blooms.py), so the bird is
+    // always whole. As separate bloom layers a bud turning and growing took
+    // part of the bird (the sunbird's feet and tail) or twigs beside it along.
+    'quince':      { w: 610, h: 650, dir: 60,  blooms: [] },
+    'quince-top':  { w: 509, h: 562, dir: 250, blooms: [] },
     'sweetpea':    { w: 840, h: 430, dir: 75,  blooms: [[0.3048, 0.393, 0.2024, 0.3767], [0.5619, 0.1209, 0.2369, 0.3814]] },
     'honeysuckle': { w: 694, h: 380, dir: 270, blooms: [[0.2939, 0.0105, 0.5504, 0.6763]] },
     'passion':     { w: 740, h: 640, dir: 115, blooms: [[0.0662, 0.2125, 0.3635, 0.4125]],
@@ -29,9 +33,8 @@
     'pompom':      { w: 384, h: 355, dir: 300, blooms: [[0.2318, 0.1944, 0.5521, 0.4845]] },
     'tulip':       { w: 490, h: 449, dir: 30,  blooms: [[0.2837, 0, 0.698, 0.6281]] },
     'sweetpea2':   { w: 430, h: 340, dir: 70,  blooms: [[0.3302, 0.3265, 0.3628, 0.5059]] },
-    // the footer quince is one picture: its original branch and flower layers
-    // stacked into one (design/footer_quince.py), with the bird painted on it;
-    // as separate bloom layers their edges doubled up with leftovers on the branch
+    // the footer quince, one picture too (design/merge_blooms.py), with the bird
+    // painted on it; its bloom edges had doubled up with leftovers on the branch
     'quince-low':  { w: 570, h: 600, dir: 35,  blooms: [] },
   };
 
