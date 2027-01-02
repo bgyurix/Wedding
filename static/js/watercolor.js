@@ -29,8 +29,9 @@
     'pompom':      { w: 384, h: 355, dir: 300, blooms: [[0.2318, 0.1944, 0.5521, 0.4845]] },
     'tulip':       { w: 490, h: 449, dir: 30,  blooms: [[0.2837, 0, 0.698, 0.6281]] },
     'sweetpea2':   { w: 430, h: 340, dir: 70,  blooms: [[0.3302, 0.3265, 0.3628, 0.5059]] },
-    // the footer quince is one picture (its flowers merged into the branch): as
-    // separate bloom layers their edges doubled up with leftovers on the branch
+    // the footer quince is one picture: its original branch and flower layers
+    // stacked into one (design/footer_quince.py), with the bird painted on it;
+    // as separate bloom layers their edges doubled up with leftovers on the branch
     'quince-low':  { w: 570, h: 600, dir: 35,  blooms: [] },
   };
 
