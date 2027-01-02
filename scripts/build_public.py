@@ -20,9 +20,18 @@ What it changes compared with prototype/savethedate.html:
     copy the ID and open WeChat; without it they open WhatsApp as in the
     other languages.
 
+Every local file the page uses is named with ?v=<hash of its bytes> (in
+index.html, and for the pictures and translations the scripts load while the
+page runs, through a small map of versions written into index.html). So a
+browser never mixes an old cached picture with a newer script or the reverse
+(that showed the painted birds twice, or a hole where a bird had been): a file
+whose content changed gets a new address. index.html itself is always checked
+with the server again (_headers), the versioned files are kept for a long time.
+
 Upload: Cloudflare → Workers & Pages → the project → Create deployment → drop
 the dist folder. dist/ is ignored by git.
 """
+import hashlib
 import json
 import re
 import shutil
@@ -32,6 +41,27 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'dist'
 DOMAIN = 'https://barbiadamwedding.com'
 PRIVATE = ROOT / 'deploy' / 'private.json'
+
+# While the page runs the scripts load more files: watercolor.js the flower
+# pictures (IMG + name + '.webp'), site.js the translations. In the copies in
+# dist/ these addresses get their ?v=<hash> from window.ASSET_V (index.html).
+ASSET_V_JS = "((u) => { const h = (window.ASSET_V || {})[u]; return h ? u + '?v=' + h : u; })"
+
+
+def _version_watercolor(js):
+    js, n = re.subn(r"(\.src = )(IMG \+ [^;\n]+);", lambda m: f'{m.group(1)}{ASSET_V_JS}({m.group(2)});', js)
+    assert n >= 3 and not re.search(r'\.src = IMG', js), f'watercolor.js: picture addresses not found ({n})'
+    assert "const IMG = 'static/img/wc/';" in js, 'watercolor.js: IMG path changed'
+    return js
+
+
+def _version_site(js):
+    old = 'fetch(`${CFG.localesPath}/${lang}.json`)'
+    assert js.count(old) == 1, 'site.js: the translations fetch changed'
+    return js.replace(old, f'fetch({ASSET_V_JS}(`${{CFG.localesPath}}/${{lang}}.json`))')
+
+
+RUNTIME_VERSIONS = {'watercolor.js': _version_watercolor, 'site.js': _version_site}
 
 CSS = ['tokens.css', 'site.css', 'watercolor.css', 'savethedate.css']
 JS = ['site.js', 'sparkle.js', 'petals.js', 'watercolor.js', 'doves.js']
@@ -52,6 +82,47 @@ def static_refs(html):
         parts = [u.strip().split()[0] for u in value.split(',') if u.strip()] if attr == 'srcset' else [value]
         paths.update(u.split('?')[0].split('#')[0] for u in parts if u.startswith('static/'))
     return sorted(paths)
+
+
+def file_version(path):
+    """Short hash of a file's bytes: changes whenever its content does."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
+def versioned(url, versions):
+    """url with ?v=<hash> when it names a file of the build."""
+    path = url.split('?')[0].split('#')[0]
+    if path not in versions:
+        return url
+    assert '?' not in url, f'{url} already has a query'
+    return f'{path}?v={versions[path]}' + (url[len(path):] if '#' in url else '')
+
+
+def version_html(html, versions):
+    """Add ?v=<hash> to every local file named in src, srcset or href."""
+    def attr(m):
+        name, value = m.group(1), m.group(2)
+        if name == 'srcset':
+            parts = []
+            for item in value.split(','):
+                bits = item.strip().split()
+                if bits:
+                    bits[0] = versioned(bits[0], versions)
+                parts.append(' '.join(bits))
+            value = ', '.join(parts)
+        else:
+            value = versioned(value, versions)
+        return f'{name}="{value}"'
+    return re.sub(r'\b(src|srcset|href)="([^"]*)"', attr, html)
+
+
+def local_refs(html):
+    """Every local file the page names in src, srcset or href, as written (with its query)."""
+    urls = []
+    for attr, value in re.findall(r'\b(src|srcset|href)="([^"]*)"', html):
+        parts = [u.strip().split()[0] for u in value.split(',') if u.strip()] if attr == 'srcset' else [value]
+        urls += [u for u in parts if not re.match(r'[a-z]+:|//|#', u)]
+    return urls
 
 
 def main():
@@ -86,7 +157,6 @@ def main():
         '<meta property="og:type" content="website">',
         f'<meta property="og:type" content="website">\n  <meta property="og:url" content="{DOMAIN}/">', 1)
     assert 'mock.js' not in html and '../' not in html and 'id="demo"' not in html
-    (OUT / 'index.html').write_text(html, encoding='utf-8')
 
     # --- settings: the prototype's, with the real domain and contacts --------
     mock = (ROOT / 'prototype' / 'mock.js').read_text(encoding='utf-8')
@@ -105,7 +175,9 @@ def main():
         # ../static/ they only work when the site is at the very top of the
         # domain, and the flower pictures go missing anywhere else (a preview).
         js = (ROOT / 'static' / 'js' / f).read_text(encoding='utf-8')
-        (OUT / 'static' / 'js' / f).write_text(js.replace("'../static/", "'static/"), encoding='utf-8')
+        js = js.replace("'../static/", "'static/")
+        js = RUNTIME_VERSIONS.get(f, lambda t: t)(js)
+        (OUT / 'static' / 'js' / f).write_text(js, encoding='utf-8')
     shutil.copytree(ROOT / 'static' / 'img' / 'wc', OUT / 'static' / 'img' / 'wc')
     # any other picture the page names directly in static/img (favicon, church ...)
     for path in static_refs(html):
@@ -118,6 +190,30 @@ def main():
     missing = [p for p in static_refs(html) if not (OUT / p).is_file()]
     assert not missing, f'index.html uses files that are not in dist/: {missing}'
 
+    # --- versions: ?v=<hash> on every local file ---------------------------------
+    # config.js and the scripts are written above, so their hashes are of the
+    # bytes that are served. The scripts read the versions of what they load
+    # while the page runs (flower pictures, translations) from window.ASSET_V,
+    # written into index.html, so the scripts themselves don't change with them.
+    versions = {p.relative_to(OUT).as_posix(): file_version(p)
+                for p in sorted(OUT.rglob('*')) if p.is_file()}
+    runtime = {k: v for k, v in versions.items()
+               if k.startswith('static/img/wc/') or k.startswith('locales/')}
+    html = version_html(html, versions)
+    tag = '<script src="config.js?v='
+    assert html.count(tag) == 1, 'config.js script not found'
+    html = html.replace(tag, '<script>window.ASSET_V = '
+                        + json.dumps(runtime, sort_keys=True, separators=(',', ':'))
+                        + ';</script>\n  ' + tag, 1)
+    unversioned = [u for u in local_refs(html) if '?v=' not in u]
+    assert not unversioned, f'index.html names files without a version: {unversioned}'
+    for u in local_refs(html):
+        path, v = u.split('?v=')
+        assert versions.get(path) == v, f'{u}: no such file, or wrong version'
+    for k in runtime:
+        assert (OUT / k).is_file(), k
+    (OUT / 'index.html').write_text(html, encoding='utf-8')
+
     # --- for search engines and for Cloudflare ----------------------------------
     (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
     (OUT / '_headers').write_text(
@@ -125,8 +221,19 @@ def main():
         '  X-Robots-Tag: noindex, nofollow\n'
         '  Referrer-Policy: strict-origin-when-cross-origin\n'
         '  X-Content-Type-Options: nosniff\n'
-        '/static/img/*\n'
-        '  Cache-Control: public, max-age=604800\n',
+        # the page: always asked of the server again, so it names the newest files
+        '/\n'
+        '  Cache-Control: no-cache\n'
+        '/index.html\n'
+        '  Cache-Control: no-cache\n'
+        # everything else is named with ?v=<hash of its content> (see above):
+        # a new content is a new address, so these can be kept for long
+        '/static/*\n'
+        '  Cache-Control: public, max-age=31536000, immutable\n'
+        '/locales/*\n'
+        '  Cache-Control: public, max-age=31536000, immutable\n'
+        '/config.js\n'
+        '  Cache-Control: public, max-age=31536000, immutable\n',
         encoding='utf-8')
 
     size = sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file())
